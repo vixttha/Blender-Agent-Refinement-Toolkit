@@ -1,0 +1,29 @@
+newmtl ginger
+Kd 0.93 0.38 0.09
+Ks 0.08 0.08 0.08
+Ns 20
+illum 2
+
+newmtl cream
+Kd 0.98 0.88 0.68
+Ks 0.08 0.08 0.08
+Ns 20
+illum 2
+
+newmtl pink
+Kd 0.88 0.3 0.36
+Ks 0.08 0.08 0.08
+Ns 20
+illum 2
+
+newmtl dark
+Kd 0.055 0.035 0.03
+Ks 0.08 0.08 0.08
+Ns 20
+illum 2
+
+newmtl white
+Kd 1 1 1
+Ks 0.08 0.08 0.08
+Ns 20
+illum 2

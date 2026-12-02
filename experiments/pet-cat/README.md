@@ -1,0 +1,3 @@
+# Pet asset trial
+
+Isolated asset experiment, not a product release. Original stylized ginger cat with cream paws and pink ears. Source is procedural mesh data, not image reconstruction. BART fixed worker converts OBJ/MTL to GLB and BLEND on a standard public runner; GLB is reimported to OBJ for inspection. No arbitrary Blender script, no production source changes. Baseline: e0e887a5e991a7a6ed7597e4a36dd47a49cd8ccb. Source: 2736 vertices, 2996 polygon faces, disconnected decorative components; not rigged, animated, visually verified, or engine-qualified. Concept inspiration: orange cat in generated Seat Pets board. No concept image is committed. One-day artifact retention.
