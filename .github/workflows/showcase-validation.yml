@@ -15,17 +15,20 @@ permissions:
   contents: read
 jobs:
   validate:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
-      - name: Validate showcase structure and JSON
+      - name: Validate showcase structure, manifests, provenance and archived assets
         shell: bash
         run: |
           python - <<'PY'
+          import hashlib
           import json
+          import subprocess
+          import zipfile
           from pathlib import Path
 
           root = Path("showcases/gpt-3d-modeling-showcase")
@@ -43,17 +46,108 @@ jobs:
               "workflows/templates/decision-record.md",
               "workflows/templates/run-record.json",
               "schemas/example.schema.json", "schemas/version.schema.json",
-              "schemas/evidence.schema.json", "examples/README.md",
-              "examples/AGENTS.md",
+              "schemas/evidence.schema.json", "examples/README.md", "examples/AGENTS.md",
           ]
           missing = [p for p in required if not (root / p).is_file()]
           if missing:
-              raise SystemExit("Missing required showcase files: " + ", ".join(missing))
-          parsed = 0
-          for path in root.rglob("*.json"):
+              raise SystemExit("Missing showcase files: " + ", ".join(missing))
+
+          json_files = list(root.rglob("*.json"))
+          for path in json_files:
               data = json.loads(path.read_text(encoding="utf-8"))
               if path.name.endswith(".schema.json") and "$schema" not in data:
-                  raise SystemExit(f"Schema is missing $schema: {path}")
-              parsed += 1
-          print(f"Showcase structure OK; parsed {parsed} JSON files.")
+                  raise SystemExit(f"JSON schema missing $schema: {path}")
+          print(f"Parsed {len(json_files)} JSON files.")
+
+          example_dir = root / "examples/voltjaw"
+          if not example_dir.exists():
+              print("Blank template branch: no example installation to validate.")
+              if any((root / "examples").glob("voltjaw")):
+                  raise SystemExit("Template branch unexpectedly contains Voltjaw.")
+              print("Template structure OK.")
+              raise SystemExit(0)
+
+          example = json.loads((example_dir / "example.json").read_text(encoding="utf-8"))
+          required_example = {"schema_version", "id", "title", "category", "summary", "current_version", "rights_status", "versions"}
+          if not required_example.issubset(example) or example["id"] != "voltjaw" or example["current_version"] != "0.0.5":
+              raise SystemExit("Voltjaw example manifest is incomplete or inconsistent.")
+
+          index = json.loads((example_dir / "versions/index.json").read_text(encoding="utf-8"))
+          versions = {item["version"]: item for item in index["versions"]}
+          expected = {
+              "0.0.1": "2ac48a3d1875bcd49e77f784e654bc489a249be4",
+              "0.0.2": "6a63dbf4d218f3500475d8e2c0283283db23ce6b",
+              "0.0.3": "79ea12523c7f57225eb9e6bb01c261a4522e071e",
+              "0.0.4": "9384ab784619c3405417b50d13d86c78a6f5c032",
+              "0.0.5": "9b8d97496e4176c007d494fe808a8ebba6a13453",
+          }
+          for version, source_sha in expected.items():
+              directory = example_dir / "versions" / f"v{version}"
+              record = json.loads((directory / "version.json").read_text(encoding="utf-8"))
+              if record["source_commit"] != source_sha or versions[version]["source_commit"] != source_sha:
+                  raise SystemExit(f"Historical source SHA mismatch: {version}")
+              if not (directory / "SPEC.md").is_file() or not (directory / "source/upstream").is_dir():
+                  raise SystemExit(f"Historical source/spec missing: {version}")
+
+          if versions.get("0.0.6", {}).get("status") != "planned":
+              raise SystemExit("v0.0.6 must remain planning-only in this archive.")
+
+          v5 = example_dir / "versions/v0.0.5"
+          run = json.loads((v5 / "evidence/runs/47038503161.json").read_text(encoding="utf-8"))
+          if run["result"] != "success" or run["tested_sha"] != expected["0.0.5"]:
+              raise SystemExit("v0.0.5 exact-SHA run receipt mismatch.")
+
+          archive = v5 / "artifacts/archive/voltjaw-v0.0.5.zip"
+          viewer = v5 / "artifacts/viewer/index.html"
+          glb = v5 / "artifacts/interchange/voltjaw-v0.0.5.glb"
+          renders = v5 / "artifacts/renders"
+          if not archive.is_file() or archive.stat().st_size != 62131155:
+              raise SystemExit("Original v0.0.5 runner ZIP is missing or has the wrong size.")
+          if not viewer.is_file() or viewer.stat().st_size < 1000000:
+              raise SystemExit("Standalone embedded viewer is missing or unexpectedly small.")
+          if not glb.is_file() or glb.stat().st_size < 1000000:
+              raise SystemExit("v0.0.5 GLB is missing or unexpectedly small.")
+          for name in ["front.png", "side.png", "opposite.png", "rear.png", "top.png"]:
+              if not (renders / name).is_file():
+                  raise SystemExit(f"Missing requested inspection view: {name}")
+          if len(list(renders.glob("*.png"))) < 10:
+              raise SystemExit("Expected ten selected visual inspection captures.")
+
+          import_record = json.loads((v5 / "evidence/reports/archive-import.json").read_text(encoding="utf-8"))
+          expected_archive_sha = "12a6a2b4d7b3610a539829f2612e4ba0f46ea5b971d13b8f02b0c0cad273b1b3"
+          actual_archive_sha = hashlib.sha256(archive.read_bytes()).hexdigest()
+          if actual_archive_sha != expected_archive_sha or import_record["archive_sha256"] != expected_archive_sha:
+              raise SystemExit("Archived ZIP SHA-256 mismatch.")
+
+          with zipfile.ZipFile(archive) as bundle:
+              manifest = bundle.read("SHA256SUMS").decode("utf-8").splitlines()
+              if len(manifest) != 347:
+                  raise SystemExit(f"Expected 347 internal checksums, got {len(manifest)}.")
+              for line in manifest:
+                  digest, name = line.split("  ", 1)
+                  member = name.removeprefix("output/")
+                  h = hashlib.sha256()
+                  with bundle.open(member) as stream:
+                      for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+                          h.update(chunk)
+                  if h.hexdigest() != digest:
+                      raise SystemExit(f"Internal archive checksum mismatch: {member}")
+          print("Verified the original 347-file artifact checksum manifest.")
+
+          subprocess.run(["sha256sum", "-c", "evidence/SHA256SUMS"], cwd=v5, check=True)
+          ignored = subprocess.run(["git", "check-ignore", "-q", str(archive)], check=False)
+          if ignored.returncode == 0:
+              raise SystemExit("Showcase artifact path is still excluded by .gitignore.")
+
+          authoring = v5 / "source/blender/authoring"
+          validation = v5 / "source/blender/validation"
+          if any("qa" in p.name.lower() for p in authoring.iterdir() if p.is_file()):
+              raise SystemExit("QA source was incorrectly categorized under authoring.")
+          if not (validation / "native-effects-qa.py").is_file() or not (validation / "native-reopen-qa.py").is_file():
+              raise SystemExit("Native Blender QA source is missing from validation.")
+
+          rights = (root / "ASSET-RIGHTS.md").read_text(encoding="utf-8")
+          if "Voltjaw asset register" not in rights:
+              raise SystemExit("Voltjaw-specific asset rights record is missing.")
+          print("Voltjaw archive, lineage, rights record, viewer, GLB, renders and evidence are valid.")
           PY
