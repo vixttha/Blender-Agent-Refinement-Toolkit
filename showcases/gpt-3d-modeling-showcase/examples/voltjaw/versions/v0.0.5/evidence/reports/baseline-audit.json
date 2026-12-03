@@ -1,0 +1,21 @@
+{
+  "materialsMatch": true,
+  "meshes": 305,
+  "vertices": 31506,
+  "maxRestDrift": 0,
+  "maxUVDrift": 0,
+  "missing": [],
+  "indexMismatches": [],
+  "loop": {
+    "Idle": 4.47545209131181e-16,
+    "Walk": 4.47545209131181e-16,
+    "Run": 9.155133597044475e-16,
+    "Stalk": 8.899114524108741e-16,
+    "Belly_crawl": 4.742874840267547e-16,
+    "Backstep": 4.742874840267547e-16,
+    "Float_idle": 4.449557262054371e-16,
+    "Swim": 4.440892098500626e-16,
+    "Swim_fast": 4.47545209131181e-16,
+    "Rest_idle": 5.551115123125783e-17
+  }
+}

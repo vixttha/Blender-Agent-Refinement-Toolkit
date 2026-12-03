@@ -1,0 +1,58 @@
+[
+  {
+    "name": "Hunting",
+    "got": [
+      "Idle",
+      "Stalk",
+      "Lunge",
+      "Bite_hold",
+      "Death_roll",
+      "Idle"
+    ],
+    "maxJump": 0.12666505233860614,
+    "blendSamples": 35
+  },
+  {
+    "name": "Aquatic",
+    "got": [
+      "Swim",
+      "Dive",
+      "Swim_fast",
+      "Surface",
+      "Thunderbite"
+    ],
+    "maxJump": 0.41436138531526734,
+    "blendSamples": 48
+  },
+  {
+    "name": "Resting",
+    "got": [
+      "Idle",
+      "Lie_down",
+      "Rest_idle",
+      "Rise",
+      "Idle"
+    ],
+    "maxJump": 0.06536713968681088,
+    "blendSamples": 28
+  },
+  {
+    "name": "Electrical",
+    "got": [
+      "Charge",
+      "Electric_burst",
+      "Idle"
+    ],
+    "maxJump": 0.13814010137239183,
+    "blendSamples": 14
+  },
+  {
+    "name": "Defeat",
+    "got": [
+      "Hit_left",
+      "Death"
+    ],
+    "maxJump": 0.04628517067961825,
+    "blendSamples": 7
+  }
+]

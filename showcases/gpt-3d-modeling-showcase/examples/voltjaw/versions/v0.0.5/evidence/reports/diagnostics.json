@@ -1,0 +1,130 @@
+[
+  {
+    "name": "spine_1",
+    "axis": "z",
+    "angle": 0.1,
+    "finite": true,
+    "areaRatioMin": 0.8962304635477831,
+    "areaRatioMax": 1.1086152970262724
+  },
+  {
+    "name": "spine_2",
+    "axis": "y",
+    "angle": 0.12,
+    "finite": true,
+    "areaRatioMin": 0.8167145318249865,
+    "areaRatioMax": 1.1869665634362032
+  },
+  {
+    "name": "spine_3",
+    "axis": "z",
+    "angle": -0.1,
+    "finite": true,
+    "areaRatioMin": 0.8535856812812233,
+    "areaRatioMax": 1.127823475164615
+  },
+  {
+    "name": "neck_0",
+    "axis": "z",
+    "angle": 0.12,
+    "finite": true,
+    "areaRatioMin": 0.9713536857141304,
+    "areaRatioMax": 1.0306464440922563
+  },
+  {
+    "name": "neck_2",
+    "axis": "y",
+    "angle": 0.15,
+    "finite": true,
+    "areaRatioMin": 0.9095317222945491,
+    "areaRatioMax": 1.0957777559291189
+  },
+  {
+    "name": "jaw_hinge",
+    "axis": "z",
+    "angle": 0.55,
+    "finite": true,
+    "areaRatioMin": 0.9713536857141304,
+    "areaRatioMax": 1.0306464440922563
+  },
+  {
+    "name": "front_L_hip",
+    "axis": "z",
+    "angle": 0.22,
+    "finite": true,
+    "areaRatioMin": 0.8146783138090024,
+    "areaRatioMax": 1.1850656095982974
+  },
+  {
+    "name": "front_R_knee",
+    "axis": "z",
+    "angle": 0.22,
+    "finite": true,
+    "areaRatioMin": 0.6898008299411442,
+    "areaRatioMax": 1.3090170390985767
+  },
+  {
+    "name": "rear_L_hip",
+    "axis": "z",
+    "angle": -0.22,
+    "finite": true,
+    "areaRatioMin": 0.8201502473686165,
+    "areaRatioMax": 1.1777964256329698
+  },
+  {
+    "name": "rear_R_knee",
+    "axis": "z",
+    "angle": -0.22,
+    "finite": true,
+    "areaRatioMin": 0.6898016652397322,
+    "areaRatioMax": 1.3090205380113873
+  },
+  {
+    "name": "front_L_ankle",
+    "axis": "z",
+    "angle": 0.18,
+    "finite": true,
+    "areaRatioMin": 0.8254105356617103,
+    "areaRatioMax": 1.7055977548213874
+  },
+  {
+    "name": "rear_R_ankle",
+    "axis": "z",
+    "angle": -0.18,
+    "finite": true,
+    "areaRatioMin": 0.8254110917453628,
+    "areaRatioMax": 1.7055988410179812
+  },
+  {
+    "name": "front_L_toe_joint_0",
+    "axis": "z",
+    "angle": 0.2,
+    "finite": true,
+    "areaRatioMin": 0.9607074310397837,
+    "areaRatioMax": 1.0306464440922563
+  },
+  {
+    "name": "tail_2",
+    "axis": "y",
+    "angle": 0.22,
+    "finite": true,
+    "areaRatioMin": 0.8058057794353515,
+    "areaRatioMax": 1.234512245675103
+  },
+  {
+    "name": "tail_intermediate_5",
+    "axis": "y",
+    "angle": 0.2,
+    "finite": true,
+    "areaRatioMin": 0.8935075612118724,
+    "areaRatioMax": 1.1189792537739858
+  },
+  {
+    "name": "joint_eye_1_0",
+    "axis": "y",
+    "angle": 0.15,
+    "finite": true,
+    "areaRatioMin": 0.9713536857141304,
+    "areaRatioMax": 1.0306464440922563
+  }
+]

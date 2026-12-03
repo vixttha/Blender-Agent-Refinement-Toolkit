@@ -1,0 +1,867 @@
+{
+  "schedule": [
+    {
+      "clip": "Idle",
+      "start": 1,
+      "end": 73
+    },
+    {
+      "clip": "Walk",
+      "start": 75,
+      "end": 113
+    },
+    {
+      "clip": "Run",
+      "start": 115,
+      "end": 134
+    },
+    {
+      "clip": "Thunderbite",
+      "start": 136,
+      "end": 172
+    },
+    {
+      "clip": "Roar",
+      "start": 174,
+      "end": 227
+    },
+    {
+      "clip": "Tail_whip",
+      "start": 229,
+      "end": 260
+    },
+    {
+      "clip": "Charge",
+      "start": 262,
+      "end": 320
+    },
+    {
+      "clip": "Stalk",
+      "start": 322,
+      "end": 382
+    },
+    {
+      "clip": "Belly_crawl",
+      "start": 384,
+      "end": 456
+    },
+    {
+      "clip": "Backstep",
+      "start": 458,
+      "end": 494
+    },
+    {
+      "clip": "Turn_left",
+      "start": 496,
+      "end": 532
+    },
+    {
+      "clip": "Turn_right",
+      "start": 534,
+      "end": 570
+    },
+    {
+      "clip": "Walk_start",
+      "start": 572,
+      "end": 596
+    },
+    {
+      "clip": "Walk_stop",
+      "start": 598,
+      "end": 622
+    },
+    {
+      "clip": "Float_idle",
+      "start": 624,
+      "end": 720
+    },
+    {
+      "clip": "Swim",
+      "start": 722,
+      "end": 770
+    },
+    {
+      "clip": "Swim_fast",
+      "start": 772,
+      "end": 802
+    },
+    {
+      "clip": "Dive",
+      "start": 804,
+      "end": 852
+    },
+    {
+      "clip": "Surface",
+      "start": 854,
+      "end": 902
+    },
+    {
+      "clip": "Water_entry",
+      "start": 904,
+      "end": 964
+    },
+    {
+      "clip": "Water_exit",
+      "start": 966,
+      "end": 1038
+    },
+    {
+      "clip": "Lunge",
+      "start": 1040,
+      "end": 1070
+    },
+    {
+      "clip": "Bite_hold",
+      "start": 1072,
+      "end": 1120
+    },
+    {
+      "clip": "Death_roll",
+      "start": 1122,
+      "end": 1182
+    },
+    {
+      "clip": "Tail_sweep",
+      "start": 1184,
+      "end": 1226
+    },
+    {
+      "clip": "Electric_burst",
+      "start": 1228,
+      "end": 1282
+    },
+    {
+      "clip": "Lie_down",
+      "start": 1284,
+      "end": 1344
+    },
+    {
+      "clip": "Rest_idle",
+      "start": 1346,
+      "end": 1490
+    },
+    {
+      "clip": "Rise",
+      "start": 1492,
+      "end": 1552
+    },
+    {
+      "clip": "Feed",
+      "start": 1554,
+      "end": 1626
+    },
+    {
+      "clip": "Hit_left",
+      "start": 1628,
+      "end": 1646
+    },
+    {
+      "clip": "Hit_right",
+      "start": 1648,
+      "end": 1666
+    },
+    {
+      "clip": "Death",
+      "start": 1668,
+      "end": 1740
+    }
+  ],
+  "witnesses": [
+    {
+      "clip": "Idle",
+      "frame": 1,
+      "energy": 0.18,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Idle",
+      "frame": 37,
+      "energy": 0.3,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Idle",
+      "frame": 73,
+      "energy": 0.18,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Walk",
+      "frame": 75,
+      "energy": 0.25,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Walk",
+      "frame": 94,
+      "energy": 0.28,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Walk",
+      "frame": 113,
+      "energy": 0.25,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Run",
+      "frame": 115,
+      "energy": 0.4,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Run",
+      "frame": 124,
+      "energy": 0.4978947368421053,
+      "activeArcs": 4,
+      "anchorError": 0
+    },
+    {
+      "clip": "Run",
+      "frame": 134,
+      "energy": 0.4,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Thunderbite",
+      "frame": 136,
+      "energy": 0.2,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Thunderbite",
+      "frame": 154,
+      "energy": 1.0,
+      "activeArcs": 16,
+      "anchorError": 1.4901161193847656e-08
+    },
+    {
+      "clip": "Thunderbite",
+      "frame": 172,
+      "energy": 0.2,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Roar",
+      "frame": 174,
+      "energy": 0.25,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Roar",
+      "frame": 200,
+      "energy": 0.9830188679245283,
+      "activeArcs": 16,
+      "anchorError": 7.450580596923828e-09
+    },
+    {
+      "clip": "Roar",
+      "frame": 227,
+      "energy": 0.25,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Tail_whip",
+      "frame": 229,
+      "energy": 0.2,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Tail_whip",
+      "frame": 244,
+      "energy": 0.9709677419354839,
+      "activeArcs": 12,
+      "anchorError": 1.862645149230957e-09
+    },
+    {
+      "clip": "Tail_whip",
+      "frame": 260,
+      "energy": 0.2,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Charge",
+      "frame": 262,
+      "energy": 0.15,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Charge",
+      "frame": 291,
+      "energy": 0.65,
+      "activeArcs": 17,
+      "anchorError": 7.450580596923828e-09
+    },
+    {
+      "clip": "Charge",
+      "frame": 320,
+      "energy": 1.0,
+      "activeArcs": 18,
+      "anchorError": 7.450580596923828e-09
+    },
+    {
+      "clip": "Stalk",
+      "frame": 322,
+      "energy": 0.2,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Stalk",
+      "frame": 352,
+      "energy": 0.25,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Stalk",
+      "frame": 382,
+      "energy": 0.2,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Belly_crawl",
+      "frame": 384,
+      "energy": 0.14,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Belly_crawl",
+      "frame": 420,
+      "energy": 0.16,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Belly_crawl",
+      "frame": 456,
+      "energy": 0.14,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Backstep",
+      "frame": 458,
+      "energy": 0.25,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Backstep",
+      "frame": 476,
+      "energy": 0.3,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Backstep",
+      "frame": 494,
+      "energy": 0.25,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Turn_left",
+      "frame": 496,
+      "energy": 0.25,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Turn_left",
+      "frame": 514,
+      "energy": 0.35,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Turn_left",
+      "frame": 532,
+      "energy": 0.25,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Turn_right",
+      "frame": 534,
+      "energy": 0.25,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Turn_right",
+      "frame": 552,
+      "energy": 0.35,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Turn_right",
+      "frame": 570,
+      "energy": 0.25,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Walk_start",
+      "frame": 572,
+      "energy": 0.18,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Walk_start",
+      "frame": 584,
+      "energy": 0.3,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Walk_start",
+      "frame": 596,
+      "energy": 0.25,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Walk_stop",
+      "frame": 598,
+      "energy": 0.25,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Walk_stop",
+      "frame": 610,
+      "energy": 0.3,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Walk_stop",
+      "frame": 622,
+      "energy": 0.18,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Float_idle",
+      "frame": 624,
+      "energy": 0.12,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Float_idle",
+      "frame": 672,
+      "energy": 0.2,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Float_idle",
+      "frame": 720,
+      "energy": 0.12,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Swim",
+      "frame": 722,
+      "energy": 0.25,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Swim",
+      "frame": 746,
+      "energy": 0.3,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Swim",
+      "frame": 770,
+      "energy": 0.25,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Swim_fast",
+      "frame": 772,
+      "energy": 0.4,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Swim_fast",
+      "frame": 787,
+      "energy": 0.5,
+      "activeArcs": 4,
+      "anchorError": 0
+    },
+    {
+      "clip": "Swim_fast",
+      "frame": 802,
+      "energy": 0.4,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Dive",
+      "frame": 804,
+      "energy": 0.25,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Dive",
+      "frame": 828,
+      "energy": 0.38,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Dive",
+      "frame": 852,
+      "energy": 0.25,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Surface",
+      "frame": 854,
+      "energy": 0.25,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Surface",
+      "frame": 878,
+      "energy": 0.4,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Surface",
+      "frame": 902,
+      "energy": 0.25,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Water_entry",
+      "frame": 904,
+      "energy": 0.18,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Water_entry",
+      "frame": 934,
+      "energy": 0.35,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Water_entry",
+      "frame": 964,
+      "energy": 0.25,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Water_exit",
+      "frame": 966,
+      "energy": 0.25,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Water_exit",
+      "frame": 1002,
+      "energy": 0.45,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Water_exit",
+      "frame": 1038,
+      "energy": 0.18,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Lunge",
+      "frame": 1040,
+      "energy": 0.25,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Lunge",
+      "frame": 1055,
+      "energy": 0.9,
+      "activeArcs": 16,
+      "anchorError": 0
+    },
+    {
+      "clip": "Lunge",
+      "frame": 1070,
+      "energy": 0.2,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Bite_hold",
+      "frame": 1072,
+      "energy": 0.3,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Bite_hold",
+      "frame": 1096,
+      "energy": 0.75,
+      "activeArcs": 16,
+      "anchorError": 0
+    },
+    {
+      "clip": "Bite_hold",
+      "frame": 1120,
+      "energy": 0.3,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Death_roll",
+      "frame": 1122,
+      "energy": 0.35,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Death_roll",
+      "frame": 1152,
+      "energy": 0.85,
+      "activeArcs": 18,
+      "anchorError": 7.450580596923828e-09
+    },
+    {
+      "clip": "Death_roll",
+      "frame": 1182,
+      "energy": 0.25,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Tail_sweep",
+      "frame": 1184,
+      "energy": 0.25,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Tail_sweep",
+      "frame": 1205,
+      "energy": 0.9,
+      "activeArcs": 12,
+      "anchorError": 0
+    },
+    {
+      "clip": "Tail_sweep",
+      "frame": 1226,
+      "energy": 0.2,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Electric_burst",
+      "frame": 1228,
+      "energy": 0.8,
+      "activeArcs": 18,
+      "anchorError": 1.4901161193847656e-08
+    },
+    {
+      "clip": "Electric_burst",
+      "frame": 1255,
+      "energy": 1.0,
+      "activeArcs": 18,
+      "anchorError": 0
+    },
+    {
+      "clip": "Electric_burst",
+      "frame": 1282,
+      "energy": 0.18,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Lie_down",
+      "frame": 1284,
+      "energy": 0.18,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Lie_down",
+      "frame": 1314,
+      "energy": 0.12,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Lie_down",
+      "frame": 1344,
+      "energy": 0.06,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Rest_idle",
+      "frame": 1346,
+      "energy": 0.06,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Rest_idle",
+      "frame": 1418,
+      "energy": 0.1,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Rest_idle",
+      "frame": 1490,
+      "energy": 0.06,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Rise",
+      "frame": 1492,
+      "energy": 0.06,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Rise",
+      "frame": 1522,
+      "energy": 0.15,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Rise",
+      "frame": 1552,
+      "energy": 0.18,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Feed",
+      "frame": 1554,
+      "energy": 0.18,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Feed",
+      "frame": 1590,
+      "energy": 0.45,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Feed",
+      "frame": 1626,
+      "energy": 0.18,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Hit_left",
+      "frame": 1628,
+      "energy": 0.35,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Hit_left",
+      "frame": 1637,
+      "energy": 0.4,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Hit_left",
+      "frame": 1646,
+      "energy": 0.18,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Hit_right",
+      "frame": 1648,
+      "energy": 0.35,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Hit_right",
+      "frame": 1657,
+      "energy": 0.4,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Hit_right",
+      "frame": 1666,
+      "energy": 0.18,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Death",
+      "frame": 1668,
+      "energy": 0.45,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Death",
+      "frame": 1704,
+      "energy": 0.1,
+      "activeArcs": 0,
+      "anchorError": 0
+    },
+    {
+      "clip": "Death",
+      "frame": 1740,
+      "energy": 0.0,
+      "activeArcs": 0,
+      "anchorError": 0
+    }
+  ],
+  "arcs": 18,
+  "emissionSockets": 3,
+  "bones": 82
+}

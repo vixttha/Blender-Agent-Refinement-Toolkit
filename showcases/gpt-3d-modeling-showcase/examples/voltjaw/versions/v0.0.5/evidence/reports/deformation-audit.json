@@ -1,0 +1,262 @@
+[
+  {
+    "clip": "Stalk",
+    "samples": 9,
+    "minAreaRatio": 0.3227167993964614,
+    "maxAreaRatio": 2.60171641245503,
+    "nonFinite": 0,
+    "below": 0,
+    "above": 0,
+    "rigidScaleDrift": 3.4091609891727e-8
+  },
+  {
+    "clip": "Belly_crawl",
+    "samples": 9,
+    "minAreaRatio": 0.10292926232309801,
+    "maxAreaRatio": 2.925526370658039,
+    "nonFinite": 0,
+    "below": 0,
+    "above": 0,
+    "rigidScaleDrift": 7.713368634127879e-8
+  },
+  {
+    "clip": "Backstep",
+    "samples": 9,
+    "minAreaRatio": 0.6483756352960162,
+    "maxAreaRatio": 1.7618087779592655,
+    "nonFinite": 0,
+    "below": 0,
+    "above": 0,
+    "rigidScaleDrift": 2.4996688076305726e-8
+  },
+  {
+    "clip": "Turn_left",
+    "samples": 9,
+    "minAreaRatio": 0.14518342212236923,
+    "maxAreaRatio": 2.3749223783266307,
+    "nonFinite": 0,
+    "below": 0,
+    "above": 0,
+    "rigidScaleDrift": 8.452746427275468e-8
+  },
+  {
+    "clip": "Turn_right",
+    "samples": 9,
+    "minAreaRatio": 0.314341316271552,
+    "maxAreaRatio": 2.31071676995119,
+    "nonFinite": 0,
+    "below": 0,
+    "above": 0,
+    "rigidScaleDrift": 8.452566736325064e-8
+  },
+  {
+    "clip": "Walk_start",
+    "samples": 9,
+    "minAreaRatio": 0.5742982241598907,
+    "maxAreaRatio": 3.7163207394665885,
+    "nonFinite": 0,
+    "below": 0,
+    "above": 0,
+    "rigidScaleDrift": 7.866131910362087e-8
+  },
+  {
+    "clip": "Walk_stop",
+    "samples": 9,
+    "minAreaRatio": 0.6765452947557465,
+    "maxAreaRatio": 2.8695041680584783,
+    "nonFinite": 0,
+    "below": 0,
+    "above": 0,
+    "rigidScaleDrift": 6.596144459185969e-8
+  },
+  {
+    "clip": "Float_idle",
+    "samples": 9,
+    "minAreaRatio": 0.6167265098659765,
+    "maxAreaRatio": 1.3805327167005206,
+    "nonFinite": 0,
+    "below": 0,
+    "above": 0,
+    "rigidScaleDrift": 1.9168204510984205e-8
+  },
+  {
+    "clip": "Swim",
+    "samples": 9,
+    "minAreaRatio": 0.2681856211180008,
+    "maxAreaRatio": 3.1870278620395864,
+    "nonFinite": 0,
+    "below": 0,
+    "above": 0,
+    "rigidScaleDrift": 4.5839851050261454e-8
+  },
+  {
+    "clip": "Swim_fast",
+    "samples": 9,
+    "minAreaRatio": 0.2681856211180008,
+    "maxAreaRatio": 3.1870278620395864,
+    "nonFinite": 0,
+    "below": 0,
+    "above": 0,
+    "rigidScaleDrift": 4.5839851050261454e-8
+  },
+  {
+    "clip": "Dive",
+    "samples": 9,
+    "minAreaRatio": 0.2681853329625031,
+    "maxAreaRatio": 3.187028410862528,
+    "nonFinite": 0,
+    "below": 0,
+    "above": 0,
+    "rigidScaleDrift": 4.596687027409501e-8
+  },
+  {
+    "clip": "Surface",
+    "samples": 9,
+    "minAreaRatio": 0.26818533296249836,
+    "maxAreaRatio": 3.1870284108625477,
+    "nonFinite": 0,
+    "below": 0,
+    "above": 0,
+    "rigidScaleDrift": 4.596687027409501e-8
+  },
+  {
+    "clip": "Water_entry",
+    "samples": 9,
+    "minAreaRatio": 0.26818558526999375,
+    "maxAreaRatio": 3.1870278995062913,
+    "nonFinite": 0,
+    "below": 0,
+    "above": 0,
+    "rigidScaleDrift": 4.583764946661589e-8
+  },
+  {
+    "clip": "Water_exit",
+    "samples": 9,
+    "minAreaRatio": 0.2681855363613304,
+    "maxAreaRatio": 3.1870280234579558,
+    "nonFinite": 0,
+    "below": 0,
+    "above": 0,
+    "rigidScaleDrift": 6.260965878486306e-8
+  },
+  {
+    "clip": "Lunge",
+    "samples": 9,
+    "minAreaRatio": 0.36178304705909353,
+    "maxAreaRatio": 3.1171880834213277,
+    "nonFinite": 0,
+    "below": 0,
+    "above": 0,
+    "rigidScaleDrift": 2.978754605154011e-8
+  },
+  {
+    "clip": "Bite_hold",
+    "samples": 9,
+    "minAreaRatio": 0.9623206126160194,
+    "maxAreaRatio": 1.0380344311872025,
+    "nonFinite": 0,
+    "below": 0,
+    "above": 0,
+    "rigidScaleDrift": 5.463022093240712e-9
+  },
+  {
+    "clip": "Death_roll",
+    "samples": 9,
+    "minAreaRatio": 0.5926648055359431,
+    "maxAreaRatio": 2.036124334554121,
+    "nonFinite": 0,
+    "below": 0,
+    "above": 0,
+    "rigidScaleDrift": 7.075337193125254e-8
+  },
+  {
+    "clip": "Tail_sweep",
+    "samples": 9,
+    "minAreaRatio": 0.8700167899495205,
+    "maxAreaRatio": 1.1384794410105163,
+    "nonFinite": 0,
+    "below": 0,
+    "above": 0,
+    "rigidScaleDrift": 5.463022093240712e-9
+  },
+  {
+    "clip": "Electric_burst",
+    "samples": 9,
+    "minAreaRatio": 0.6650661465451512,
+    "maxAreaRatio": 1.400321307547643,
+    "nonFinite": 0,
+    "below": 0,
+    "above": 0,
+    "rigidScaleDrift": 3.038694140838231e-8
+  },
+  {
+    "clip": "Lie_down",
+    "samples": 9,
+    "minAreaRatio": 0.22143431199261074,
+    "maxAreaRatio": 2.8276086468923842,
+    "nonFinite": 0,
+    "below": 0,
+    "above": 0,
+    "rigidScaleDrift": 8.837609136974027e-8
+  },
+  {
+    "clip": "Rest_idle",
+    "samples": 9,
+    "minAreaRatio": 0.21772163045842682,
+    "maxAreaRatio": 2.843450356809964,
+    "nonFinite": 0,
+    "below": 0,
+    "above": 0,
+    "rigidScaleDrift": 1.0037276532156187e-7
+  },
+  {
+    "clip": "Rise",
+    "samples": 9,
+    "minAreaRatio": 0.22143426777856443,
+    "maxAreaRatio": 2.82760881455412,
+    "nonFinite": 0,
+    "below": 0,
+    "above": 0,
+    "rigidScaleDrift": 1.0037276532156187e-7
+  },
+  {
+    "clip": "Feed",
+    "samples": 9,
+    "minAreaRatio": 0.9485025468516969,
+    "maxAreaRatio": 1.0626587466196473,
+    "nonFinite": 0,
+    "below": 0,
+    "above": 0,
+    "rigidScaleDrift": 5.463022093240712e-9
+  },
+  {
+    "clip": "Hit_left",
+    "samples": 9,
+    "minAreaRatio": 0.950834967610584,
+    "maxAreaRatio": 1.0486287686270443,
+    "nonFinite": 0,
+    "below": 0,
+    "above": 0,
+    "rigidScaleDrift": 5.525823327823221e-9
+  },
+  {
+    "clip": "Hit_right",
+    "samples": 9,
+    "minAreaRatio": 0.9508349676336083,
+    "maxAreaRatio": 1.0486287686270441,
+    "nonFinite": 0,
+    "below": 0,
+    "above": 0,
+    "rigidScaleDrift": 5.525823327823221e-9
+  },
+  {
+    "clip": "Death",
+    "samples": 9,
+    "minAreaRatio": 0.2214340861771637,
+    "maxAreaRatio": 2.8276084821449587,
+    "nonFinite": 0,
+    "below": 0,
+    "above": 0,
+    "rigidScaleDrift": 8.835356690478478e-8
+  }
+]

@@ -1,0 +1,298 @@
+{
+  "samples": 825,
+  "checkedToothPairs": 399300,
+  "broadPhasePairs": 493,
+  "opposingToothIntersections": 0,
+  "collisionExamples": [],
+  "roundtrip": true,
+  "missing": [],
+  "maxPosition": 0.02754764377824049,
+  "maxExtent": 0.025547525703961068,
+  "positionByAnchor": {
+    "Voltjaw_root": 1.4110902384535916e-7,
+    "spine_0": 3.3687536380626154e-7,
+    "spine_2": 3.1127679969814e-7,
+    "spine_4": 4.440208066137331e-7,
+    "neck_0": 2.7140598396505503e-7,
+    "neck_2": 3.4219383563537573e-7,
+    "front_L_hip": 3.4721978254733613e-7,
+    "front_R_hip": 3.7192954256579234e-7,
+    "rear_L_hip": 4.720992760153163e-7,
+    "rear_R_hip": 3.719420168349851e-7,
+    "front_L_knee": 0.00840907970538014,
+    "front_R_knee": 0.008886431159060564,
+    "rear_L_knee": 0.006160721956809192,
+    "rear_R_knee": 0.02754764377824049,
+    "front_L_ankle": 0.02554741426480681,
+    "front_R_ankle": 0.007986313475293917,
+    "rear_L_ankle": 0.007985887826463927,
+    "rear_R_ankle": 0.02554731213194786,
+    "body_pivot": 2.85823490853047e-7,
+    "continuous_torso": 0,
+    "continuous_skinned_tail": 0,
+    "head_pivot": 3.807047865776075e-7,
+    "jaw_hinge": 0.00011299541846390805,
+    "sculpted_lower_jaw": 0,
+    "tail_0": 3.5168877120697434e-7,
+    "tail_7": 0.01582822253479333,
+    "fork_-1": 0.016582389494906095,
+    "fork_1": 0.01655855051879962,
+    "front_L_foot": 0,
+    "front_R_foot": 0,
+    "rear_L_foot": 0,
+    "rear_R_foot": 0,
+    "eye_-1_0": 0.0001696576814630842,
+    "eye_-1_1": 0.00024471341318934935,
+    "eye_1_0": 0.00016965529286446093,
+    "eye_1_1": 0.0002447350349423989
+  },
+  "extentByAnchor": {
+    "continuous_torso": 5.613214746315897e-7,
+    "continuous_skinned_tail": 0.015752978731357795,
+    "sculpted_lower_jaw": 0.0005057256444217973,
+    "front_L_foot": 0.025547525703961068,
+    "front_R_foot": 0.00798614895109273,
+    "rear_L_foot": 0.00798608161409062,
+    "rear_R_foot": 0.025547229062380914,
+    "eye_-1_0": 0.00017039658078054392,
+    "eye_-1_1": 0.00024537346903832674,
+    "eye_1_0": 0.0001703941501854157,
+    "eye_1_1": 0.0002453951261120791
+  },
+  "clipDrift": {
+    "Idle": {
+      "position": 6.507743378565123e-7,
+      "extent": 3.0829796547581833e-7
+    },
+    "Walk": {
+      "position": 0.0023035599461342813,
+      "extent": 0.0023581713477816117
+    },
+    "Run": {
+      "position": 0.02754764377824049,
+      "extent": 0.025547525703961068
+    },
+    "Thunderbite": {
+      "position": 7.622650126727656e-7,
+      "extent": 5.504147205272881e-7
+    },
+    "Roar": {
+      "position": 0.000001022733174575986,
+      "extent": 5.045750172780842e-7
+    },
+    "Tail_whip": {
+      "position": 8.083099061382561e-7,
+      "extent": 5.593538916712946e-7
+    },
+    "Charge": {
+      "position": 0.0000011770061633494228,
+      "extent": 7.296208710096847e-7
+    },
+    "Stalk": {
+      "position": 4.2241778522775377e-7,
+      "extent": 4.7215609438492484e-7
+    },
+    "Belly_crawl": {
+      "position": 7.520930168753261e-7,
+      "extent": 5.254053179839189e-7
+    },
+    "Backstep": {
+      "position": 9.69030729284454e-7,
+      "extent": 4.988127371910462e-7
+    },
+    "Turn_left": {
+      "position": 5.713514807424341e-7,
+      "extent": 4.6878227249132133e-7
+    },
+    "Turn_right": {
+      "position": 5.713514807424341e-7,
+      "extent": 4.116051486780907e-7
+    },
+    "Walk_start": {
+      "position": 4.903805624888889e-7,
+      "extent": 3.0775747428982174e-7
+    },
+    "Walk_stop": {
+      "position": 6.66912386548944e-7,
+      "extent": 4.836232171015974e-7
+    },
+    "Float_idle": {
+      "position": 7.691004972461487e-7,
+      "extent": 4.29867648222027e-7
+    },
+    "Swim": {
+      "position": 0.0000010239544678768305,
+      "extent": 4.7359679533992017e-7
+    },
+    "Swim_fast": {
+      "position": 0.0000015859372347221975,
+      "extent": 0.0000012167239124217287
+    },
+    "Dive": {
+      "position": 5.694062562558004e-7,
+      "extent": 6.46900538727037e-7
+    },
+    "Surface": {
+      "position": 6.269617129171698e-7,
+      "extent": 7.276337804328809e-7
+    },
+    "Water_entry": {
+      "position": 5.813366834987457e-7,
+      "extent": 5.817928870606593e-7
+    },
+    "Water_exit": {
+      "position": 8.013050920767587e-7,
+      "extent": 7.245205967422323e-7
+    },
+    "Lunge": {
+      "position": 4.4246068237324363e-7,
+      "extent": 3.709515792191241e-7
+    },
+    "Bite_hold": {
+      "position": 4.7232005080135257e-7,
+      "extent": 3.8610115775339786e-7
+    },
+    "Death_roll": {
+      "position": 5.710393967229585e-7,
+      "extent": 5.976289329490863e-7
+    },
+    "Tail_sweep": {
+      "position": 7.592374476373358e-7,
+      "extent": 4.2350417239211844e-7
+    },
+    "Electric_burst": {
+      "position": 4.2899459656231556e-7,
+      "extent": 4.028180189977068e-7
+    },
+    "Lie_down": {
+      "position": 4.799728360924518e-7,
+      "extent": 4.275583045520664e-7
+    },
+    "Rest_idle": {
+      "position": 6.109737416221351e-7,
+      "extent": 3.996864704416795e-7
+    },
+    "Rise": {
+      "position": 6.171116717517006e-7,
+      "extent": 4.562842549519381e-7
+    },
+    "Feed": {
+      "position": 6.034886098865593e-7,
+      "extent": 3.468405075218739e-7
+    },
+    "Hit_left": {
+      "position": 4.320353365281952e-7,
+      "extent": 3.1211337529090015e-7
+    },
+    "Hit_right": {
+      "position": 3.834696244518998e-7,
+      "extent": 3.09556161971737e-7
+    },
+    "Death": {
+      "position": 4.837654085521832e-7,
+      "extent": 5.348117049532761e-7
+    }
+  },
+  "channelCoverage": {
+    "Idle": [],
+    "Walk": [],
+    "Run": [],
+    "Thunderbite": [],
+    "Roar": [],
+    "Tail_whip": [],
+    "Charge": [],
+    "Stalk": [],
+    "Belly_crawl": [],
+    "Backstep": [],
+    "Turn_left": [],
+    "Turn_right": [],
+    "Walk_start": [],
+    "Walk_stop": [],
+    "Float_idle": [],
+    "Swim": [],
+    "Swim_fast": [],
+    "Dive": [],
+    "Surface": [],
+    "Water_entry": [],
+    "Water_exit": [],
+    "Lunge": [],
+    "Bite_hold": [],
+    "Death_roll": [],
+    "Tail_sweep": [],
+    "Electric_burst": [],
+    "Lie_down": [],
+    "Rest_idle": [],
+    "Rise": [],
+    "Feed": [],
+    "Hit_left": [],
+    "Hit_right": [],
+    "Death": []
+  },
+  "durationDelta": {
+    "Idle": 9.5367431640625e-7,
+    "Walk": 9.5367431640625e-7,
+    "Run": 9.5367431640625e-7,
+    "Thunderbite": 9.5367431640625e-7,
+    "Roar": 0.0000011920928955078125,
+    "Tail_whip": 0.0000010728836059570312,
+    "Charge": 9.5367431640625e-7,
+    "Stalk": 9.5367431640625e-7,
+    "Belly_crawl": 9.5367431640625e-7,
+    "Backstep": 9.5367431640625e-7,
+    "Turn_left": 9.5367431640625e-7,
+    "Turn_right": 9.5367431640625e-7,
+    "Walk_start": 9.5367431640625e-7,
+    "Walk_stop": 9.5367431640625e-7,
+    "Float_idle": 9.5367431640625e-7,
+    "Swim": 9.5367431640625e-7,
+    "Swim_fast": 9.5367431640625e-7,
+    "Dive": 9.5367431640625e-7,
+    "Surface": 9.5367431640625e-7,
+    "Water_entry": 9.5367431640625e-7,
+    "Water_exit": 9.5367431640625e-7,
+    "Lunge": 9.5367431640625e-7,
+    "Bite_hold": 9.5367431640625e-7,
+    "Death_roll": 9.5367431640625e-7,
+    "Tail_sweep": 9.5367431640625e-7,
+    "Electric_burst": 9.5367431640625e-7,
+    "Lie_down": 9.5367431640625e-7,
+    "Rest_idle": 9.5367431640625e-7,
+    "Rise": 9.5367431640625e-7,
+    "Feed": 9.5367431640625e-7,
+    "Hit_left": 0.0000010132789611816406,
+    "Hit_right": 0.0000010132789611816406,
+    "Death": 9.5367431640625e-7
+  },
+  "contact": {
+    "Idle": {
+      "source": {
+        "min": -0.0010163739556449947,
+        "maxStance": 0.0010163739556449947
+      },
+      "exported": {
+        "min": -0.0010163835723174712,
+        "maxStance": 0.0010163835723174712
+      }
+    },
+    "Walk": {
+      "source": {
+        "min": -0.0010239902483041524,
+        "maxStance": 0.001023529866975053
+      },
+      "exported": {
+        "min": -0.0010814890586416472,
+        "maxStance": 0.0010814890586416472
+      }
+    },
+    "Run": {
+      "source": {
+        "min": -0.0011103999257910614,
+        "maxStance": 0.0011103999257910614
+      },
+      "exported": {
+        "min": -0.0018132909288232587,
+        "maxStance": 0.0036752754882052657
+      }
+    }
+  }
+}

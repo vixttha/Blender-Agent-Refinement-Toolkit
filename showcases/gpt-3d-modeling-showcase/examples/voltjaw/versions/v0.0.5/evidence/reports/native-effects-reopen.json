@@ -1,0 +1,695 @@
+[
+  {
+    "clip": "Idle",
+    "frame": 1,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Idle",
+    "frame": 37,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Idle",
+    "frame": 73,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Walk",
+    "frame": 75,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Walk",
+    "frame": 94,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Walk",
+    "frame": 113,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Run",
+    "frame": 115,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Run",
+    "frame": 124,
+    "active": 4,
+    "anchorError": 0,
+    "effectTriangles": 512
+  },
+  {
+    "clip": "Run",
+    "frame": 134,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Thunderbite",
+    "frame": 136,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Thunderbite",
+    "frame": 154,
+    "active": 16,
+    "anchorError": 1.4901161193847656e-08,
+    "effectTriangles": 2048
+  },
+  {
+    "clip": "Thunderbite",
+    "frame": 172,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Roar",
+    "frame": 174,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Roar",
+    "frame": 200,
+    "active": 16,
+    "anchorError": 7.450580596923828e-09,
+    "effectTriangles": 2048
+  },
+  {
+    "clip": "Roar",
+    "frame": 227,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Tail_whip",
+    "frame": 229,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Tail_whip",
+    "frame": 244,
+    "active": 12,
+    "anchorError": 1.862645149230957e-09,
+    "effectTriangles": 1536
+  },
+  {
+    "clip": "Tail_whip",
+    "frame": 260,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Charge",
+    "frame": 262,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Charge",
+    "frame": 291,
+    "active": 17,
+    "anchorError": 7.450580596923828e-09,
+    "effectTriangles": 2176
+  },
+  {
+    "clip": "Charge",
+    "frame": 320,
+    "active": 18,
+    "anchorError": 7.450580596923828e-09,
+    "effectTriangles": 2304
+  },
+  {
+    "clip": "Stalk",
+    "frame": 322,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Stalk",
+    "frame": 352,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Stalk",
+    "frame": 382,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Belly_crawl",
+    "frame": 384,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Belly_crawl",
+    "frame": 420,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Belly_crawl",
+    "frame": 456,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Backstep",
+    "frame": 458,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Backstep",
+    "frame": 476,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Backstep",
+    "frame": 494,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Turn_left",
+    "frame": 496,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Turn_left",
+    "frame": 514,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Turn_left",
+    "frame": 532,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Turn_right",
+    "frame": 534,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Turn_right",
+    "frame": 552,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Turn_right",
+    "frame": 570,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Walk_start",
+    "frame": 572,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Walk_start",
+    "frame": 584,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Walk_start",
+    "frame": 596,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Walk_stop",
+    "frame": 598,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Walk_stop",
+    "frame": 610,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Walk_stop",
+    "frame": 622,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Float_idle",
+    "frame": 624,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Float_idle",
+    "frame": 672,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Float_idle",
+    "frame": 720,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Swim",
+    "frame": 722,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Swim",
+    "frame": 746,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Swim",
+    "frame": 770,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Swim_fast",
+    "frame": 772,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Swim_fast",
+    "frame": 787,
+    "active": 4,
+    "anchorError": 0,
+    "effectTriangles": 512
+  },
+  {
+    "clip": "Swim_fast",
+    "frame": 802,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Dive",
+    "frame": 804,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Dive",
+    "frame": 828,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Dive",
+    "frame": 852,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Surface",
+    "frame": 854,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Surface",
+    "frame": 878,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Surface",
+    "frame": 902,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Water_entry",
+    "frame": 904,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Water_entry",
+    "frame": 934,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Water_entry",
+    "frame": 964,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Water_exit",
+    "frame": 966,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Water_exit",
+    "frame": 1002,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Water_exit",
+    "frame": 1038,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Lunge",
+    "frame": 1040,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Lunge",
+    "frame": 1055,
+    "active": 16,
+    "anchorError": 0,
+    "effectTriangles": 2048
+  },
+  {
+    "clip": "Lunge",
+    "frame": 1070,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Bite_hold",
+    "frame": 1072,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Bite_hold",
+    "frame": 1096,
+    "active": 16,
+    "anchorError": 0,
+    "effectTriangles": 2048
+  },
+  {
+    "clip": "Bite_hold",
+    "frame": 1120,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Death_roll",
+    "frame": 1122,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Death_roll",
+    "frame": 1152,
+    "active": 18,
+    "anchorError": 7.450580596923828e-09,
+    "effectTriangles": 2304
+  },
+  {
+    "clip": "Death_roll",
+    "frame": 1182,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Tail_sweep",
+    "frame": 1184,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Tail_sweep",
+    "frame": 1205,
+    "active": 12,
+    "anchorError": 0,
+    "effectTriangles": 1536
+  },
+  {
+    "clip": "Tail_sweep",
+    "frame": 1226,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Electric_burst",
+    "frame": 1228,
+    "active": 18,
+    "anchorError": 1.4901161193847656e-08,
+    "effectTriangles": 2304
+  },
+  {
+    "clip": "Electric_burst",
+    "frame": 1255,
+    "active": 18,
+    "anchorError": 0,
+    "effectTriangles": 2304
+  },
+  {
+    "clip": "Electric_burst",
+    "frame": 1282,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Lie_down",
+    "frame": 1284,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Lie_down",
+    "frame": 1314,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Lie_down",
+    "frame": 1344,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Rest_idle",
+    "frame": 1346,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Rest_idle",
+    "frame": 1418,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Rest_idle",
+    "frame": 1490,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Rise",
+    "frame": 1492,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Rise",
+    "frame": 1522,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Rise",
+    "frame": 1552,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Feed",
+    "frame": 1554,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Feed",
+    "frame": 1590,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Feed",
+    "frame": 1626,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Hit_left",
+    "frame": 1628,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Hit_left",
+    "frame": 1637,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Hit_left",
+    "frame": 1646,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Hit_right",
+    "frame": 1648,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Hit_right",
+    "frame": 1657,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Hit_right",
+    "frame": 1666,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Death",
+    "frame": 1668,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Death",
+    "frame": 1704,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  },
+  {
+    "clip": "Death",
+    "frame": 1740,
+    "active": 0,
+    "anchorError": 0,
+    "effectTriangles": 0
+  }
+]

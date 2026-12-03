@@ -1,0 +1,1034 @@
+{
+  "version": 1,
+  "fps": 24,
+  "clips": [
+    {
+      "id": "Idle",
+      "frames": 72,
+      "group": "original",
+      "loop": true,
+      "distance": 0,
+      "yaw": 0,
+      "energy": [
+        0.18,
+        0.22,
+        0.3,
+        0.22,
+        0.18
+      ],
+      "effects": [
+        "dorsal"
+      ],
+      "events": [],
+      "inherited": true
+    },
+    {
+      "id": "Walk",
+      "frames": 38,
+      "group": "original",
+      "loop": true,
+      "distance": 0,
+      "yaw": 0,
+      "energy": [
+        0.25,
+        0.35,
+        0.28,
+        0.35,
+        0.25
+      ],
+      "effects": [
+        "dorsal"
+      ],
+      "events": [],
+      "inherited": true
+    },
+    {
+      "id": "Run",
+      "frames": 19,
+      "group": "original",
+      "loop": true,
+      "distance": 0,
+      "yaw": 0,
+      "energy": [
+        0.4,
+        0.65,
+        0.48,
+        0.65,
+        0.4
+      ],
+      "effects": [
+        "dorsal"
+      ],
+      "events": [],
+      "inherited": true
+    },
+    {
+      "id": "Thunderbite",
+      "frames": 36,
+      "group": "original",
+      "loop": false,
+      "distance": 0,
+      "yaw": 0,
+      "energy": [
+        0.2,
+        0.65,
+        1,
+        0.35,
+        0.2
+      ],
+      "effects": [
+        "dorsal",
+        "jaw"
+      ],
+      "events": [
+        {
+          "id": "anticipation",
+          "frame": 0
+        },
+        {
+          "id": "active",
+          "frame": 18
+        },
+        {
+          "id": "recovery",
+          "frame": 29
+        }
+      ],
+      "inherited": true
+    },
+    {
+      "id": "Roar",
+      "frames": 53,
+      "group": "original",
+      "loop": false,
+      "distance": 0,
+      "yaw": 0,
+      "energy": [
+        0.25,
+        0.55,
+        1,
+        0.7,
+        0.25
+      ],
+      "effects": [
+        "dorsal",
+        "jaw"
+      ],
+      "events": [
+        {
+          "id": "anticipation",
+          "frame": 0
+        },
+        {
+          "id": "active",
+          "frame": 27
+        },
+        {
+          "id": "recovery",
+          "frame": 42
+        }
+      ],
+      "inherited": true
+    },
+    {
+      "id": "Tail_whip",
+      "frames": 31,
+      "group": "original",
+      "loop": false,
+      "distance": 0,
+      "yaw": 0,
+      "energy": [
+        0.2,
+        0.55,
+        1,
+        0.3,
+        0.2
+      ],
+      "effects": [
+        "dorsal",
+        "tail"
+      ],
+      "events": [
+        {
+          "id": "anticipation",
+          "frame": 0
+        },
+        {
+          "id": "active",
+          "frame": 16
+        },
+        {
+          "id": "recovery",
+          "frame": 25
+        }
+      ],
+      "inherited": true
+    },
+    {
+      "id": "Charge",
+      "frames": 58,
+      "group": "original",
+      "loop": false,
+      "distance": 0,
+      "yaw": 0,
+      "energy": [
+        0.15,
+        0.35,
+        0.65,
+        0.9,
+        1
+      ],
+      "effects": [
+        "dorsal",
+        "jaw",
+        "tail"
+      ],
+      "events": [
+        {
+          "id": "anticipation",
+          "frame": 0
+        },
+        {
+          "id": "active",
+          "frame": 29
+        },
+        {
+          "id": "recovery",
+          "frame": 46
+        }
+      ],
+      "inherited": true
+    },
+    {
+      "id": "Stalk",
+      "frames": 60,
+      "group": "land",
+      "loop": true,
+      "distance": -0.32,
+      "yaw": 0,
+      "energy": [
+        0.2,
+        0.28,
+        0.25,
+        0.28,
+        0.2
+      ],
+      "effects": [
+        "dorsal"
+      ],
+      "events": [],
+      "terminal": false,
+      "trajectory": "linear",
+      "stance": {
+        "type": "periodic",
+        "duty": 0.64,
+        "phaseOffset": 0.5
+      }
+    },
+    {
+      "id": "Belly_crawl",
+      "frames": 72,
+      "group": "land",
+      "loop": true,
+      "distance": -0.2,
+      "yaw": 0,
+      "energy": [
+        0.14,
+        0.18,
+        0.16,
+        0.18,
+        0.14
+      ],
+      "effects": [
+        "dorsal"
+      ],
+      "events": [],
+      "terminal": false,
+      "trajectory": "linear",
+      "stance": {
+        "type": "periodic",
+        "duty": 0.64,
+        "phaseOffset": 0.5
+      }
+    },
+    {
+      "id": "Backstep",
+      "frames": 36,
+      "group": "land",
+      "loop": true,
+      "distance": 0.26,
+      "yaw": 0,
+      "energy": [
+        0.25,
+        0.35,
+        0.3,
+        0.35,
+        0.25
+      ],
+      "effects": [
+        "dorsal"
+      ],
+      "events": [],
+      "terminal": false,
+      "trajectory": "linear",
+      "stance": {
+        "type": "periodic",
+        "duty": 0.64,
+        "phaseOffset": 0.5
+      }
+    },
+    {
+      "id": "Turn_left",
+      "frames": 36,
+      "group": "land",
+      "loop": false,
+      "distance": 0,
+      "yaw": 0.55,
+      "energy": [
+        0.25,
+        0.32,
+        0.35,
+        0.3,
+        0.25
+      ],
+      "effects": [
+        "dorsal"
+      ],
+      "events": [],
+      "terminal": false,
+      "trajectory": "linear",
+      "stance": {
+        "type": "periodic",
+        "duty": 0.64,
+        "phaseOffset": 0.5
+      }
+    },
+    {
+      "id": "Turn_right",
+      "frames": 36,
+      "group": "land",
+      "loop": false,
+      "distance": 0,
+      "yaw": -0.55,
+      "energy": [
+        0.25,
+        0.32,
+        0.35,
+        0.3,
+        0.25
+      ],
+      "effects": [
+        "dorsal"
+      ],
+      "events": [],
+      "terminal": false,
+      "trajectory": "linear",
+      "stance": {
+        "type": "periodic",
+        "duty": 0.64,
+        "phaseOffset": 0.5
+      }
+    },
+    {
+      "id": "Walk_start",
+      "frames": 24,
+      "group": "land",
+      "loop": false,
+      "distance": -0.12,
+      "yaw": 0,
+      "energy": [
+        0.18,
+        0.23,
+        0.3,
+        0.32,
+        0.25
+      ],
+      "effects": [
+        "dorsal"
+      ],
+      "events": [],
+      "terminal": false,
+      "trajectory": "accelerate",
+      "stance": {
+        "type": "start-stop",
+        "swingWindows": [
+          [
+            0.06,
+            0.44
+          ],
+          [
+            0.5,
+            0.88
+          ]
+        ]
+      }
+    },
+    {
+      "id": "Walk_stop",
+      "frames": 24,
+      "group": "land",
+      "loop": false,
+      "distance": -0.12,
+      "yaw": 0,
+      "energy": [
+        0.25,
+        0.32,
+        0.3,
+        0.23,
+        0.18
+      ],
+      "effects": [
+        "dorsal"
+      ],
+      "events": [],
+      "terminal": false,
+      "trajectory": "decelerate",
+      "stance": {
+        "type": "start-stop",
+        "swingWindows": [
+          [
+            0.06,
+            0.44
+          ],
+          [
+            0.5,
+            0.88
+          ]
+        ]
+      }
+    },
+    {
+      "id": "Float_idle",
+      "frames": 96,
+      "group": "water",
+      "loop": true,
+      "distance": 0,
+      "yaw": 0,
+      "energy": [
+        0.12,
+        0.16,
+        0.2,
+        0.16,
+        0.12
+      ],
+      "effects": [
+        "dorsal"
+      ],
+      "events": [],
+      "terminal": false
+    },
+    {
+      "id": "Swim",
+      "frames": 48,
+      "group": "water",
+      "loop": true,
+      "distance": -1.5,
+      "yaw": 0,
+      "energy": [
+        0.25,
+        0.35,
+        0.3,
+        0.35,
+        0.25
+      ],
+      "effects": [
+        "dorsal"
+      ],
+      "events": [],
+      "terminal": false
+    },
+    {
+      "id": "Swim_fast",
+      "frames": 30,
+      "group": "water",
+      "loop": true,
+      "distance": -2.4,
+      "yaw": 0,
+      "energy": [
+        0.4,
+        0.6,
+        0.5,
+        0.6,
+        0.4
+      ],
+      "effects": [
+        "dorsal"
+      ],
+      "events": [],
+      "terminal": false
+    },
+    {
+      "id": "Dive",
+      "frames": 48,
+      "group": "water",
+      "loop": false,
+      "distance": -0.65,
+      "yaw": 0,
+      "energy": [
+        0.25,
+        0.32,
+        0.38,
+        0.35,
+        0.25
+      ],
+      "effects": [
+        "dorsal"
+      ],
+      "events": [],
+      "terminal": false,
+      "depthChange": -0.85
+    },
+    {
+      "id": "Surface",
+      "frames": 48,
+      "group": "water",
+      "loop": false,
+      "distance": -0.55,
+      "yaw": 0,
+      "energy": [
+        0.25,
+        0.35,
+        0.4,
+        0.35,
+        0.25
+      ],
+      "effects": [
+        "dorsal"
+      ],
+      "events": [],
+      "terminal": false,
+      "depthChange": 0.85
+    },
+    {
+      "id": "Water_entry",
+      "frames": 60,
+      "group": "water",
+      "loop": false,
+      "distance": -5,
+      "yaw": 0,
+      "energy": [
+        0.18,
+        0.25,
+        0.35,
+        0.3,
+        0.25
+      ],
+      "effects": [
+        "dorsal"
+      ],
+      "events": [],
+      "terminal": false,
+      "shoreline": {
+        "terrain": [
+          [
+            -8,
+            -0.5
+          ],
+          [
+            -4,
+            -0.5
+          ],
+          [
+            -1.4,
+            1.25
+          ],
+          [
+            5,
+            1.25
+          ]
+        ],
+        "stageHeight": 1.25,
+        "mode": "entry"
+      }
+    },
+    {
+      "id": "Water_exit",
+      "frames": 72,
+      "group": "water",
+      "loop": false,
+      "distance": -5,
+      "yaw": 0,
+      "energy": [
+        0.25,
+        0.35,
+        0.45,
+        0.35,
+        0.18
+      ],
+      "effects": [
+        "dorsal"
+      ],
+      "events": [],
+      "terminal": false,
+      "shoreline": {
+        "terrain": [
+          [
+            -10,
+            1.25
+          ],
+          [
+            -3.5,
+            1.25
+          ],
+          [
+            -0.6,
+            -0.5
+          ],
+          [
+            5,
+            -0.5
+          ]
+        ],
+        "stageHeight": 1.25,
+        "mode": "exit"
+      }
+    },
+    {
+      "id": "Lunge",
+      "frames": 30,
+      "group": "combat",
+      "loop": false,
+      "distance": -0.65,
+      "yaw": 0,
+      "energy": [
+        0.25,
+        0.5,
+        0.9,
+        0.45,
+        0.2
+      ],
+      "effects": [
+        "dorsal",
+        "jaw"
+      ],
+      "events": [
+        {
+          "id": "anticipation",
+          "frame": 0
+        },
+        {
+          "id": "active",
+          "frame": 15
+        },
+        {
+          "id": "recovery",
+          "frame": 24
+        }
+      ],
+      "terminal": false,
+      "trajectory": "lunge"
+    },
+    {
+      "id": "Bite_hold",
+      "frames": 48,
+      "group": "combat",
+      "loop": false,
+      "distance": 0,
+      "yaw": 0,
+      "energy": [
+        0.3,
+        0.65,
+        0.75,
+        0.55,
+        0.3
+      ],
+      "effects": [
+        "dorsal",
+        "jaw"
+      ],
+      "events": [
+        {
+          "id": "anticipation",
+          "frame": 0
+        },
+        {
+          "id": "active",
+          "frame": 24
+        },
+        {
+          "id": "recovery",
+          "frame": 38
+        }
+      ],
+      "terminal": false
+    },
+    {
+      "id": "Death_roll",
+      "frames": 60,
+      "group": "combat",
+      "loop": false,
+      "distance": 0,
+      "yaw": 0,
+      "energy": [
+        0.35,
+        0.65,
+        0.85,
+        0.65,
+        0.25
+      ],
+      "effects": [
+        "dorsal",
+        "jaw",
+        "tail"
+      ],
+      "events": [
+        {
+          "id": "anticipation",
+          "frame": 0
+        },
+        {
+          "id": "active",
+          "frame": 30
+        },
+        {
+          "id": "recovery",
+          "frame": 48
+        }
+      ],
+      "terminal": false,
+      "fixture": "water"
+    },
+    {
+      "id": "Tail_sweep",
+      "frames": 42,
+      "group": "combat",
+      "loop": false,
+      "distance": 0,
+      "yaw": 0,
+      "energy": [
+        0.25,
+        0.55,
+        0.9,
+        0.4,
+        0.2
+      ],
+      "effects": [
+        "dorsal",
+        "tail"
+      ],
+      "events": [
+        {
+          "id": "anticipation",
+          "frame": 0
+        },
+        {
+          "id": "active",
+          "frame": 21
+        },
+        {
+          "id": "recovery",
+          "frame": 34
+        }
+      ],
+      "terminal": false
+    },
+    {
+      "id": "Electric_burst",
+      "frames": 54,
+      "group": "combat",
+      "loop": false,
+      "distance": 0,
+      "yaw": 0,
+      "energy": [
+        0.8,
+        0.95,
+        1,
+        0.35,
+        0.18
+      ],
+      "effects": [
+        "dorsal",
+        "jaw",
+        "tail"
+      ],
+      "events": [
+        {
+          "id": "anticipation",
+          "frame": 0
+        },
+        {
+          "id": "discharge",
+          "frame": 27
+        },
+        {
+          "id": "recovery",
+          "frame": 43
+        }
+      ],
+      "terminal": false
+    },
+    {
+      "id": "Lie_down",
+      "frames": 60,
+      "group": "natural",
+      "loop": false,
+      "distance": 0,
+      "yaw": 0,
+      "energy": [
+        0.18,
+        0.15,
+        0.12,
+        0.08,
+        0.06
+      ],
+      "effects": [
+        "dorsal"
+      ],
+      "events": [],
+      "terminal": false
+    },
+    {
+      "id": "Rest_idle",
+      "frames": 144,
+      "group": "natural",
+      "loop": true,
+      "distance": 0,
+      "yaw": 0,
+      "energy": [
+        0.06,
+        0.08,
+        0.1,
+        0.08,
+        0.06
+      ],
+      "effects": [
+        "dorsal"
+      ],
+      "events": [],
+      "terminal": false
+    },
+    {
+      "id": "Rise",
+      "frames": 60,
+      "group": "natural",
+      "loop": false,
+      "distance": 0,
+      "yaw": 0,
+      "energy": [
+        0.06,
+        0.1,
+        0.15,
+        0.18,
+        0.18
+      ],
+      "effects": [
+        "dorsal"
+      ],
+      "events": [],
+      "terminal": false
+    },
+    {
+      "id": "Feed",
+      "frames": 72,
+      "group": "natural",
+      "loop": false,
+      "distance": 0,
+      "yaw": 0,
+      "energy": [
+        0.18,
+        0.28,
+        0.45,
+        0.3,
+        0.18
+      ],
+      "effects": [
+        "dorsal",
+        "jaw"
+      ],
+      "events": [],
+      "terminal": false
+    },
+    {
+      "id": "Hit_left",
+      "frames": 18,
+      "group": "reaction",
+      "loop": false,
+      "distance": 0,
+      "yaw": 0,
+      "energy": [
+        0.35,
+        0.65,
+        0.4,
+        0.25,
+        0.18
+      ],
+      "effects": [
+        "dorsal"
+      ],
+      "events": [],
+      "terminal": false
+    },
+    {
+      "id": "Hit_right",
+      "frames": 18,
+      "group": "reaction",
+      "loop": false,
+      "distance": 0,
+      "yaw": 0,
+      "energy": [
+        0.35,
+        0.65,
+        0.4,
+        0.25,
+        0.18
+      ],
+      "effects": [
+        "dorsal"
+      ],
+      "events": [],
+      "terminal": false
+    },
+    {
+      "id": "Death",
+      "frames": 72,
+      "group": "reaction",
+      "loop": false,
+      "distance": 0,
+      "yaw": 0,
+      "energy": [
+        0.45,
+        0.25,
+        0.1,
+        0.02,
+        0
+      ],
+      "effects": [
+        "dorsal"
+      ],
+      "events": [],
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "Hunting": [
+      "Idle",
+      "Stalk",
+      "Lunge",
+      "Bite_hold",
+      "Death_roll",
+      "Idle"
+    ],
+    "Aquatic": [
+      "Swim",
+      "Dive",
+      "Swim_fast",
+      "Surface",
+      "Thunderbite"
+    ],
+    "Resting": [
+      "Idle",
+      "Lie_down",
+      "Rest_idle",
+      "Rise",
+      "Idle"
+    ],
+    "Electrical": [
+      "Charge",
+      "Electric_burst",
+      "Idle"
+    ],
+    "Defeat": [
+      "Hit_left",
+      "Death"
+    ]
+  },
+  "transitions": [
+    {
+      "from": "Idle",
+      "to": "Stalk",
+      "frames": 6
+    },
+    {
+      "from": "Stalk",
+      "to": "Lunge",
+      "frames": 6
+    },
+    {
+      "from": "Lunge",
+      "to": "Bite_hold",
+      "frames": 6
+    },
+    {
+      "from": "Bite_hold",
+      "to": "Death_roll",
+      "frames": 6
+    },
+    {
+      "from": "Death_roll",
+      "to": "Idle",
+      "frames": 6
+    },
+    {
+      "from": "Swim",
+      "to": "Dive",
+      "frames": 12
+    },
+    {
+      "from": "Dive",
+      "to": "Swim_fast",
+      "frames": 12
+    },
+    {
+      "from": "Swim_fast",
+      "to": "Surface",
+      "frames": 12
+    },
+    {
+      "from": "Surface",
+      "to": "Thunderbite",
+      "frames": 12
+    },
+    {
+      "from": "Idle",
+      "to": "Lie_down",
+      "frames": 6
+    },
+    {
+      "from": "Lie_down",
+      "to": "Rest_idle",
+      "frames": 6
+    },
+    {
+      "from": "Rest_idle",
+      "to": "Rise",
+      "frames": 6
+    },
+    {
+      "from": "Rise",
+      "to": "Idle",
+      "frames": 6
+    },
+    {
+      "from": "Charge",
+      "to": "Electric_burst",
+      "frames": 6
+    },
+    {
+      "from": "Electric_burst",
+      "to": "Idle",
+      "frames": 6
+    },
+    {
+      "from": "Hit_left",
+      "to": "Death",
+      "frames": 6
+    }
+  ],
+  "ground": {
+    "maxPenetration": 0.01,
+    "maxStanceSlide": 0.05
+  },
+  "coordinates": {
+    "up": "+Y",
+    "forward": "-X",
+    "unit": "meter"
+  },
+  "notes": "Root displacement is external preview metadata, not baked engine root motion. Death is terminal in sequences; explicit reset allowed.",
+  "transitionRules": {
+    "blendFrames": 6,
+    "terminal": "Death",
+    "maxSampledJointJump": 0.5,
+    "scope": "In-place sequence blending. Trajectory preview is clip-local; no game locomotion controller.",
+    "aquaticBlendFrames": 12
+  }
+}

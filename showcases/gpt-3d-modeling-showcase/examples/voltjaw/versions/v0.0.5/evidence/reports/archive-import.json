@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "source_workflow_run_id": 47038503161,
+  "source_artifact_id": 15686584844,
+  "source_commit": "9b8d97496e4176c007d494fe808a8ebba6a13453",
+  "bart_commit": "e0e887a5e991a7a6ed7597e4a36dd47a49cd8ccb",
+  "archive_sha256": "12a6a2b4d7b3610a539829f2612e4ba0f46ea5b971d13b8f02b0c0cad273b1b3",
+  "archive_size_bytes": 62131155,
+  "archive_sha256_expected": "12a6a2b4d7b3610a539829f2612e4ba0f46ea5b971d13b8f02b0c0cad273b1b3",
+  "internal_checksum_manifest": "verified",
+  "internal_checksum_count": 347,
+  "selected_views": [
+    "front",
+    "side",
+    "opposite",
+    "rear",
+    "top",
+    "hero",
+    "head",
+    "clay",
+    "wireframe",
+    "skeleton"
+  ],
+  "owner_acceptance": "pending"
+}\n

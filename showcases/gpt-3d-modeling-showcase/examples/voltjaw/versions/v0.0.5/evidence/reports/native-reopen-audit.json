@@ -1,0 +1,64 @@
+{
+  "actions": [
+    "Backstep",
+    "Belly_crawl",
+    "Bite_hold",
+    "Charge",
+    "Death",
+    "Death_roll",
+    "Dive",
+    "Electric_burst",
+    "Feed",
+    "Float_idle",
+    "Hit_left",
+    "Hit_right",
+    "Idle",
+    "Lie_down",
+    "Lunge",
+    "Rest_idle",
+    "Rise",
+    "Roar",
+    "Run",
+    "Stalk",
+    "Surface",
+    "Swim",
+    "Swim_fast",
+    "Tail_sweep",
+    "Tail_whip",
+    "Thunderbite",
+    "Turn_left",
+    "Turn_right",
+    "Walk",
+    "Walk_start",
+    "Walk_stop",
+    "Water_entry",
+    "Water_exit"
+  ],
+  "bones": 82,
+  "checks": [
+    {
+      "limb": "front_L",
+      "ankle_motion": 0.040000080985500716,
+      "foot_mesh_motion": 0.04083985975788417,
+      "ankle_to_target": 4.6985939220868236e-07
+    },
+    {
+      "limb": "front_R",
+      "ankle_motion": 0.0399999019972495,
+      "foot_mesh_motion": 0.04084009124880995,
+      "ankle_to_target": 4.535072384337545e-07
+    },
+    {
+      "limb": "rear_L",
+      "ankle_motion": 0.03999996165985945,
+      "foot_mesh_motion": 0.04097263999416994,
+      "ankle_to_target": 1.64757254626572e-07
+    },
+    {
+      "limb": "rear_R",
+      "ankle_motion": 0.04000020031073051,
+      "foot_mesh_motion": 0.04097316218130413,
+      "ankle_to_target": 6.385369259436676e-07
+    }
+  ]
+}

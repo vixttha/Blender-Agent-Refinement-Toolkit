@@ -1,0 +1,57 @@
+{
+  "stats": {
+    "triangles": 57332,
+    "meshes": 305,
+    "clips": [
+      "Idle",
+      "Walk",
+      "Run",
+      "Thunderbite",
+      "Roar",
+      "Tail_whip",
+      "Charge",
+      "Stalk",
+      "Belly_crawl",
+      "Backstep",
+      "Turn_left",
+      "Turn_right",
+      "Walk_start",
+      "Walk_stop",
+      "Float_idle",
+      "Swim",
+      "Swim_fast",
+      "Dive",
+      "Surface",
+      "Water_entry",
+      "Water_exit",
+      "Lunge",
+      "Bite_hold",
+      "Death_roll",
+      "Tail_sweep",
+      "Electric_burst",
+      "Lie_down",
+      "Rest_idle",
+      "Rise",
+      "Feed",
+      "Hit_left",
+      "Hit_right",
+      "Death"
+    ]
+  },
+  "externalRequests": 0,
+  "pageErrors": 0,
+  "views": 30,
+  "rig": {
+    "bones": 62,
+    "skinned": 79
+  },
+  "weight": {
+    "name": "spine_2",
+    "count": 943,
+    "peak": 0.9973283410072327
+  },
+  "diagnosticPoses": 16,
+  "playback": true,
+  "jawPoseChanges": true,
+  "mobileNoHorizontalOverflow": true
+}

@@ -1,0 +1,12 @@
+{
+  "output/roundtrip.glb": {
+    "materials": 9,
+    "mapBindings": 24,
+    "identicalPngBytes": 24
+  },
+  "output/native-roundtrip.glb": {
+    "materials": 9,
+    "mapBindings": 24,
+    "identicalPngBytes": 24
+  }
+}

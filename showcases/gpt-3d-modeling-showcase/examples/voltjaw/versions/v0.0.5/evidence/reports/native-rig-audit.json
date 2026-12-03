@@ -1,0 +1,69 @@
+{
+  "blender": "4.5.17 LTS",
+  "armature": "Voltjaw deformation skeleton",
+  "deformation_joints": 62,
+  "all_bones": 82,
+  "weighted_mesh_objects": 79,
+  "controls": [
+    {
+      "limb": "front_L",
+      "solver_chain_length": 2,
+      "target": "CTRL_front_L_foot",
+      "offset_copies": 2
+    },
+    {
+      "limb": "front_R",
+      "solver_chain_length": 2,
+      "target": "CTRL_front_R_foot",
+      "offset_copies": 2
+    },
+    {
+      "limb": "rear_L",
+      "solver_chain_length": 2,
+      "target": "CTRL_rear_L_foot",
+      "offset_copies": 2
+    },
+    {
+      "limb": "rear_R",
+      "solver_chain_length": 2,
+      "target": "CTRL_rear_R_foot",
+      "offset_copies": 2
+    }
+  ],
+  "ik_default_influence": 0,
+  "actions": [
+    "Backstep",
+    "Belly_crawl",
+    "Bite_hold",
+    "Charge",
+    "Death",
+    "Death_roll",
+    "Dive",
+    "Electric_burst",
+    "Feed",
+    "Float_idle",
+    "Hit_left",
+    "Hit_right",
+    "Idle",
+    "Lie_down",
+    "Lunge",
+    "Rest_idle",
+    "Rise",
+    "Roar",
+    "Run",
+    "Stalk",
+    "Surface",
+    "Swim",
+    "Swim_fast",
+    "Tail_sweep",
+    "Tail_whip",
+    "Thunderbite",
+    "Turn_left",
+    "Turn_right",
+    "Walk",
+    "Walk_start",
+    "Walk_stop",
+    "Water_entry",
+    "Water_exit"
+  ]
+}
