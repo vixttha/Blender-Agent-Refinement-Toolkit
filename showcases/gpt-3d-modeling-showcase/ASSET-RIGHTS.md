@@ -33,3 +33,14 @@ Add one row per asset. Empty fields are unresolved, not implicitly cleared.
 | Asset ID | Path | Origin | Rights / license | Public-use status | Evidence |
 |---|---|---|---|---|---|
 | `EXAMPLE-ASSET-001` | `<path>` | `<origin>` | `<license or unknown>` | pending | `<source/hash>` |
+
+## Voltjaw asset register — BART showcase installation
+
+| Asset group | Origin / source | License or permission record | Public status |
+|---|---|---|---|
+| Original concept-sheet PNG | User-supplied in the original conversation; SHA-256 `96e52abe17047ebb642df3b470802fedabbaa8f897e519dd701f8be5f5af386e` | Original bytes were not retrieved into this archive; no separate public redistribution license recorded | Hash/provenance only; binary excluded |
+| Original user-supplied JPEG | User-supplied in the original conversation; SHA-256 `c5b16533a34bc140c8db3bed4d8290b9daa36e06b49c4c7e7c1f2ace924bfacf` | Original bytes were not retrieved into this archive; no separate public redistribution license recorded | Hash/provenance only; binary excluded |
+| Voltjaw source scripts | Historical Voltjaw branch snapshots; exact commits in `examples/voltjaw/versions/index.json` | BART repository has a root MIT license; preserve its notice. No separate asset-specific license is asserted here | Source archived |
+| Generated native Blender projects, GLB, viewer, textures and renders | Exact v0.0.5 public-runner artifact 15686584844; archive SHA-256 recorded in v0.0.5 evidence | Owner authorized creation of this public showcase copy. No separate third-party reuse license or asset-specific license was recorded in the historical source | Public archive copy; downstream reuse license not separately stated |
+
+The root MIT license must not be interpreted as proof that the original user-supplied concept artwork is MIT-licensed or that every generated asset has identical rights. The reference binaries remain excluded. The exact source hashes are retained so the originals can be reintroduced if recovered and cleared.

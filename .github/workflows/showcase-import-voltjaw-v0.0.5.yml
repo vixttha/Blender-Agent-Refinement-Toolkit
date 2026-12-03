@@ -111,9 +111,15 @@ jobs:
           for p in root.rglob("*.json"):
               json.loads(p.read_text(encoding="utf-8"))
           marker=root/"IMPORT-ARTIFACTS.md"
+          import re
           text=marker.read_text(encoding="utf-8")
-          text=text.replace("**Status:** staged. The import workflow is installed but has not yet been triggered.", "**Status:** imported. Exact source snapshots and the v0.0.5 runner artifact are committed on this branch.")
+          text=re.sub(r"(?m)^\\*\\*Status:\\*\\*.*$", "**Status:** imported. Exact source snapshots and the verified v0.0.5 runner artifact are committed on this branch.", text, count=1)
           marker.write_text(text,encoding="utf-8")
+          archive=root/"versions/v0.0.5/artifacts/archive/voltjaw-v0.0.5.zip"
+          assert archive.is_file() and archive.stat().st_size == 62131155
+          assert (root/"versions/v0.0.5/artifacts/viewer/index.html").is_file()
+          assert (root/"versions/v0.0.5/artifacts/interchange/voltjaw-v0.0.5.glb").is_file()
+          assert len(list((root/"versions/v0.0.5/artifacts/renders").glob("*.png"))) >= 10
           print("Validated all example JSON and marked artifact import complete.")
           PY
       - name: Commit durable showcase archive
