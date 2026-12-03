@@ -1,1 +1,1 @@
-Archived exact Actions artifact 15686584844 from run 47038503161. ZIP SHA-256 verified. Internal 347-file checksum manifest verified.\n
+Archived exact Actions artifact 15686584844 from run 47038503161. ZIP SHA-256 verified. Internal 347-file checksum manifest verified.
