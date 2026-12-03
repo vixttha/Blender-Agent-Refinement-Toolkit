@@ -35,11 +35,11 @@ for(let front of [true,false])for(let side of [-1,1]){let label=(front?'front':'
  for(let i=0;i<4;i++){let z=(i-1.5)*.109,x=-.28-.035*(1-Math.abs(i-1.5)/1.5);ell(label+'_toe'+i,f,[x,-.035,z],[.15,.055,.058],skin,quat((i-1.5)*.025,[0,1,0]));A.node(label+'_claw'+i,f,[x-.10,-.035,z],clawMesh);ell(label+'_scute'+i,b,[.08,-.07-i*.085,side*.11],[.067,.05,.045],armor)}
  legs.push({a,b,f,side,front,sign,rest})}
 // Tail uses a local skin only; full creature skeletal rig is intentionally deferred.
-const tails=[],tailX=[1.12,1.52,1.92,2.32,2.72,3.12,3.52,3.92],tailY=[.91,.89,.88,.89,.92,.97,1.04,1.12];let p=body;for(let i=0;i<8;i++){let t=i===0?[tailX[i],tailY[i]-.94,0]:[tailX[i]-tailX[i-1],tailY[i]-tailY[i-1],0];let id=A.node('tail_'+i,p,t);tails.push(id);p=id}
+const tails=[],tailX=[1.12,1.52,1.92,2.32,2.72,3.12,3.52,3.92],tailY=[.91,.89,.88,.89,.92,.97,1.04,1.12];let p=null;for(let i=0;i<8;i++){let t=i===0?[tailX[i],tailY[i],0]:[tailX[i]-tailX[i-1],tailY[i]-tailY[i-1],0];let id=A.node('tail_'+i,p,t);tails.push(id);if(i===0)g.scenes[0].nodes.push(id);p=id}
 const tailSec=[[1.04,.91,0,.40,.39],[1.52,.89,0,.35,.34],[1.92,.88,0,.30,.29],[2.32,.89,0,.26,.25],[2.72,.92,0,.21,.20],[3.12,.97,0,.17,.16],[3.52,1.04,0,.125,.12],[3.92,1.12,0,.082,.078],[4.13,1.17,0,.045,.045]];
-const tg=sweep(tailSec,28,.025,4),joints=[],weights=[];for(let i=0;i<tg.p.length;i+=3){let x=tg.p[i],k=Math.max(0,Math.min(7,Math.floor((x-tailX[0])/.4))),b=Math.min(7,k+1),t=b===k?0:Math.max(0,Math.min(1,(x-tailX[k])/.4));joints.push(k,b,0,0);weights.push(1-t,t,0,0)}
+const tg=sweep(tailSec,28,.025,4),joints=[],weights=[];for(let i=0;i<tg.p.length;i+=3){let x=tg.p[i],k=Math.max(0,Math.min(7,Math.floor((x-tailX[0])/.4))),b=Math.min(7,k+1),t=b===k?0:Math.max(0,Math.min(1,(x-tailX[k])/.4));joints.push(1-t>1e-8?k:0,t>1e-8?b:0,0,0);weights.push(1-t,t,0,0)}
 const inv=[];for(let i=0;i<8;i++)inv.push(1,0,0,0,0,1,0,0,0,0,1,0,-tailX[i],-tailY[i],0,1);
-let tn=A.node('continuous_skinned_tail',root,[0,0,0],A.mesh('continuous_skinned_tail',tg,skin,{j:joints,w:weights}));g.nodes[tn].skin=g.skins.push({name:'Tail deformation only',joints:tails,skeleton:tails[0],inverseBindMatrices:A.acc(inv,'MAT4')})-1;
+let tn=A.node('continuous_skinned_tail',null,[0,0,0],A.mesh('continuous_skinned_tail',tg,skin,{j:joints,w:weights}));g.scenes[0].nodes.push(tn);g.nodes[tn].skin=g.skins.push({name:'Tail deformation only',joints:tails,skeleton:tails[0],inverseBindMatrices:A.acc(inv,'MAT4')})-1;
 for(let i=0;i<8;i++){let rad=tailSec[i+1][3];for(let side of [-1,1])ell('tail_scute_'+i+'_'+side,tails[i],[.10,rad*.71,side*rad*.58],[.14,rad*.29,rad*.27],armor);shape('tail_spike_'+i,tails[i],[.08,rad*.90,0],blade([[0,0,0],[.04,.14,0],[.17,.25-i*.015,0]],[rad*.38,rad*.26,.006],[rad*.24,rad*.13,.004]),gold)}
 for(let side of [-1,1]){let fork=A.node('fork_'+side,p,[.13,.03,side*.055],undefined,undefined,quat(-side*.38,[0,1,0]));shape('fork_blade_'+side,fork,[0,0,0],blade([[0,0,0],[.27,.10,0],[.23,.24,0],[.51,.18,0],[.47,.36,0],[.78,.45,0]],[.09,.10,.06,.083,.055,.006],[.065,.058,.045,.04,.03,.004]),gold)}
 // Irregular armor and branching electrical lines follow the actual continuous surface.
@@ -54,7 +54,7 @@ gait('Walk',1.6,.42,.13);gait('Run',.8,.69,.23);
 const key=(values,t)=>{let x=t*(values.length-1),i=Math.min(values.length-2,Math.floor(x)),f=x-i;return values[i]*(1-f)+values[i+1]*f};
 const attack=(name,d,j,h,a)=>A.clip(name,d,[R(jaw,t=>key(j,t)),R(head,t=>key(h,t)),...tail(a)]);
 attack('Thunderbite',1.5,[0,.27,.65,.025,0],[0,-.09,.1,.13,0],.14);attack('Roar',2.2,[0,.30,.68,.34,0],[0,-.12,-.20,-.09,0],.06);attack('Charge',2.4,[0,.10,.32,.20,0],[0,-.08,-.15,-.08,0],.12);
-A.clip('Tail_whip',1.3,[...tails.map((id,i)=>R(id,t=>key([0,-.16,.26+i*.025,-.10,0],t),[0,1,0])),R(body,t=>key([0,-.06,.09,-.025,0],t),[0,1,0])]);
+const bodyYaw=t=>key([0,-.06,.09,-.025,0],t);A.clip('Tail_whip',1.3,[...tails.map((id,i)=>R(id,t=>key([0,-.16,.26+i*.025,-.10,0],t)+(i===0?bodyYaw(t):0),[0,1,0])),[tails[0],'translation',t=>[tailX[0]*Math.cos(bodyYaw(t)),tailY[0],-tailX[0]*Math.sin(bodyYaw(t))]],R(body,bodyYaw,[0,1,0])]);
 // Preserve historical clip order.
 g.animations.sort((a,b)=>['Idle','Walk','Run','Thunderbite','Roar','Tail_whip','Charge'].indexOf(a.name)-['Idle','Walk','Run','Thunderbite','Roar','Tail_whip','Charge'].indexOf(b.name));
 A.save(process.argv[2]||'voltjaw-v0.0.2.glb');console.log(JSON.stringify({nodes:g.nodes.length,meshes:g.meshes.length,clips:g.animations.map(a=>a.name)}));
