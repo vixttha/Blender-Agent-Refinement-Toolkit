@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "id": "ember-flask",
+  "title": "Ember Flask",
+  "category": "prop",
+  "summary": "Static stylized ceramic flask; no rig or animation.",
+  "current_version": "0.0.1",
+  "rights_status": "pending",
+  "versions": [
+    "0.0.1"
+  ],
+  "deliverables": [
+    "OBJ/MTL source",
+    "BLEND and GLB runner outputs (pending)"
+  ]
+}
