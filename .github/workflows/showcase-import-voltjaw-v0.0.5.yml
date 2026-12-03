@@ -96,14 +96,26 @@ jobs:
           root=Path("showcases/gpt-3d-modeling-showcase/examples/voltjaw/versions/v0.0.5")
           z=root/"artifacts/archive/voltjaw-v0.0.5.zip"
           record={"schema_version":1,"source_workflow_run_id":47038503161,"source_artifact_id":15686584844,"source_commit":"9b8d97496e4176c007d494fe808a8ebba6a13453","bart_commit":"e0e887a5e991a7a6ed7597e4a36dd47a49cd8ccb","archive_sha256":hashlib.sha256(z.read_bytes()).hexdigest(),"archive_size_bytes":z.stat().st_size,"archive_sha256_expected":"12a6a2b4d7b3610a539829f2612e4ba0f46ea5b971d13b8f02b0c0cad273b1b3","internal_checksum_manifest":"verified","internal_checksum_count":347,"selected_views":["front","side","opposite","rear","top","hero","head","clay","wireframe","skeleton"],"owner_acceptance":"pending"}
-          (root/"evidence/reports/archive-import.json").write_text(json.dumps(record,indent=2)+"\\n")
-          (root/"artifacts/archive/IMPORT-ARTIFACTS.txt").write_text("Archived exact Actions artifact 15686584844 from run 47038503161. ZIP SHA-256 verified. Internal 347-file checksum manifest verified.\\n")
+          (root/"evidence/reports/archive-import.json").write_text(json.dumps(record,indent=2)+"\n")
+          (root/"artifacts/archive/IMPORT-ARTIFACTS.txt").write_text("Archived exact Actions artifact 15686584844 from run 47038503161. ZIP SHA-256 verified. Internal 347-file checksum manifest verified.\n")
           PY
           (
             cd "$V5"
             find artifacts/archive artifacts/viewer artifacts/interchange artifacts/renders evidence/reports -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > evidence/SHA256SUMS
             sha256sum -c evidence/SHA256SUMS
           )
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root=Path("showcases/gpt-3d-modeling-showcase/examples/voltjaw")
+          for p in root.rglob("*.json"):
+              json.loads(p.read_text(encoding="utf-8"))
+          marker=root/"IMPORT-ARTIFACTS.md"
+          text=marker.read_text(encoding="utf-8")
+          text=text.replace("**Status:** staged. The import workflow is installed but has not yet been triggered.", "**Status:** imported. Exact source snapshots and the v0.0.5 runner artifact are committed on this branch.")
+          marker.write_text(text,encoding="utf-8")
+          print("Validated all example JSON and marked artifact import complete.")
+          PY
       - name: Commit durable showcase archive
         shell: bash
         run: |
@@ -111,6 +123,10 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add showcases/gpt-3d-modeling-showcase/examples/voltjaw
+          git add -f showcases/gpt-3d-modeling-showcase/examples/voltjaw/versions/v0.0.5/artifacts/archive/voltjaw-v0.0.5.zip
+          git add -f showcases/gpt-3d-modeling-showcase/examples/voltjaw/versions/v0.0.5/artifacts/viewer/index.html
+          git add -f showcases/gpt-3d-modeling-showcase/examples/voltjaw/versions/v0.0.5/artifacts/interchange/voltjaw-v0.0.5.glb
+          git add -f showcases/gpt-3d-modeling-showcase/examples/voltjaw/versions/v0.0.5/artifacts/renders/*.png
           if git diff --cached --quiet; then echo "No archive changes"; exit 0; fi
           git commit -m "Archive Voltjaw v0.0.1-v0.0.5 source and v0.0.5 artifacts"
           git push origin "HEAD:${GITHUB_REF_NAME}"
