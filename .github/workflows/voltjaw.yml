@@ -24,7 +24,7 @@ jobs:
         run: |
           mkdir -p output
           node generator.mjs output/rebuilt.glb
-          cmp assets/voltjaw.glb output/rebuilt.glb
+          node compare.mjs assets/voltjaw.glb output/rebuilt.glb
           node verify.mjs assets/voltjaw.glb source
       - name: Download checksum-pinned Blender
         run: |
