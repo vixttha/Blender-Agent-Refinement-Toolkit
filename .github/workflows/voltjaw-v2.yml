@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   asset:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     defaults:
       run:
@@ -25,6 +25,7 @@ jobs:
           python-version: '3.12'
       - name: Verify preserved baseline and install pinned viewer tools
         run: |
+          mkdir -p output
           git hash-object assets/voltjaw.glb | grep -x 3e9fd2ac519a5b05f086a8f67b49fc3e4f7316a1
           npm install --ignore-scripts --no-audit --no-fund
           npx playwright install --with-deps chromium
@@ -54,6 +55,7 @@ jobs:
       - name: Asset evidence digests
         if: always()
         run: |
+          mkdir -p output
           git rev-parse HEAD > output/asset-commit.txt
           git -C bart rev-parse HEAD > output/bart-commit.txt
           find output -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > output/SHA256SUMS
