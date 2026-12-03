@@ -909,22 +909,22 @@
     {
       "from": "Swim",
       "to": "Dive",
-      "frames": 6
+      "frames": 12
     },
     {
       "from": "Dive",
       "to": "Swim_fast",
-      "frames": 6
+      "frames": 12
     },
     {
       "from": "Swim_fast",
       "to": "Surface",
-      "frames": 6
+      "frames": 12
     },
     {
       "from": "Surface",
       "to": "Thunderbite",
-      "frames": 6
+      "frames": 12
     },
     {
       "from": "Idle",
@@ -976,6 +976,7 @@
     "blendFrames": 6,
     "terminal": "Death",
     "maxSampledJointJump": 0.5,
-    "scope": "In-place sequence blending. Trajectory preview is clip-local; no game locomotion controller."
+    "scope": "In-place sequence blending. Trajectory preview is clip-local; no game locomotion controller.",
+    "aquaticBlendFrames": 12
   }
 }
