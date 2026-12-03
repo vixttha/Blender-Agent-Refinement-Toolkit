@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "3D Modeling Showcase Evidence Receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "example_id",
+    "version",
+    "tested_sha",
+    "runner",
+    "result",
+    "checks"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "example_id": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "run_id": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "workflow_url": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri"
+    },
+    "job_url": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri"
+    },
+    "event": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "tested_sha": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "pr_head_sha": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "pr_base_sha": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "synthetic_merge_sha": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "runner": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "result": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "success",
+        "failure",
+        "cancelled",
+        "skipped"
+      ]
+    },
+    "checks": {
+      "type": "array"
+    },
+    "failures": {
+      "type": "array"
+    },
+    "limitations": {
+      "type": "array"
+    }
+  }
+}

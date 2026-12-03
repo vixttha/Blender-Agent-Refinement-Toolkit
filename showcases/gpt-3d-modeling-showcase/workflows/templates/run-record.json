@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "example_id": "example-id",
+  "version": "0.0.1",
+  "run_id": null,
+  "workflow_name": null,
+  "workflow_url": null,
+  "job_url": null,
+  "event": null,
+  "tested_sha": null,
+  "pr_head_sha": null,
+  "pr_base_sha": null,
+  "synthetic_merge_sha": null,
+  "runner": null,
+  "operating_system": null,
+  "toolchain": {
+    "blender": null,
+    "python": null,
+    "node": null,
+    "dependencies": []
+  },
+  "result": "pending",
+  "started_at_utc": null,
+  "completed_at_utc": null,
+  "artifact": {
+    "name": null,
+    "sha256": null,
+    "size_bytes": null
+  },
+  "checks": [],
+  "failures": [],
+  "limitations": [],
+  "solo_internal_auditor": null,
+  "owner_acceptance": "pending"
+}

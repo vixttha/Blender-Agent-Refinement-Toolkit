@@ -1,0 +1,59 @@
+name: Showcase validation
+on:
+  push:
+    branches:
+      - GPT-3D-MODELING-SHOWCASE-Template-v0.0.1
+      - BART-GPT-3D-MODELING-SHOWCASE
+    paths:
+      - 'showcases/gpt-3d-modeling-showcase/**'
+      - '.github/workflows/showcase-validation.yml'
+  pull_request:
+    paths:
+      - 'showcases/gpt-3d-modeling-showcase/**'
+      - '.github/workflows/showcase-validation.yml'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Validate showcase structure and JSON
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          root = Path("showcases/gpt-3d-modeling-showcase")
+          required = [
+              "README.md", "AGENTS.md", "ASSET-RIGHTS.md",
+              "docs/architecture.md", "docs/contribution-guide.md",
+              "docs/asset-lifecycle.md", "docs/provenance-and-evidence.md",
+              "docs/security.md", "docs/visual-review-standard.md",
+              "workflows/README.md", "workflows/concept-to-asset.md",
+              "workflows/modeling.md", "workflows/materials.md",
+              "workflows/rigging-and-skinning.md", "workflows/animation.md",
+              "workflows/electrical-effects.md", "workflows/export-and-viewer.md",
+              "workflows/validation-and-audit.md",
+              "workflows/templates/prompt-record.md",
+              "workflows/templates/decision-record.md",
+              "workflows/templates/run-record.json",
+              "schemas/example.schema.json", "schemas/version.schema.json",
+              "schemas/evidence.schema.json", "examples/README.md",
+              "examples/AGENTS.md",
+          ]
+          missing = [p for p in required if not (root / p).is_file()]
+          if missing:
+              raise SystemExit("Missing required showcase files: " + ", ".join(missing))
+          parsed = 0
+          for path in root.rglob("*.json"):
+              data = json.loads(path.read_text(encoding="utf-8"))
+              if path.name.endswith(".schema.json") and "$schema" not in data:
+                  raise SystemExit(f"Schema is missing $schema: {path}")
+              parsed += 1
+          print(f"Showcase structure OK; parsed {parsed} JSON files.")
+          PY
