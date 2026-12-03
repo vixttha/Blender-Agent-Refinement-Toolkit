@@ -37,14 +37,15 @@ jobs:
             if test "$major" = "1"; then stage="$dest"; else stage="$dest/v$major"; fi
             if test "$major" != "1" && test -f "$stage/SPEC.md"; then cp "$stage/SPEC.md" "$ROOT/versions/$version/SPEC.md"; fi
             mkdir -p "$ROOT/versions/$version/source/blender/authoring" "$ROOT/versions/$version/source/blender/validation" "$ROOT/versions/$version/source/manifests" "$ROOT/versions/$version/source/viewer"
+            find "$ROOT/versions/$version/source/blender/authoring" -maxdepth 1 -type f -name '*qa*' -delete
             for f in "$stage"/*; do
               test -f "$f" || continue
               name="$(basename "$f")"
               case "$name" in
-                generator.mjs|geometry.mjs|gltf.mjs|rig.mjs|materials.mjs|author.mjs|native-*.py)
-                  cp "$f" "$ROOT/versions/$version/source/blender/authoring/$name" ;;
                 *qa*|verify.mjs|compare.mjs)
                   cp "$f" "$ROOT/versions/$version/source/blender/validation/$name" ;;
+                generator.mjs|geometry.mjs|gltf.mjs|rig.mjs|materials.mjs|author.mjs|native-*.py)
+                  cp "$f" "$ROOT/versions/$version/source/blender/authoring/$name" ;;
                 animations.json|effects.json|effects.mjs|rig-manifest.json)
                   cp "$f" "$ROOT/versions/$version/source/manifests/$name" ;;
                 viewer.html|viewer.mjs|build-viewer.mjs)
