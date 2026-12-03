@@ -1,0 +1,117 @@
+{
+  "version": 3,
+  "arcs": [
+    {
+      "a": "dorsal_spike_0",
+      "b": "dorsal_spike_1",
+      "kind": "dorsal",
+      "threshold": 0.48
+    },
+    {
+      "a": "dorsal_spike_1",
+      "b": "dorsal_spike_2",
+      "kind": "dorsal",
+      "threshold": 0.5599999999999999
+    },
+    {
+      "a": "dorsal_spike_2",
+      "b": "dorsal_spike_3",
+      "kind": "dorsal",
+      "threshold": 0.64
+    },
+    {
+      "a": "dorsal_spike_3",
+      "b": "dorsal_spike_4",
+      "kind": "dorsal",
+      "threshold": 0.48
+    },
+    {
+      "a": "dorsal_spike_4",
+      "b": "dorsal_spike_5",
+      "kind": "dorsal",
+      "threshold": 0.5599999999999999
+    },
+    {
+      "a": "dorsal_spike_5",
+      "b": "dorsal_spike_6",
+      "kind": "dorsal",
+      "threshold": 0.64
+    },
+    {
+      "a": "dorsal_spike_6",
+      "b": "dorsal_spike_7",
+      "kind": "dorsal",
+      "threshold": 0.48
+    },
+    {
+      "a": "dorsal_spike_7",
+      "b": "dorsal_spike_8",
+      "kind": "dorsal",
+      "threshold": 0.5599999999999999
+    },
+    {
+      "a": "dorsal_spike_8",
+      "b": "dorsal_spike_9",
+      "kind": "dorsal",
+      "threshold": 0.64
+    },
+    {
+      "a": "dorsal_spike_9",
+      "b": "dorsal_spike_10",
+      "kind": "dorsal",
+      "threshold": 0.48
+    },
+    {
+      "a": "upper_tooth_-1_2",
+      "b": "lower_tooth_-1_2",
+      "kind": "jaw",
+      "threshold": 0.65
+    },
+    {
+      "a": "upper_tooth_-1_5",
+      "b": "lower_tooth_-1_5",
+      "kind": "jaw",
+      "threshold": 0.65
+    },
+    {
+      "a": "upper_tooth_-1_8",
+      "b": "lower_tooth_-1_8",
+      "kind": "jaw",
+      "threshold": 0.65
+    },
+    {
+      "a": "upper_tooth_1_2",
+      "b": "lower_tooth_1_2",
+      "kind": "jaw",
+      "threshold": 0.65
+    },
+    {
+      "a": "upper_tooth_1_5",
+      "b": "lower_tooth_1_5",
+      "kind": "jaw",
+      "threshold": 0.65
+    },
+    {
+      "a": "upper_tooth_1_8",
+      "b": "lower_tooth_1_8",
+      "kind": "jaw",
+      "threshold": 0.65
+    },
+    {
+      "a": "fork_blade_-1",
+      "b": "fork_blade_1",
+      "kind": "tail",
+      "threshold": 0.65
+    },
+    {
+      "a": "tail_spike_6",
+      "b": "fork_blade_1",
+      "kind": "tail",
+      "threshold": 0.72
+    }
+  ],
+  "segments": 12,
+  "seed": 417,
+  "branchSegments": 4,
+  "branchLength": 0.38
+}
