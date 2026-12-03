@@ -165,7 +165,13 @@
         "dorsal"
       ],
       "events": [],
-      "terminal": false
+      "terminal": false,
+      "trajectory": "linear",
+      "stance": {
+        "type": "periodic",
+        "duty": 0.64,
+        "phaseOffset": 0.5
+      }
     },
     {
       "id": "Belly_crawl",
@@ -185,7 +191,13 @@
         "dorsal"
       ],
       "events": [],
-      "terminal": false
+      "terminal": false,
+      "trajectory": "linear",
+      "stance": {
+        "type": "periodic",
+        "duty": 0.64,
+        "phaseOffset": 0.5
+      }
     },
     {
       "id": "Backstep",
@@ -205,7 +217,13 @@
         "dorsal"
       ],
       "events": [],
-      "terminal": false
+      "terminal": false,
+      "trajectory": "linear",
+      "stance": {
+        "type": "periodic",
+        "duty": 0.64,
+        "phaseOffset": 0.5
+      }
     },
     {
       "id": "Turn_left",
@@ -225,7 +243,13 @@
         "dorsal"
       ],
       "events": [],
-      "terminal": false
+      "terminal": false,
+      "trajectory": "linear",
+      "stance": {
+        "type": "periodic",
+        "duty": 0.64,
+        "phaseOffset": 0.5
+      }
     },
     {
       "id": "Turn_right",
@@ -245,7 +269,13 @@
         "dorsal"
       ],
       "events": [],
-      "terminal": false
+      "terminal": false,
+      "trajectory": "linear",
+      "stance": {
+        "type": "periodic",
+        "duty": 0.64,
+        "phaseOffset": 0.5
+      }
     },
     {
       "id": "Walk_start",
@@ -265,7 +295,21 @@
         "dorsal"
       ],
       "events": [],
-      "terminal": false
+      "terminal": false,
+      "trajectory": "accelerate",
+      "stance": {
+        "type": "start-stop",
+        "swingWindows": [
+          [
+            0.06,
+            0.44
+          ],
+          [
+            0.5,
+            0.88
+          ]
+        ]
+      }
     },
     {
       "id": "Walk_stop",
@@ -285,7 +329,21 @@
         "dorsal"
       ],
       "events": [],
-      "terminal": false
+      "terminal": false,
+      "trajectory": "decelerate",
+      "stance": {
+        "type": "start-stop",
+        "swingWindows": [
+          [
+            0.06,
+            0.44
+          ],
+          [
+            0.5,
+            0.88
+          ]
+        ]
+      }
     },
     {
       "id": "Float_idle",
