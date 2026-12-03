@@ -71,6 +71,8 @@ jobs:
         run: |
           node v4/pose-qa.mjs
           node v4/pose-qa.mjs output/native-roundtrip.glb
+      - name: Check exported material and texture bindings
+        run: python v4/material-export-qa.py
       - name: Author and reopen native electrical effects timeline
         run: |
           "$PWD/blender-dist/blender" --background --factory-startup --disable-autoexec --python-exit-code 1 --python v4/native-effects.py -- output/Voltjaw-Rig-v0.0.4.blend output/Voltjaw-Energy-v0.0.4.blend

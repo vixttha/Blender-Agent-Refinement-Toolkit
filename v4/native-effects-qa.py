@@ -16,6 +16,8 @@ for w in report["witnesses"]:
         c=bpy.data.curves["VJ_arc_%02d"%i]
         if c.bevel_depth>1e-6:
             active+=1;p=c.splines[0].points
+            assert len(c.splines)==2
+            assert (Vector(c.splines[1].points[0].co[:3])-Vector(p[fx["segments"]//2].co[:3])).length<.0001
             err=max(err,(Vector(p[0].co[:3])-center(bpy.data.objects[s["a"]])).length,(Vector(p[-1].co[:3])-center(bpy.data.objects[s["b"]])).length)
     assert active==w["activeArcs"],(w,active)
     assert err<.0001,(w,err)

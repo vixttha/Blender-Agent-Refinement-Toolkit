@@ -31,7 +31,7 @@ arcs=[]
 for i,s in enumerate(fx["arcs"]):
     a=bpy.data.objects.get(s["a"]);b=bpy.data.objects.get(s["b"]);assert a and b,s
     c=bpy.data.curves.new("VJ_arc_%02d"%i,"CURVE");c.dimensions="3D";c.resolution_u=1;c.bevel_resolution=0;c.bevel_depth=.008
-    sp=c.splines.new("POLY");sp.points.add(fx["segments"]);c.materials.append(arc_mat);o=link(bpy.data.objects.new(c.name,c));arcs.append((s,a,b,c,sp))
+    sp=c.splines.new("POLY");sp.points.add(fx["segments"]);branch=c.splines.new("POLY");branch.points.add(fx["branchSegments"]);c.materials.append(arc_mat);o=link(bpy.data.objects.new(c.name,c));arcs.append((s,a,b,c,sp,branch))
 light=bpy.data.lights.new("Voltjaw local discharge","POINT");light.color=(1,.47,.07);light.energy=0;light.shadow_soft_size=.3;lo=link(bpy.data.objects.new(light.name,light))
 energy_nodes=[]
 for mat in bpy.data.materials:
@@ -58,7 +58,7 @@ for entry in schedule:
         lo.location=center(target);lo.keyframe_insert(data_path="location",frame=frame)
         light.energy=40*v;light.keyframe_insert(data_path="energy",frame=frame)
         active=0;err=0
-        for i,(s,a,b,c,sp) in enumerate(arcs):
+        for i,(s,a,b,c,sp,branch) in enumerate(arcs):
             kind=s["kind"];vis=v>=s["threshold"] and (kind=="dorsal" or kind=="jaw" and name in ("Roar","Thunderbite","Charge") or kind=="tail" and name in ("Tail_whip","Charge"))
             c.bevel_depth=.008+v*.004 if vis else 0;c.keyframe_insert(data_path="bevel_depth",frame=frame)
             startp,endp=gltf(center(a)),gltf(center(b));d=endp-startp;length=d.length;dir=d.normalized()
@@ -69,12 +69,17 @@ for entry in schedule:
                 # Non-flashing default: static phase, moving rig-relative endpoints.
                 point=native(startp+d*q+u*(amp*math.sin(k*2.3+i*1.7))+w*(amp*math.cos(k*1.9+i*.8)))
                 p.co=(*point,1);p.keyframe_insert(data_path="co",frame=frame)
+            mid=gltf(Vector(sp.points[fx["segments"]//2].co[:3]));sign=1 if i%2==0 else -1
+            for j,p in enumerate(branch.points):
+                q=j/fx["branchSegments"]
+                point=native(mid+u*(length*fx["branchLength"]*q*sign)+dir*(length*.13*q)+w*(length*.09*math.sin(math.pi*q)*math.cos(j*2.1)))
+                p.co=(*point,1);p.radius=.55;p.keyframe_insert(data_path="co",frame=frame)
             if vis:
                 active+=1;err=max(err,(Vector(sp.points[0].co[:3])-center(a)).length,(Vector(sp.points[-1].co[:3])-center(b)).length)
         if frame in (begin,(begin+end)//2,end):witness.append({"clip":name,"frame":frame,"energy":v,"activeArcs":active,"anchorError":err})
     # Zero effects in the inter-clip gap to avoid stale arcs.
     if entry!=schedule[-1]:
-        for _,_,_,c,_ in arcs:
+        for _,_,_,c,_,_ in arcs:
             c.bevel_depth=0;c.keyframe_insert(data_path="bevel_depth",frame=end+1)
 assert max(w["anchorError"] for w in witness)<.0001
 # Native authored effect timeline has the original rig and action library.

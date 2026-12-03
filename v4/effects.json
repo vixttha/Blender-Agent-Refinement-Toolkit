@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "profiles": {
     "Idle": [
       0.18,
@@ -171,5 +171,7 @@
     }
   ],
   "segments": 12,
-  "seed": 417
+  "seed": 417,
+  "branchSegments": 4,
+  "branchLength": 0.38
 }
