@@ -1,0 +1,86 @@
+name: Voltjaw v0.0.4 qualification
+on:
+  push:
+    branches: [voltjaw-v0.0.4]
+permissions:
+  contents: read
+jobs:
+  asset:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: e0e887a5e991a7a6ed7597e4a36dd47a49cd8ccb
+          path: bart
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Verify preserved baseline and install pinned viewer tools
+        run: |
+          mkdir -p output
+          git hash-object assets/voltjaw.glb | grep -x 3e9fd2ac519a5b05f086a8f67b49fc3e4f7316a1
+          npm install --ignore-scripts --no-audit --no-fund
+          npx playwright install --with-deps chromium
+          mkdir -p output
+      - name: Author and independently validate the model
+        run: |
+          node v2/generator.mjs output/baseline-v0.0.2.glb
+          node v3/rig.mjs output/baseline-v0.0.2.glb output/baseline-v0.0.3.glb
+          node v4/materials.mjs output/baseline-v0.0.3.glb output/voltjaw-v0.0.4.glb
+          node v4/materials.mjs output/baseline-v0.0.3.glb output/rebuilt-v0.0.4.glb
+          cmp output/voltjaw-v0.0.4.glb output/rebuilt-v0.0.4.glb
+          rm output/rebuilt-v0.0.4.glb
+          node v3/verify.mjs source output/voltjaw-v0.0.4.glb
+      - name: Build offline HTML and render inspection views
+        run: |
+          node v4/build-viewer.mjs
+          node v4/viewer-qa.mjs
+          node v4/baseline-qa.mjs
+          node v4/fx-qa.mjs
+      - name: Download checksum-pinned Blender
+        run: |
+          curl --fail --location --connect-timeout 15 --max-time 180 --retry 2 https://download.blender.org/release/Blender4.5/blender-4.5.17-linux-x64.tar.xz -o blender.tar.xz || curl --fail --location --connect-timeout 15 --max-time 180 --retry 2 https://mirror.blender.org/release/Blender4.5/blender-4.5.17-linux-x64.tar.xz -o blender.tar.xz
+          echo 'b7d09d1aa7c346fed1e56390e815dbf1589d47324734fbad9e2007fe75ca0b8d  blender.tar.xz' | sha256sum -c -
+          mkdir blender-dist
+          tar -xf blender.tar.xz -C blender-dist --strip-components=1
+      - name: BART inspect and Blender native roundtrip
+        run: |
+          set -o pipefail
+          python -m pip install ./bart
+          python -m blender_agent --workspace . inspect output/voltjaw-v0.0.4.glb | tee output/inspection.json
+          python -m blender_agent --workspace . --blender "$PWD/blender-dist/blender" convert output/voltjaw-v0.0.4.glb output/voltjaw-v0.0.4.blend | tee output/import.json
+          python -m blender_agent --workspace . --blender "$PWD/blender-dist/blender" convert output/voltjaw-v0.0.4.blend output/roundtrip.glb | tee output/export.json
+          node v3/verify.mjs roundtrip output/roundtrip.glb
+      - name: Reviewed native Blender control authoring
+        run: |
+          "$PWD/blender-dist/blender" --background --factory-startup --disable-autoexec --python-exit-code 1 --python v3/native-rig.py -- output/voltjaw-v0.0.4.blend output/Voltjaw-Rig-v0.0.4.blend
+      - name: Reopen and independently verify native control project
+        run: |
+          "$PWD/blender-dist/blender" --background --factory-startup --disable-autoexec --python-exit-code 1 --python v3/native-reopen-qa.py -- output/Voltjaw-Rig-v0.0.4.blend
+          python -m blender_agent --workspace . --blender "$PWD/blender-dist/blender" convert output/Voltjaw-Rig-v0.0.4.blend output/native-roundtrip.glb | tee output/native-export.json
+          node v3/verify.mjs roundtrip output/native-roundtrip.glb
+      - name: Sample exported poses and opposing tooth intersections
+        run: |
+          node v4/pose-qa.mjs
+          node v4/pose-qa.mjs output/native-roundtrip.glb
+      - name: Asset evidence digests
+        if: always()
+        run: |
+          mkdir -p output
+          git rev-parse HEAD > output/asset-commit.txt
+          git -C bart rev-parse HEAD > output/bart-commit.txt
+          find output -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > output/SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: voltjaw-v0.0.4
+          path: output/
+          retention-days: 7
