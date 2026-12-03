@@ -38,6 +38,7 @@ jobs:
           node v2/generator.mjs output/baseline-v0.0.2.glb
           node v3/rig.mjs output/baseline-v0.0.2.glb output/baseline-v0.0.3.glb
           node v4/materials.mjs output/baseline-v0.0.3.glb output/baseline-v0.0.4.glb
+          echo '5cc631b8f7f9f0c13bb8223bc2a46c89c64eef186e1258ce2863f40617250613  output/baseline-v0.0.4.glb' | sha256sum -c -
           node v5/author.mjs output/baseline-v0.0.4.glb output/voltjaw-v0.0.5.glb
           node v5/author.mjs output/baseline-v0.0.4.glb output/rebuilt-v0.0.5.glb
           cmp output/voltjaw-v0.0.5.glb output/rebuilt-v0.0.5.glb

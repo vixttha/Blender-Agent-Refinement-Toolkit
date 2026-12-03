@@ -14,7 +14,7 @@ function landTarget(c,label,t){let front=label.startsWith('front'),right=label.e
  let a=t0+duty/2,b=a+1;point=anchor(a);footYaw=c.yaw*a;if(u>=duty){let w=(u-duty)/(1-duty),f=smooth(w);point.lerp(anchor(b),f);point.y+=.09*Math.sin(Math.PI*w)**2;footYaw=mix(c.yaw*a,c.yaw*b,f)}}
  point.sub(origin).applyAxisAngle(new Vector3(...Y),-yaw);return {point,footYaw:footYaw-yaw,hipX,hipZ:side*.46,side}}
 function sample(c,t){const out=new Map(),rot=(name,axis,a,absolute=false)=>{let r=rest(name);assert(r,name);let v=q(axis,a);if(!absolute)v=new Quaternion(...(r.rotation||[0,0,0,1])).multiply(v);out.set(name+':rotation',v.normalize().toArray())},translate=(name,v)=>out.set(name+':translation',v),shift=(name,x,y,z)=>translate(name,(rest(name).translation||[0,0,0]).map((v,i)=>v+[x,y,z][i]));
-let id=c.id,body=0,tailAmp=.035,spineAmp=.012,head=0,jaw=0,rootRoll=0,rootLift=0,rootPitch=0,swim=0,step=0,turn=0,posture=0,env=0,land=false,attack=0;
+let id=c.id,body=0,tailAmp=.035,spineAmp=.012,head=0,jaw=0,rootRoll=0,rootLift=0,rootPitch=0,rootLateral=0,swim=0,step=0,turn=0,posture=0,env=0,land=false,attack=0;
 const pulse=Math.sin(Math.PI*t)**2;
 switch(id){
 case 'Stalk':land=true;body=-.075;step=-c.distance;tailAmp=.055;head=.035;break;
@@ -32,17 +32,17 @@ case 'Water_entry':swim=smooth(t);body=.22*swim;rootLift=-.25*swim;rootPitch=.07
 case 'Water_exit':swim=1-smooth(t);body=.22*swim;rootLift=-.25*swim;rootPitch=-.07*pulse;tailAmp=.09;break;
 case 'Lunge':body=curve([0,-.10,.08,.02,0],t);head=curve([0,-.07,.06,.02,0],t);jaw=curve([0,.20,.50,.08,0],t);tailAmp=.10*pulse;attack=.16*pulse;break;
 case 'Bite_hold':jaw=curve([0,.32,.20,.20,0],t);head=.04*pulse;tailAmp=.045;break;
-case 'Death_roll':rootRoll=TAU*smooth(t);rootLift=1.22*(1-Math.cos(rootRoll))+.28*Math.abs(Math.sin(rootRoll));jaw=.14*pulse;tailAmp=.10*pulse;swim=.55*pulse;break;
+case 'Death_roll':rootRoll=TAU*smooth(t);rootLift=.94*(1-Math.cos(rootRoll));rootLateral=-.94*Math.sin(rootRoll);jaw=.14*pulse;tailAmp=.10*pulse;swim=.55*pulse;break;
 case 'Tail_sweep':tailAmp=.22*pulse;turn=.09*pulse;break;
 case 'Electric_burst':body=-.065*pulse;head=-.08*pulse;jaw=.38*pulse;tailAmp=.09*pulse;break;
-case 'Lie_down':body=-.19*smooth(t);head=.055*smooth(t);tailAmp=0;break;
-case 'Rest_idle':body=-.19+.003*wave(t);head=.055+.004*wave(t);tailAmp=0;spineAmp=.005;break;
-case 'Rise':body=-.19*(1-smooth(t));head=.055*(1-smooth(t));tailAmp=0;break;
+case 'Lie_down':body=-.28*smooth(t);head=.055*smooth(t);tailAmp=0;break;
+case 'Rest_idle':body=-.28+.003*wave(t);head=.055+.004*wave(t);tailAmp=0;spineAmp=.005;break;
+case 'Rise':body=-.28*(1-smooth(t));head=.055*(1-smooth(t));tailAmp=0;break;
 case 'Feed':jaw=curve([0,.28,.06,.32,0],t);head=curve([0,.09,.04,.10,0],t);tailAmp=.025;break;
 case 'Hit_left':case 'Hit_right':rootRoll=(id==='Hit_left'?.055:-.055)*pulse;rootLift=.065*pulse;head=.05*pulse;tailAmp=.07*pulse;break;
-case 'Death':body=-.20*smooth(t);head=.09*smooth(t);jaw=.07*smooth(t);tailAmp=.045*(1-smooth(t));spineAmp=.008*(1-smooth(t));break;
+case 'Death':body=-.28*smooth(t);rootRoll=.18*smooth(t);rootLift=.12*smooth(t);head=.12*smooth(t);jaw=.12*smooth(t);tailAmp=.045*(1-smooth(t));spineAmp=.008*(1-smooth(t));break;
 default:throw Error(id)}
-let rq=q(X,rootRoll).multiply(q(Z,rootPitch));out.set('Voltjaw_root:rotation',rq.toArray());shift('Voltjaw_root',0,rootLift,0);shift('body_pivot',0,body,0);rot('head_pivot',Z,head);rot('jaw_hinge',Z,jaw);axial.forEach((name,i)=>rot(name,Y,spineAmp*wave(t,i*.65)*(swim||.25)));
+let rq=q(X,rootRoll).multiply(q(Z,rootPitch));out.set('Voltjaw_root:rotation',rq.toArray());shift('Voltjaw_root',0,rootLift,rootLateral);shift('body_pivot',0,body,0);rot('head_pivot',Z,head);rot('jaw_hinge',Z,jaw);axial.forEach((name,i)=>rot(name,Y,spineAmp*wave(t,i*.65)*(swim||.25)));
 for(let i=0;i<tails.length;i++){let a=id==='Tail_sweep'?tailAmp*Math.sin(TAU*t-i*.12):tailAmp*wave(t,i*.48);rot(tails[i],Y,a)}shift('tail_0',0,body,0);for(let i of [1,3,5,7])rot('tail_intermediate_'+i,Y,swim*.035*wave(t,i*.48));
 for(let label of limbs){let front=label.startsWith('front'),right=label.endsWith('_R'),sign=front?1:-1,x=0,y=.10,alpha=0,footYaw=0,down;
  if(land){let target=landTarget(c,label,t),v=target.point; x=v.x-target.hipX;let dy=v.y-(.82+body),dz=v.z-target.hipZ,z0=target.side*.18;let planar=-Math.sqrt(Math.max(1e-10,dy*dy+dz*dz-z0*z0));alpha=Math.atan2(dz,dy)-Math.atan2(z0,planar);down=-planar;footYaw=target.footYaw;}

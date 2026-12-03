@@ -423,7 +423,8 @@
         "dorsal"
       ],
       "events": [],
-      "terminal": false
+      "terminal": false,
+      "depthChange": -0.85
     },
     {
       "id": "Surface",
@@ -443,14 +444,15 @@
         "dorsal"
       ],
       "events": [],
-      "terminal": false
+      "terminal": false,
+      "depthChange": 0.85
     },
     {
       "id": "Water_entry",
       "frames": 60,
       "group": "water",
       "loop": false,
-      "distance": -0.9,
+      "distance": -5,
       "yaw": 0,
       "energy": [
         0.18,
@@ -463,14 +465,36 @@
         "dorsal"
       ],
       "events": [],
-      "terminal": false
+      "terminal": false,
+      "shoreline": {
+        "terrain": [
+          [
+            -8,
+            -0.5
+          ],
+          [
+            -4,
+            -0.5
+          ],
+          [
+            -1.4,
+            1.25
+          ],
+          [
+            5,
+            1.25
+          ]
+        ],
+        "stageHeight": 1.25,
+        "mode": "entry"
+      }
     },
     {
       "id": "Water_exit",
       "frames": 72,
       "group": "water",
       "loop": false,
-      "distance": -0.9,
+      "distance": -5,
       "yaw": 0,
       "energy": [
         0.25,
@@ -483,7 +507,29 @@
         "dorsal"
       ],
       "events": [],
-      "terminal": false
+      "terminal": false,
+      "shoreline": {
+        "terrain": [
+          [
+            -10,
+            1.25
+          ],
+          [
+            -3.5,
+            1.25
+          ],
+          [
+            -0.6,
+            -0.5
+          ],
+          [
+            5,
+            -0.5
+          ]
+        ],
+        "stageHeight": 1.25,
+        "mode": "exit"
+      }
     },
     {
       "id": "Lunge",
@@ -517,7 +563,8 @@
           "frame": 24
         }
       ],
-      "terminal": false
+      "terminal": false,
+      "trajectory": "lunge"
     },
     {
       "id": "Bite_hold",
@@ -586,7 +633,8 @@
           "frame": 48
         }
       ],
-      "terminal": false
+      "terminal": false,
+      "fixture": "water"
     },
     {
       "id": "Tail_sweep",
@@ -923,5 +971,11 @@
     "forward": "-X",
     "unit": "meter"
   },
-  "notes": "Root displacement is external preview metadata, not baked engine root motion. Death is terminal in sequences; explicit reset allowed."
+  "notes": "Root displacement is external preview metadata, not baked engine root motion. Death is terminal in sequences; explicit reset allowed.",
+  "transitionRules": {
+    "blendFrames": 6,
+    "terminal": "Death",
+    "maxSampledJointJump": 0.5,
+    "scope": "In-place sequence blending. Trajectory preview is clip-local; no game locomotion controller."
+  }
 }

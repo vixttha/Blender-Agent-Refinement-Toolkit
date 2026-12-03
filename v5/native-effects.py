@@ -58,10 +58,15 @@ for entry in schedule:
         lo.location=center(target);lo.keyframe_insert(data_path="location",frame=frame)
         light.energy=40*v;light.keyframe_insert(data_path="energy",frame=frame)
         active=0;err=0
+        centers={}
+        def cached(o):
+            if o.name not in centers:centers[o.name]=center(o)
+            return centers[o.name]
         for i,(s,a,b,c,sp,branch) in enumerate(arcs):
             kind=s["kind"];vis=v>=s["threshold"] and (kind in fx['activation'][name])
             c.bevel_depth=.008+v*.004 if vis else 0;c.keyframe_insert(data_path="bevel_depth",frame=frame)
-            startp,endp=gltf(center(a)),gltf(center(b));d=endp-startp;length=d.length;dir=d.normalized()
+            if not vis:continue
+            startp,endp=gltf(cached(a)),gltf(cached(b));d=endp-startp;length=d.length;dir=d.normalized()
             ref=Vector((0,0,1)) if abs(dir.y)>.9 else Vector((0,1,0))
             u=ref.cross(dir).normalized();w=dir.cross(u).normalized()
             for k,p in enumerate(sp.points):
@@ -75,7 +80,7 @@ for entry in schedule:
                 point=native(mid+u*(length*fx["branchLength"]*q*sign)+dir*(length*.13*q)+w*(length*.09*math.sin(math.pi*q)*math.cos(j*2.1)))
                 p.co=(*point,1);p.radius=.55;p.keyframe_insert(data_path="co",frame=frame)
             if vis:
-                active+=1;err=max(err,(Vector(sp.points[0].co[:3])-center(a)).length,(Vector(sp.points[-1].co[:3])-center(b)).length)
+                active+=1;err=max(err,(Vector(sp.points[0].co[:3])-cached(a)).length,(Vector(sp.points[-1].co[:3])-cached(b)).length)
         if frame in (begin,(begin+end)//2,end):witness.append({"clip":name,"frame":frame,"energy":v,"activeArcs":active,"anchorError":err})
     # Zero effects in the inter-clip gap to avoid stale arcs.
     if entry!=schedule[-1]:
