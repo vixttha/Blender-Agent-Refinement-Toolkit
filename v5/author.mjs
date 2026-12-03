@@ -47,7 +47,7 @@ for(let i=0;i<tails.length;i++){let a=id==='Tail_sweep'?tailAmp*Math.sin(TAU*t-i
 for(let label of limbs){let front=label.startsWith('front'),right=label.endsWith('_R'),sign=front?1:-1,x=0,y=.10,alpha=0,footYaw=0,down;
  if(land){let target=landTarget(c,label,t),v=target.point; x=v.x-target.hipX;let dy=v.y-(.82+body),dz=v.z-target.hipZ,z0=target.side*.18;let planar=-Math.sqrt(Math.max(1e-10,dy*dy+dz*dz-z0*z0));alpha=Math.atan2(dz,dy)-Math.atan2(z0,planar);down=-planar;footYaw=target.footYaw;}
  if(attack)x=-attack*(front?1:.3);if(down===undefined)down=.82+body-y;
- let cos=(x*x+down*down-2*.44*.44)/(2*.44*.44);assert(cos<1.001&&cos> -1.001,'unreachable leg '+id+' '+label+' '+t);let k=sign*Math.acos(Math.max(-1,Math.min(1,cos))),h=Math.atan2(x,down)-Math.atan2(.44*Math.sin(k),.44+.44*Math.cos(k));
+ let cos=(x*x+down*down-2*.44*.44)/(2*.44*.44);if(land||swim===0)assert(cos<1.001&&cos> -1.001,'unreachable grounded leg '+id+' '+label+' '+t);let k=sign*Math.acos(Math.max(-1,Math.min(1,cos))),h=Math.atan2(x,down)-Math.atan2(.44*Math.sin(k),.44+.44*Math.cos(k));
  h=mix(h,front?-.70:.72,swim);k=mix(k,front?1.9:-1.9,swim);let hip=q(X,alpha).multiply(q(Z,h)),knee=q(Z,k),foot=hip.clone().multiply(knee).invert().multiply(q(Y,footYaw));out.set(label+'_hip:rotation',hip.toArray());out.set(label+'_knee:rotation',knee.toArray());out.set(label+'_ankle:rotation',foot.toArray());
 }
 return out}
