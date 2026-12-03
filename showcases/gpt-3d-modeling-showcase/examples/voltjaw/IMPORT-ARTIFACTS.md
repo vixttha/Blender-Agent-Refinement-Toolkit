@@ -10,3 +10,5 @@
 - A second extracted-output SHA256SUMS covers the committed ZIP, viewer, GLB, selected images and reports.
 
 The original concept image bytes are not included because they were not retrieved from the source archive and public redistribution is not cleared. Both recorded fingerprints remain in `concept/references/reference-manifest.json`.
+
+Archive import verification re-run requested after the ignore-rule correction and rights-register update. The original archive digest and extracted-output checksums remain authoritative.
