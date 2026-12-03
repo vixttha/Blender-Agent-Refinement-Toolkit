@@ -1,3 +1,5 @@
-# Ginger Cat R2 — asset refinement experiment
+# Ginger Cat R3 — asset refinement experiment
 
 Original R1: ac1a79d1259f67efd557b8eca94b530b9579b08c. Preserve it through Git history and original run 46999063076. R2 replaces only experiment mesh data and material palette; production BART unchanged. Smooth explicit normals, rounded ears, continuous tapered tail with tabby bands, integrated muzzle, highlights, cheek markings, smile and toe detail. Source generation checked each component for closed consistently oriented indexed edges and nonzero-area triangles before serialization; components intentionally overlap and are not a fused, rigged or collision-qualified skin. 9614 vertices, 10284 polygons, 19052 triangulated faces, 44 mesh objects, 10 materials. Source OBJ and MTL converted using BART's existing fixed worker on public GitHub Actions, not arbitrary Blender scripts. Reimported OBJ receives structural inspection. Visual acceptance and engine/rig validation are distinct.
+
+R3 visual correction: based on actual R2 exported GLB front and side views (run 47001194836), conform ear insets, fur stripes, blush, smile and bib to underlying anatomy; preserve topology, vertex counts and R2 history. No production source changes or new claimed BART capabilities. Remaining overlap, rigging, texture/UV and game-engine checks are not qualified.
