@@ -19,7 +19,7 @@ shape('sculpted_lower_jaw',jaw,[0,0,0],sweep([[-1.61,-.10,0,.065,.18],[-1.48,-.0
 shape('lower_oral_cavity',jaw,[0,0,0],sweep([[-1.58,-.025,0,.025,.15],[-1.21,.035,0,.04,.24],[-.72,.052,0,.045,.26],[-.21,.065,0,.055,.22]],24,0,3),mouth);
 shape('tongue',jaw,[0,0,0],sweep([[-1.35,.047,0,.017,.09],[-1.02,.075,0,.045,.16],[-.62,.08,0,.045,.18],[-.28,.062,0,.04,.16]],18,0,3),mouth);
 const toothM=[];for(let i=0;i<4;i++)toothM.push(A.mesh('curved_fang_'+i,tube([[0,0,0],[-.008,.06,0],[-.027,.13,0],[-.06,.19,0]],[.041,.035,.020,.003],9),ivory));
-for(let side of [-1,1]){for(let i=0;i<11;i++){let x=-.61-i*.118,z=side*(.32-.009*i),h=.72+.30*Math.sin(i*1.74)**2;A.node('upper_tooth_'+side+'_'+i,head,[x,-.119,z],toothM[i%4],[1,h,1],quat(Math.PI));let lx=x+.34+.056;A.node('lower_tooth_'+side+'_'+i,jaw,[lx,.047,z*.91],toothM[i%4],[.84,.58+.18*Math.cos(i)**2,.84])}
+for(let side of [-1,1]){for(let i=0;i<11;i++){let x=-.61-i*.118,z=side*(.32-.009*i),h=.72+.30*Math.sin(i*1.74)**2;A.node('upper_tooth_'+side+'_'+i,head,[x,-.119,z],toothM[i%4],[1,h,1],quat(Math.PI));let lx=x+.34+.056;A.node('lower_tooth_'+side+'_'+i,jaw,[lx,.047,z-side*.095],toothM[i%4],[.84,.58+.18*Math.cos(i)**2,.84])}
  for(let i=0;i<2;i++){let x=-.47-i*.31,y=.31-i*.068,z=side*(.405-i*.035);ell('socket_'+side+'_'+i,head,[x,y,z],[.19,.135,.081],armor);ell('eye_'+side+'_'+i,head,[x-.018,y,z+side*.052],[.115,.075,.055],eye);ell('pupil_'+side+'_'+i,head,[x-.038,y,z+side*.10],[.022,.064,.013],dark);ell('brow_'+side+'_'+i,head,[x+.015,y+.096,z+side*.024],[.21,.07,.085],skin,quat(-.16))}
  ell('nostril_'+side,head,[-1.83,.145,side*.15],[.075,.025,.065],dark)
  for(let i=0;i<8;i++)ell('snout_scute_'+side+'_'+i,head,[-.87-i*.132,.16-.009*i,side*(.30-.007*i)],[.087,.037,.072],armor,quat(-.11))

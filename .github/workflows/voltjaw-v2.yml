@@ -52,6 +52,8 @@ jobs:
           python -m blender_agent --workspace . --blender "$PWD/blender-dist/blender" convert output/voltjaw-v0.0.2.glb output/voltjaw-v0.0.2.blend | tee output/import.json
           python -m blender_agent --workspace . --blender "$PWD/blender-dist/blender" convert output/voltjaw-v0.0.2.blend output/roundtrip.glb | tee output/export.json
           node v2/verify.mjs roundtrip output/roundtrip.glb
+      - name: Sample exported poses and opposing tooth intersections
+        run: node v2/pose-qa.mjs
       - name: Asset evidence digests
         if: always()
         run: |
