@@ -1,0 +1,177 @@
+{
+  "version": 2,
+  "profiles": {
+    "Idle": [
+      0.18,
+      0.22,
+      0.3,
+      0.22,
+      0.18
+    ],
+    "Walk": [
+      0.25,
+      0.35,
+      0.28,
+      0.35,
+      0.25
+    ],
+    "Run": [
+      0.4,
+      0.65,
+      0.48,
+      0.65,
+      0.4
+    ],
+    "Thunderbite": [
+      0.2,
+      0.65,
+      1,
+      0.35,
+      0.2
+    ],
+    "Roar": [
+      0.25,
+      0.55,
+      1,
+      0.7,
+      0.25
+    ],
+    "Tail_whip": [
+      0.2,
+      0.55,
+      1,
+      0.3,
+      0.2
+    ],
+    "Charge": [
+      0.15,
+      0.35,
+      0.65,
+      0.9,
+      1
+    ]
+  },
+  "frames": {
+    "Idle": 72,
+    "Walk": 38,
+    "Run": 19,
+    "Thunderbite": 36,
+    "Roar": 53,
+    "Tail_whip": 31,
+    "Charge": 58
+  },
+  "arcs": [
+    {
+      "a": "dorsal_spike_0",
+      "b": "dorsal_spike_1",
+      "kind": "dorsal",
+      "threshold": 0.48
+    },
+    {
+      "a": "dorsal_spike_1",
+      "b": "dorsal_spike_2",
+      "kind": "dorsal",
+      "threshold": 0.5599999999999999
+    },
+    {
+      "a": "dorsal_spike_2",
+      "b": "dorsal_spike_3",
+      "kind": "dorsal",
+      "threshold": 0.64
+    },
+    {
+      "a": "dorsal_spike_3",
+      "b": "dorsal_spike_4",
+      "kind": "dorsal",
+      "threshold": 0.48
+    },
+    {
+      "a": "dorsal_spike_4",
+      "b": "dorsal_spike_5",
+      "kind": "dorsal",
+      "threshold": 0.5599999999999999
+    },
+    {
+      "a": "dorsal_spike_5",
+      "b": "dorsal_spike_6",
+      "kind": "dorsal",
+      "threshold": 0.64
+    },
+    {
+      "a": "dorsal_spike_6",
+      "b": "dorsal_spike_7",
+      "kind": "dorsal",
+      "threshold": 0.48
+    },
+    {
+      "a": "dorsal_spike_7",
+      "b": "dorsal_spike_8",
+      "kind": "dorsal",
+      "threshold": 0.5599999999999999
+    },
+    {
+      "a": "dorsal_spike_8",
+      "b": "dorsal_spike_9",
+      "kind": "dorsal",
+      "threshold": 0.64
+    },
+    {
+      "a": "dorsal_spike_9",
+      "b": "dorsal_spike_10",
+      "kind": "dorsal",
+      "threshold": 0.48
+    },
+    {
+      "a": "upper_tooth_-1_2",
+      "b": "lower_tooth_-1_2",
+      "kind": "jaw",
+      "threshold": 0.65
+    },
+    {
+      "a": "upper_tooth_-1_5",
+      "b": "lower_tooth_-1_5",
+      "kind": "jaw",
+      "threshold": 0.65
+    },
+    {
+      "a": "upper_tooth_-1_8",
+      "b": "lower_tooth_-1_8",
+      "kind": "jaw",
+      "threshold": 0.65
+    },
+    {
+      "a": "upper_tooth_1_2",
+      "b": "lower_tooth_1_2",
+      "kind": "jaw",
+      "threshold": 0.65
+    },
+    {
+      "a": "upper_tooth_1_5",
+      "b": "lower_tooth_1_5",
+      "kind": "jaw",
+      "threshold": 0.65
+    },
+    {
+      "a": "upper_tooth_1_8",
+      "b": "lower_tooth_1_8",
+      "kind": "jaw",
+      "threshold": 0.65
+    },
+    {
+      "a": "fork_blade_-1",
+      "b": "fork_blade_1",
+      "kind": "tail",
+      "threshold": 0.65
+    },
+    {
+      "a": "tail_spike_6",
+      "b": "fork_blade_1",
+      "kind": "tail",
+      "threshold": 0.72
+    }
+  ],
+  "segments": 12,
+  "seed": 417,
+  "branchSegments": 4,
+  "branchLength": 0.38
+}
