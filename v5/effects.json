@@ -1,0 +1,499 @@
+{
+  "version": 3,
+  "profiles": {
+    "Idle": [
+      0.18,
+      0.22,
+      0.3,
+      0.22,
+      0.18
+    ],
+    "Walk": [
+      0.25,
+      0.35,
+      0.28,
+      0.35,
+      0.25
+    ],
+    "Run": [
+      0.4,
+      0.65,
+      0.48,
+      0.65,
+      0.4
+    ],
+    "Thunderbite": [
+      0.2,
+      0.65,
+      1,
+      0.35,
+      0.2
+    ],
+    "Roar": [
+      0.25,
+      0.55,
+      1,
+      0.7,
+      0.25
+    ],
+    "Tail_whip": [
+      0.2,
+      0.55,
+      1,
+      0.3,
+      0.2
+    ],
+    "Charge": [
+      0.15,
+      0.35,
+      0.65,
+      0.9,
+      1
+    ],
+    "Stalk": [
+      0.2,
+      0.28,
+      0.25,
+      0.28,
+      0.2
+    ],
+    "Belly_crawl": [
+      0.14,
+      0.18,
+      0.16,
+      0.18,
+      0.14
+    ],
+    "Backstep": [
+      0.25,
+      0.35,
+      0.3,
+      0.35,
+      0.25
+    ],
+    "Turn_left": [
+      0.25,
+      0.32,
+      0.35,
+      0.3,
+      0.25
+    ],
+    "Turn_right": [
+      0.25,
+      0.32,
+      0.35,
+      0.3,
+      0.25
+    ],
+    "Walk_start": [
+      0.18,
+      0.23,
+      0.3,
+      0.32,
+      0.25
+    ],
+    "Walk_stop": [
+      0.25,
+      0.32,
+      0.3,
+      0.23,
+      0.18
+    ],
+    "Float_idle": [
+      0.12,
+      0.16,
+      0.2,
+      0.16,
+      0.12
+    ],
+    "Swim": [
+      0.25,
+      0.35,
+      0.3,
+      0.35,
+      0.25
+    ],
+    "Swim_fast": [
+      0.4,
+      0.6,
+      0.5,
+      0.6,
+      0.4
+    ],
+    "Dive": [
+      0.25,
+      0.32,
+      0.38,
+      0.35,
+      0.25
+    ],
+    "Surface": [
+      0.25,
+      0.35,
+      0.4,
+      0.35,
+      0.25
+    ],
+    "Water_entry": [
+      0.18,
+      0.25,
+      0.35,
+      0.3,
+      0.25
+    ],
+    "Water_exit": [
+      0.25,
+      0.35,
+      0.45,
+      0.35,
+      0.18
+    ],
+    "Lunge": [
+      0.25,
+      0.5,
+      0.9,
+      0.45,
+      0.2
+    ],
+    "Bite_hold": [
+      0.3,
+      0.65,
+      0.75,
+      0.55,
+      0.3
+    ],
+    "Death_roll": [
+      0.35,
+      0.65,
+      0.85,
+      0.65,
+      0.25
+    ],
+    "Tail_sweep": [
+      0.25,
+      0.55,
+      0.9,
+      0.4,
+      0.2
+    ],
+    "Electric_burst": [
+      0.35,
+      0.75,
+      1,
+      0.35,
+      0.18
+    ],
+    "Lie_down": [
+      0.18,
+      0.15,
+      0.12,
+      0.08,
+      0.06
+    ],
+    "Rest_idle": [
+      0.06,
+      0.08,
+      0.1,
+      0.08,
+      0.06
+    ],
+    "Rise": [
+      0.06,
+      0.1,
+      0.15,
+      0.18,
+      0.18
+    ],
+    "Feed": [
+      0.18,
+      0.28,
+      0.45,
+      0.3,
+      0.18
+    ],
+    "Hit_left": [
+      0.35,
+      0.65,
+      0.4,
+      0.25,
+      0.18
+    ],
+    "Hit_right": [
+      0.35,
+      0.65,
+      0.4,
+      0.25,
+      0.18
+    ],
+    "Death": [
+      0.45,
+      0.25,
+      0.1,
+      0.02,
+      0
+    ]
+  },
+  "frames": {
+    "Idle": 72,
+    "Walk": 38,
+    "Run": 19,
+    "Thunderbite": 36,
+    "Roar": 53,
+    "Tail_whip": 31,
+    "Charge": 58,
+    "Stalk": 60,
+    "Belly_crawl": 72,
+    "Backstep": 36,
+    "Turn_left": 36,
+    "Turn_right": 36,
+    "Walk_start": 24,
+    "Walk_stop": 24,
+    "Float_idle": 96,
+    "Swim": 48,
+    "Swim_fast": 30,
+    "Dive": 48,
+    "Surface": 48,
+    "Water_entry": 60,
+    "Water_exit": 72,
+    "Lunge": 30,
+    "Bite_hold": 48,
+    "Death_roll": 60,
+    "Tail_sweep": 42,
+    "Electric_burst": 54,
+    "Lie_down": 60,
+    "Rest_idle": 144,
+    "Rise": 60,
+    "Feed": 72,
+    "Hit_left": 18,
+    "Hit_right": 18,
+    "Death": 72
+  },
+  "arcs": [
+    {
+      "a": "dorsal_spike_0",
+      "b": "dorsal_spike_1",
+      "kind": "dorsal",
+      "threshold": 0.48
+    },
+    {
+      "a": "dorsal_spike_1",
+      "b": "dorsal_spike_2",
+      "kind": "dorsal",
+      "threshold": 0.5599999999999999
+    },
+    {
+      "a": "dorsal_spike_2",
+      "b": "dorsal_spike_3",
+      "kind": "dorsal",
+      "threshold": 0.64
+    },
+    {
+      "a": "dorsal_spike_3",
+      "b": "dorsal_spike_4",
+      "kind": "dorsal",
+      "threshold": 0.48
+    },
+    {
+      "a": "dorsal_spike_4",
+      "b": "dorsal_spike_5",
+      "kind": "dorsal",
+      "threshold": 0.5599999999999999
+    },
+    {
+      "a": "dorsal_spike_5",
+      "b": "dorsal_spike_6",
+      "kind": "dorsal",
+      "threshold": 0.64
+    },
+    {
+      "a": "dorsal_spike_6",
+      "b": "dorsal_spike_7",
+      "kind": "dorsal",
+      "threshold": 0.48
+    },
+    {
+      "a": "dorsal_spike_7",
+      "b": "dorsal_spike_8",
+      "kind": "dorsal",
+      "threshold": 0.5599999999999999
+    },
+    {
+      "a": "dorsal_spike_8",
+      "b": "dorsal_spike_9",
+      "kind": "dorsal",
+      "threshold": 0.64
+    },
+    {
+      "a": "dorsal_spike_9",
+      "b": "dorsal_spike_10",
+      "kind": "dorsal",
+      "threshold": 0.48
+    },
+    {
+      "a": "upper_tooth_-1_2",
+      "b": "lower_tooth_-1_2",
+      "kind": "jaw",
+      "threshold": 0.65
+    },
+    {
+      "a": "upper_tooth_-1_5",
+      "b": "lower_tooth_-1_5",
+      "kind": "jaw",
+      "threshold": 0.65
+    },
+    {
+      "a": "upper_tooth_-1_8",
+      "b": "lower_tooth_-1_8",
+      "kind": "jaw",
+      "threshold": 0.65
+    },
+    {
+      "a": "upper_tooth_1_2",
+      "b": "lower_tooth_1_2",
+      "kind": "jaw",
+      "threshold": 0.65
+    },
+    {
+      "a": "upper_tooth_1_5",
+      "b": "lower_tooth_1_5",
+      "kind": "jaw",
+      "threshold": 0.65
+    },
+    {
+      "a": "upper_tooth_1_8",
+      "b": "lower_tooth_1_8",
+      "kind": "jaw",
+      "threshold": 0.65
+    },
+    {
+      "a": "fork_blade_-1",
+      "b": "fork_blade_1",
+      "kind": "tail",
+      "threshold": 0.65
+    },
+    {
+      "a": "tail_spike_6",
+      "b": "fork_blade_1",
+      "kind": "tail",
+      "threshold": 0.72
+    }
+  ],
+  "segments": 12,
+  "seed": 417,
+  "branchSegments": 4,
+  "branchLength": 0.38,
+  "activation": {
+    "Idle": [
+      "dorsal"
+    ],
+    "Walk": [
+      "dorsal"
+    ],
+    "Run": [
+      "dorsal"
+    ],
+    "Thunderbite": [
+      "dorsal",
+      "jaw"
+    ],
+    "Roar": [
+      "dorsal",
+      "jaw"
+    ],
+    "Tail_whip": [
+      "dorsal",
+      "tail"
+    ],
+    "Charge": [
+      "dorsal",
+      "jaw",
+      "tail"
+    ],
+    "Stalk": [
+      "dorsal"
+    ],
+    "Belly_crawl": [
+      "dorsal"
+    ],
+    "Backstep": [
+      "dorsal"
+    ],
+    "Turn_left": [
+      "dorsal"
+    ],
+    "Turn_right": [
+      "dorsal"
+    ],
+    "Walk_start": [
+      "dorsal"
+    ],
+    "Walk_stop": [
+      "dorsal"
+    ],
+    "Float_idle": [
+      "dorsal"
+    ],
+    "Swim": [
+      "dorsal"
+    ],
+    "Swim_fast": [
+      "dorsal"
+    ],
+    "Dive": [
+      "dorsal"
+    ],
+    "Surface": [
+      "dorsal"
+    ],
+    "Water_entry": [
+      "dorsal"
+    ],
+    "Water_exit": [
+      "dorsal"
+    ],
+    "Lunge": [
+      "dorsal",
+      "jaw"
+    ],
+    "Bite_hold": [
+      "dorsal",
+      "jaw"
+    ],
+    "Death_roll": [
+      "dorsal",
+      "jaw",
+      "tail"
+    ],
+    "Tail_sweep": [
+      "dorsal",
+      "tail"
+    ],
+    "Electric_burst": [
+      "dorsal",
+      "jaw",
+      "tail"
+    ],
+    "Lie_down": [
+      "dorsal"
+    ],
+    "Rest_idle": [
+      "dorsal"
+    ],
+    "Rise": [
+      "dorsal"
+    ],
+    "Feed": [
+      "dorsal",
+      "jaw"
+    ],
+    "Hit_left": [
+      "dorsal"
+    ],
+    "Hit_right": [
+      "dorsal"
+    ],
+    "Death": [
+      "dorsal"
+    ]
+  }
+}
