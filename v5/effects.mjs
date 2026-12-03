@@ -1,0 +1,1 @@
+import library from './animations.json';import geometry from './effects.json';export default {...geometry,profiles:Object.fromEntries(library.clips.map(c=>[c.id,c.energy])),frames:Object.fromEntries(library.clips.map(c=>[c.id,c.frames])),activation:Object.fromEntries(library.clips.map(c=>[c.id,c.effects]))};

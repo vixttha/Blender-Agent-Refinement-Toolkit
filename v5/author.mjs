@@ -9,9 +9,9 @@ function acc(data,type,range=false){let a=new Float32Array(data),buf=Buffer.from
 function motion(c,t){return c.distance*(c.trajectory==='accelerate'?t*t:c.trajectory==='decelerate'?1-(1-t)*(1-t):t)}
 function landTarget(c,label,t){let front=label.startsWith('front'),right=label.endsWith('_R'),group=front===right?0:1,side=right?1:-1,hipX=front?-.86:.88,footZ=side*.64;
  let nominal=new Vector3(hipX,.10,footZ),yaw=c.yaw*t,origin=new Vector3(motion(c,t),0,0),point,footYaw=0;
- if(c.stance.type==='start-stop'){let [a,b]=c.stance.swingWindows[group],s=smooth((t-a)/(b-a)),walkX=group===0?-.21:.14,start=nominal.clone(),end=nominal.clone();if(c.id==='Walk_start')end.x+=c.distance+walkX;else{start.x+=walkX;end.x+=c.distance}point=start.lerp(end,s);if(t>a&&t<b)point.y+=.10*Math.sin(Math.PI*(t-a)/(b-a))**2;
+ if(c.stance.type==='start-stop'){let [a,b]=c.stance.swingWindows[group],s=smooth((t-a)/(b-a)),walkX=group===0?-.21:.14,start=nominal.clone(),end=nominal.clone();if(c.id==='Walk_start')end.x+=c.distance+walkX;else{start.x+=walkX;end.x+=c.distance}point=start.lerp(end,s);if(t>a&&t<b)point.y+=.065*Math.sin(Math.PI*(t-a)/(b-a))**2;
  }else{let phase=group*.5,u=(t+phase)%1,t0=t-u,duty=c.stance.duty;function anchor(at){return nominal.clone().applyAxisAngle(new Vector3(...Y),c.yaw*at).add(new Vector3(motion(c,at),0,0))}
- let a=t0+duty/2,b=a+1;point=anchor(a);footYaw=c.yaw*a;if(u>=duty){let w=(u-duty)/(1-duty),f=smooth(w);point.lerp(anchor(b),f);point.y+=.09*Math.sin(Math.PI*w)**2;footYaw=mix(c.yaw*a,c.yaw*b,f)}}
+ let a=t0+duty/2,b=a+1;point=anchor(a);footYaw=c.yaw*a;if(u>=duty){let w=(u-duty)/(1-duty),f=smooth(w);point.lerp(anchor(b),f);point.y+=(c.id==='Belly_crawl'?.035:.09)*Math.sin(Math.PI*w)**2;footYaw=mix(c.yaw*a,c.yaw*b,f)}}
  point.sub(origin).applyAxisAngle(new Vector3(...Y),-yaw);return {point,footYaw:footYaw-yaw,hipX,hipZ:side*.46,side}}
 function sample(c,t){const out=new Map(),rot=(name,axis,a,absolute=false)=>{let r=rest(name);assert(r,name);let v=q(axis,a);if(!absolute)v=new Quaternion(...(r.rotation||[0,0,0,1])).multiply(v);out.set(name+':rotation',v.normalize().toArray())},translate=(name,v)=>out.set(name+':translation',v),shift=(name,x,y,z)=>translate(name,(rest(name).translation||[0,0,0]).map((v,i)=>v+[x,y,z][i]));
 let id=c.id,body=0,tailAmp=.035,spineAmp=.012,head=0,jaw=0,rootRoll=0,rootLift=0,rootPitch=0,rootLateral=0,swim=0,step=0,turn=0,posture=0,env=0,land=false,attack=0;
@@ -46,9 +46,9 @@ let rq=q(X,rootRoll).multiply(q(Z,rootPitch));out.set('Voltjaw_root:rotation',rq
 for(let i=0;i<tails.length;i++){let a=id==='Tail_sweep'?tailAmp*Math.sin(TAU*t-i*.12):tailAmp*wave(t,i*.48);rot(tails[i],Y,a)}shift('tail_0',0,body,0);for(let i of [1,3,5,7])rot('tail_intermediate_'+i,Y,swim*.035*wave(t,i*.48));
 for(let label of limbs){let front=label.startsWith('front'),right=label.endsWith('_R'),sign=front?1:-1,x=0,y=.10,alpha=0,footYaw=0,down;
  if(land){let target=landTarget(c,label,t),v=target.point; x=v.x-target.hipX;let dy=v.y-(.82+body),dz=v.z-target.hipZ,z0=target.side*.18;let planar=-Math.sqrt(Math.max(1e-10,dy*dy+dz*dz-z0*z0));alpha=Math.atan2(dz,dy)-Math.atan2(z0,planar);down=-planar;footYaw=target.footYaw;}
- if(attack)x=-attack*(front?1:.3);if(down===undefined)down=.82+body-y;
+ if(['Lie_down','Rest_idle','Rise','Death'].includes(id)){let side=right?1:-1,dy=.10-(.82+body),dz=side*(.18+.20*Math.max(0,-body/.28)),z0=side*.18,planar=-Math.sqrt(dy*dy+dz*dz-z0*z0);alpha=Math.atan2(dz,dy)-Math.atan2(z0,planar);down=-planar;}if(attack)x=-attack*(front?1:.3);if(down===undefined)down=.82+body-y;
  let cos=(x*x+down*down-2*.44*.44)/(2*.44*.44);if(land||swim===0)assert(cos<1.001&&cos> -1.001,'unreachable grounded leg '+id+' '+label+' '+t);let k=sign*Math.acos(Math.max(-1,Math.min(1,cos))),h=Math.atan2(x,down)-Math.atan2(.44*Math.sin(k),.44+.44*Math.cos(k));
- h=mix(h,front?-.70:.72,swim);k=mix(k,front?1.9:-1.9,swim);let hip=q(X,alpha).multiply(q(Z,h)),knee=q(Z,k),foot=hip.clone().multiply(knee).invert().multiply(q(Y,footYaw));out.set(label+'_hip:rotation',hip.toArray());out.set(label+'_knee:rotation',knee.toArray());out.set(label+'_ankle:rotation',foot.toArray());
+ h=mix(h,front?-.70:.72,swim);k=mix(k,front?1.75:-1.75,swim);let hip=q(X,alpha).multiply(q(Z,h)),knee=q(Z,k),foot=hip.clone().multiply(knee).invert().multiply(q(Y,footYaw));out.set(label+'_hip:rotation',hip.toArray());out.set(label+'_knee:rotation',knee.toArray());out.set(label+'_ankle:rotation',foot.toArray());
 }
 return out}
 function firstValue(a,s){let access=g.accessors[s.output],v=g.bufferViews[access.bufferView],count=access.type==='VEC4'?4:3,offset=(v.byteOffset||0)+(access.byteOffset||0);return Array.from({length:count},(_,i)=>bin.readFloatLE(offset+4*i))}

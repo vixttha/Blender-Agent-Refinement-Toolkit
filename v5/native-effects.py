@@ -8,6 +8,8 @@ scene=bpy.context.scene
 arm=next(o for o in scene.objects if o.type=="ARMATURE")
 assert len(arm.data.bones)==82
 fx=json.loads(Path("v5/effects.json").read_text())
+manifest=json.loads(Path("v5/animations.json").read_text())
+fx.update(profiles={c["id"]:c["energy"] for c in manifest["clips"]},frames={c["id"]:c["frames"] for c in manifest["clips"]},activation={c["id"]:c["effects"] for c in manifest["clips"]})
 actions={a.name:a for a in bpy.data.actions}
 assert set(fx["profiles"])<=set(actions)
 ad=arm.animation_data

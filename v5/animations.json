@@ -80,7 +80,20 @@
         "dorsal",
         "jaw"
       ],
-      "events": [],
+      "events": [
+        {
+          "id": "anticipation",
+          "frame": 0
+        },
+        {
+          "id": "active",
+          "frame": 18
+        },
+        {
+          "id": "recovery",
+          "frame": 29
+        }
+      ],
       "inherited": true
     },
     {
@@ -101,7 +114,20 @@
         "dorsal",
         "jaw"
       ],
-      "events": [],
+      "events": [
+        {
+          "id": "anticipation",
+          "frame": 0
+        },
+        {
+          "id": "active",
+          "frame": 27
+        },
+        {
+          "id": "recovery",
+          "frame": 42
+        }
+      ],
       "inherited": true
     },
     {
@@ -122,7 +148,20 @@
         "dorsal",
         "tail"
       ],
-      "events": [],
+      "events": [
+        {
+          "id": "anticipation",
+          "frame": 0
+        },
+        {
+          "id": "active",
+          "frame": 16
+        },
+        {
+          "id": "recovery",
+          "frame": 25
+        }
+      ],
       "inherited": true
     },
     {
@@ -144,7 +183,20 @@
         "jaw",
         "tail"
       ],
-      "events": [],
+      "events": [
+        {
+          "id": "anticipation",
+          "frame": 0
+        },
+        {
+          "id": "active",
+          "frame": 29
+        },
+        {
+          "id": "recovery",
+          "frame": 46
+        }
+      ],
       "inherited": true
     },
     {
@@ -282,7 +334,7 @@
       "frames": 24,
       "group": "land",
       "loop": false,
-      "distance": -0.16,
+      "distance": -0.12,
       "yaw": 0,
       "energy": [
         0.18,
@@ -316,7 +368,7 @@
       "frames": 24,
       "group": "land",
       "loop": false,
-      "distance": -0.16,
+      "distance": -0.12,
       "yaw": 0,
       "energy": [
         0.25,

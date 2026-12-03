@@ -4,7 +4,10 @@ from pathlib import Path
 from mathutils import Vector
 src=sys.argv[sys.argv.index("--")+1];bpy.ops.wm.open_mainfile(filepath=str(Path(src).resolve()))
 scene=bpy.context.scene;arm=next(o for o in scene.objects if o.type=="ARMATURE")
-fx=json.loads(Path("v5/effects.json").read_text());report=json.loads(Path("output/native-effects-audit.json").read_text())
+fx=json.loads(Path("v5/effects.json").read_text())
+manifest=json.loads(Path("v5/animations.json").read_text())
+fx.update(profiles={c["id"]:c["energy"] for c in manifest["clips"]},frames={c["id"]:c["frames"] for c in manifest["clips"]},activation={c["id"]:c["effects"] for c in manifest["clips"]})
+report=json.loads(Path("output/native-effects-audit.json").read_text())
 assert len(arm.data.bones)==82 and len(arm.animation_data.nla_tracks[0].strips)==33
 assert set(fx["profiles"])<=set(a.name for a in bpy.data.actions)
 def center(o):
