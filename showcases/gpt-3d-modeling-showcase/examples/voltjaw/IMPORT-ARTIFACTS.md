@@ -1,6 +1,6 @@
 # Voltjaw source and artifact import
 
-**Status:** staged. The import workflow is installed but has not yet been triggered.
+**Status:** re-import requested. The first import verified the source and archive but the repository-wide ignore rule excluded binary deliverables; this retry explicitly preserves them.
 
 The next update to this file triggers `.github/workflows/showcase-import-voltjaw-v0.0.5.yml` on this branch. It will:
 - Fetch exact v0.0.1–v0.0.5 branch heads and reject drift.
