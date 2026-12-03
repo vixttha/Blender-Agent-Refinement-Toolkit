@@ -1,36 +1,27 @@
 # GPT 3D Modeling & Animation Showcase
 
-A reusable collection of documented examples demonstrating how GPT-assisted workflows, BART and Blender can create, rig, animate, inspect and package 3D assets.
+Reusable, evidence-backed examples demonstrating GPT-assisted 3D modeling and animation with BART and Blender.
 
-**Template version:** 0.0.1  
-**Status:** Blank reusable template. No example asset is included on this branch.
+**Template:** v0.0.1 · **Installation:** `BART-GPT-3D-MODELING-SHOWCASE`  
+**First example:** [Voltjaw — The Electrical Predator](examples/voltjaw/README.md)
 
-This showcase documents evidence, not marketing claims. For every example, distinguish what was proposed, what source code generated, what Blender actually executed, what automated checks verified, what was visually reviewed, and what the owner accepted.
+This archive separates concept/process, authoring source, generated artifacts and qualification evidence. It distinguishes proposed, implemented, automated-verified, visually reviewed and owner-accepted work.
 
-## Repository layout
+## Navigate
+- [Architecture](docs/architecture.md) · [Reusable workflows](workflows/README.md)
+- [Examples](examples/README.md) · [Voltjaw](examples/voltjaw/README.md)
+- [Voltjaw gallery](examples/voltjaw/gallery/README.md)
+- [Version lineage](examples/voltjaw/versions/index.json)
+- [Asset rights](ASSET-RIGHTS.md)
 
-- `docs/` — architecture, lifecycle, contribution, provenance, security and visual review standards.
-- `workflows/` — reusable production and qualification procedures.
-- `schemas/` — machine-readable contracts for examples, versions and evidence.
-- `examples/` — independent example projects. Each example owns its concept, process, immutable version archives, artifacts and evidence.
+## Open Voltjaw
+Download `examples/voltjaw/versions/v0.0.5/artifacts/viewer/index.html` and open it locally in a modern browser. The viewer embeds the model. The GLB is also available separately. The full runner archive contains the native Blender projects, textures, complete render set and reports.
 
-## Start a new example
+## Status
+- v0.0.1–v0.0.4: historical source snapshots.
+- v0.0.5: exact candidate technically qualified on a public runner; final owner visual acceptance remains pending.
+- v0.0.6: approved planning baseline in [Issue #123](https://github.com/vixttha/Blender-Agent-Refinement-Toolkit/issues/123); implementation not started.
 
-1. Read [the contribution guide](docs/contribution-guide.md), [asset rights policy](ASSET-RIGHTS.md) and [security rules](docs/security.md).
-2. Create an example directory and a valid `example.json`.
-3. Record concept sources and rights before publishing source or generated assets.
-4. Preserve source inputs; generate outputs into version-specific artifact folders.
-5. Capture prompts and decisions in sanitized, attributable records.
-6. Run the relevant Blender, format, viewer and visual checks.
-7. Record exact commit SHAs, runner/job links, toolchain versions and artifact hashes.
-8. Keep proposed, implemented, technically verified and owner-accepted states distinct.
+Original user-supplied reference images are represented by their recorded hashes and provenance. Their binary files are not included because they were not retrievable from the source archive and public redistribution has not been cleared. Do not substitute later renders for original concept art.
 
-## Governance
-
-The parent repository's root `AGENTS.md` remains authoritative. This directory's `AGENTS.md` adds showcase-specific requirements and cannot weaken BART security or governance.
-
-Use standard free public GitHub-hosted runners. Do not add paid services, self-hosted runners, mandatory paid accounts or billed APIs. Do not merge into BART main, publish releases or change repository visibility without separate owner approval.
-
-## Claims and limitations
-
-A rendered screenshot is not proof of a native Blender project. A successful export is not proof of deformation quality. A structurally valid GLB is not proof of engine integration. Browser playback is not proof of real-device GPU performance. State the exact evidence and limitations for each claim.
+This branch is an isolated showcase installation. It does not modify BART main, merge Voltjaw PRs, publish a release or authorize v0.0.6 implementation.

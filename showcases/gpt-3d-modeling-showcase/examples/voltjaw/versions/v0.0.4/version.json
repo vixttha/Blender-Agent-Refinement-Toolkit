@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "version": "0.0.4",
+  "status": "owner-accepted",
+  "source_commit": "9384ab784619c3405417b50d13d86c78a6f5c032",
+  "parent_version": "0.0.3",
+  "specification": "SPEC.md",
+  "pull_request": 120,
+  "deliverables": [
+    "hybrid material source",
+    "electrical effect manifests and native authoring source",
+    "VJ-MEV-004 specification"
+  ],
+  "evidence": [
+    "exact branch head voltjaw-v0.0.4",
+    "owner-accepted candidate 9384ab784619c3405417b50d13d86c78a6f5c032"
+  ],
+  "limitations": [
+    "Browser effects, static GLB PBR fallback and native Blender effects are distinct deliverables."
+  ]
+}

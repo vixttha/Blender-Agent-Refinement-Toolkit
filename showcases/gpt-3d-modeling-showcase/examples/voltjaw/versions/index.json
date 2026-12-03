@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "example_id": "voltjaw",
+  "current_version": "0.0.5",
+  "planned_next_version": "0.0.6",
+  "versions": [
+    {
+      "version": "0.0.1",
+      "branch": "voltjaw",
+      "source_commit": "2ac48a3d1875bcd49e77f784e654bc489a249be4",
+      "parent_version": null,
+      "status": "implemented",
+      "pull_request": null,
+      "specification": "versions/v0.0.1/SPEC.md"
+    },
+    {
+      "version": "0.0.2",
+      "branch": "voltjaw-v0.0.2",
+      "source_commit": "6a63dbf4d218f3500475d8e2c0283283db23ce6b",
+      "parent_version": "0.0.1",
+      "status": "owner-accepted",
+      "pull_request": 118,
+      "specification": "versions/v0.0.2/SPEC.md"
+    },
+    {
+      "version": "0.0.3",
+      "branch": "voltjaw-v0.0.3",
+      "source_commit": "79ea12523c7f57225eb9e6bb01c261a4522e071e",
+      "parent_version": "0.0.2",
+      "status": "owner-accepted",
+      "pull_request": 119,
+      "specification": "versions/v0.0.3/SPEC.md"
+    },
+    {
+      "version": "0.0.4",
+      "branch": "voltjaw-v0.0.4",
+      "source_commit": "9384ab784619c3405417b50d13d86c78a6f5c032",
+      "parent_version": "0.0.3",
+      "status": "owner-accepted",
+      "pull_request": 120,
+      "specification": "versions/v0.0.4/SPEC.md"
+    },
+    {
+      "version": "0.0.5",
+      "branch": "voltjaw-v0.0.5",
+      "source_commit": "9b8d97496e4176c007d494fe808a8ebba6a13453",
+      "parent_version": "0.0.4",
+      "status": "automated-verified",
+      "pull_request": 121,
+      "specification": "versions/v0.0.5/SPEC.md"
+    },
+    {
+      "version": "0.0.6",
+      "branch": null,
+      "source_commit": null,
+      "parent_version": "0.0.5",
+      "status": "planned",
+      "pull_request": null,
+      "specification": "https://github.com/vixttha/Blender-Agent-Refinement-Toolkit/issues/123",
+      "planning_baseline": "VJ-GAI-006 Revision 1; 20 work packages; 50 acceptance criteria; implementation not started"
+    }
+  ]
+}

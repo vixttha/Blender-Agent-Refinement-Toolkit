@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "version": "0.0.3",
+  "status": "owner-accepted",
+  "source_commit": "79ea12523c7f57225eb9e6bb01c261a4522e071e",
+  "parent_version": "0.0.2",
+  "specification": "SPEC.md",
+  "pull_request": 119,
+  "deliverables": [
+    "hybrid rig source",
+    "native rig authoring and validation source",
+    "VJ-SRD-003 specification"
+  ],
+  "evidence": [
+    "exact branch head voltjaw-v0.0.3",
+    "owner-approved VJ-SRD-003 Revision 1"
+  ],
+  "limitations": [
+    "Reviewed asset-specific rig procedure is runner-only, not arbitrary code through BART."
+  ]
+}

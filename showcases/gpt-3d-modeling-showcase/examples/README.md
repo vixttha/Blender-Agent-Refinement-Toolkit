@@ -1,5 +1,12 @@
 # Examples
 
-Each example is an independent asset archive. Start with the shared schemas and contribution guide. Do not copy another example's source, assets or rights claims without recording provenance.
+## Voltjaw — The Electrical Predator
+The first populated example records the Voltjaw creature from concept through v0.0.5 animation and interactive inspection.
 
-The template branch intentionally contains no completed example. The BART showcase installation branch adds the Voltjaw example.
+- [Project overview](voltjaw/README.md)
+- [Version lineage](voltjaw/versions/index.json)
+- [Visual gallery](voltjaw/gallery/README.md)
+- [Process timeline](voltjaw/process/timeline.md)
+- [Reference provenance](voltjaw/concept/references/reference-manifest.json)
+
+New examples follow the shared schemas and contribution guide. Each example owns its source, artifacts, rights and evidence.

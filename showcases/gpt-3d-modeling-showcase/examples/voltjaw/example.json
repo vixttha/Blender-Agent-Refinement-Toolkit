@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "id": "voltjaw",
+  "title": "Voltjaw — The Electrical Predator",
+  "category": "creature",
+  "summary": "Mutant crocodilian electrical predator developed with GPT-assisted concept design, BART, Blender, rigging, skinning, IK, animation, electrical effects and an interactive GLB viewer.",
+  "current_version": "0.0.5",
+  "rights_status": "pending",
+  "repository": "https://github.com/vixttha/Blender-Agent-Refinement-Toolkit",
+  "versions": [
+    "0.0.1",
+    "0.0.2",
+    "0.0.3",
+    "0.0.4",
+    "0.0.5"
+  ],
+  "source_lineage": [
+    "2ac48a3d1875bcd49e77f784e654bc489a249be4",
+    "6a63dbf4d218f3500475d8e2c0283283db23ce6b",
+    "79ea12523c7f57225eb9e6bb01c261a4522e071e",
+    "9384ab784619c3405417b50d13d86c78a6f5c032",
+    "9b8d97496e4176c007d494fe808a8ebba6a13453"
+  ],
+  "deliverables": [
+    "native Blender projects",
+    "GLB interchange model",
+    "standalone HTML viewer",
+    "33 animation clips",
+    "PBR textures",
+    "rendered inspection views",
+    "qualification reports",
+    "source and provenance archive"
+  ]
+}

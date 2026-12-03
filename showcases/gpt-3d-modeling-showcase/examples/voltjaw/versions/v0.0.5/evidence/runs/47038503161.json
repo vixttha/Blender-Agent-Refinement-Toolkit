@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "example_id": "voltjaw",
+  "version": "0.0.5",
+  "run_id": 47038503161,
+  "workflow_name": "Voltjaw v0.0.5 qualification",
+  "workflow_url": "https://github.com/vixttha/Blender-Agent-Refinement-Toolkit/actions/runs/47038503161",
+  "job_url": "https://github.com/vixttha/Blender-Agent-Refinement-Toolkit/actions/runs/47038503161/job/144020650556",
+  "event": "push",
+  "tested_sha": "9b8d97496e4176c007d494fe808a8ebba6a13453",
+  "pr_head_sha": null,
+  "pr_base_sha": null,
+  "synthetic_merge_sha": null,
+  "runner": "ubuntu-24.04",
+  "operating_system": "Ubuntu 24.04",
+  "toolchain": {
+    "blender": "4.5.17",
+    "python": "3.12",
+    "node": "runner-provided; original workflow did not pin Node",
+    "dependencies": [
+      "three@0.180.0",
+      "esbuild@0.25.10",
+      "playwright@1.55.0",
+      "gltf-validator@2.0.0-dev.3.10"
+    ],
+    "bart_commit": "e0e887a5e991a7a6ed7597e4a36dd47a49cd8ccb"
+  },
+  "result": "success",
+  "started_at_utc": "2026-12-03T04:53:06Z",
+  "completed_at_utc": "2026-12-03T04:57:35Z",
+  "artifact": {
+    "name": "voltjaw-v0.0.5",
+    "artifact_id": 15686584844,
+    "sha256": "12a6a2b4d7b3610a539829f2612e4ba0f46ea5b971d13b8f02b0c0cad273b1b3",
+    "size_bytes": 62131155
+  },
+  "checks": [
+    "preserved baseline and dependency installation",
+    "procedural authoring and deterministic rebuild comparison",
+    "Khronos glTF validation",
+    "offline HTML viewer and rendered inspection views",
+    "BART inspect and Blender native roundtrip",
+    "native rig authoring and reopen validation",
+    "sampled pose and tooth-intersection checks",
+    "material and texture binding checks",
+    "native electrical effects timeline and reopen",
+    "artifact SHA-256 manifest"
+  ],
+  "failures": [],
+  "limitations": [
+    "Push event on exact branch head; not a synthetic PR merge checkout.",
+    "PR #121 remains draft and owner acceptance is pending.",
+    "Original workflow used npm install without package-lock.json.",
+    "Software-rendered runner results do not establish real-device GPU FPS."
+  ]
+}

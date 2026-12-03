@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "version": "0.0.2",
+  "status": "owner-accepted",
+  "source_commit": "6a63dbf4d218f3500475d8e2c0283283db23ce6b",
+  "parent_version": "0.0.1",
+  "specification": "SPEC.md",
+  "pull_request": 118,
+  "deliverables": [
+    "anatomical refinement source",
+    "VJ-ARV-002 specification",
+    "viewer and QA source"
+  ],
+  "evidence": [
+    "exact branch head voltjaw-v0.0.2",
+    "owner-approved VJ-ARV-002 Revision 1"
+  ],
+  "limitations": [
+    "Original reference image bytes are not included; only their recorded hashes are preserved."
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "example_id": "voltjaw",
+  "authority": "Original user-supplied Voltjaw concept sheet",
+  "assets": [
+    {
+      "asset_id": "voltjaw-original-concept-sheet-png",
+      "filename": "original-reference.png",
+      "sha256": "96e52abe17047ebb642df3b470802fedabbaa8f897e519dd701f8be5f5af386e",
+      "origin": "user-supplied concept sheet in original conversation",
+      "binary_status": "not retrieved into this public archive",
+      "public_redistribution": "not cleared"
+    },
+    {
+      "asset_id": "voltjaw-original-user-image-jpeg",
+      "filename": "original-reference.jpg",
+      "sha256": "c5b16533a34bc140c8db3bed4d8290b9daa36e06b49c4c7e7c1f2ace924bfacf",
+      "origin": "user-supplied image in original conversation",
+      "binary_status": "not retrieved into this public archive",
+      "public_redistribution": "not cleared"
+    }
+  ],
+  "source_record": "https://github.com/vixttha/Blender-Agent-Refinement-Toolkit/blob/voltjaw-v0.0.2/v2/SPEC.md",
+  "policy": "Hashes establish byte identity only, not redistribution rights. Preserve originals if recovered; do not substitute derived renders."
+}

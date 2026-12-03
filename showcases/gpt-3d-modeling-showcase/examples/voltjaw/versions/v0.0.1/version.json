@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "version": "0.0.1",
+  "status": "implemented",
+  "source_commit": "2ac48a3d1875bcd49e77f784e654bc489a249be4",
+  "parent_version": null,
+  "specification": "SPEC.md",
+  "pull_request": null,
+  "deliverables": [
+    "initial source branch",
+    "initial GLB seed and viewer/source files"
+  ],
+  "evidence": [
+    "exact historical branch head voltjaw"
+  ],
+  "limitations": [
+    "No separate formal SPEC.md was found in the v0.0.1 snapshot; see SPEC.md note and archived source. Original reference binary not included."
+  ]
+}

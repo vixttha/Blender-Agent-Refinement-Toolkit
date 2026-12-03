@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "version": "0.0.5",
+  "status": "automated-verified",
+  "source_commit": "9b8d97496e4176c007d494fe808a8ebba6a13453",
+  "parent_version": "0.0.4",
+  "specification": "SPEC.md",
+  "pull_request": 121,
+  "deliverables": [
+    "33-clip animation library",
+    "native Blender rig and effects projects",
+    "GLB export",
+    "standalone HTML Behavior Lab",
+    "render and qualification reports"
+  ],
+  "evidence": [
+    "workflow run 47038503161, job 144020650556, successful on ubuntu-24.04 with Blender 4.5.17"
+  ],
+  "limitations": [
+    "PR #121 remains draft; owner visual acceptance pending. Original reference binaries not included."
+  ]
+}

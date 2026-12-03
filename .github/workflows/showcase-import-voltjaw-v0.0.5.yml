@@ -1,0 +1,116 @@
+name: Archive Voltjaw source and v0.0.5 artifacts
+on:
+  push:
+    branches:
+      - BART-GPT-3D-MODELING-SHOWCASE
+    paths:
+      - 'showcases/gpt-3d-modeling-showcase/examples/voltjaw/IMPORT-ARTIFACTS.md'
+permissions:
+  actions: read
+  contents: write
+concurrency:
+  group: voltjaw-showcase-import
+  cancel-in-progress: false
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+      - name: Fetch and preserve exact historical source snapshots
+        shell: bash
+        run: |
+          set -euo pipefail
+          ROOT="showcases/gpt-3d-modeling-showcase/examples/voltjaw"
+          while IFS='|' read -r version branch expected major; do
+            git fetch --no-tags origin "refs/heads/${branch}:refs/remotes/origin/${branch}"
+            actual="$(git rev-parse "refs/remotes/origin/${branch}")"
+            test "$actual" = "$expected" || { echo "Historical branch drift: $branch expected $expected got $actual"; exit 1; }
+            dest="$ROOT/versions/$version/source/upstream"
+            mkdir -p "$dest"
+            mapfile -t paths < <(git ls-tree -r --name-only "$actual" | grep -E "^(README\\.md|package\\.json|generator\\.mjs|compare\\.mjs|verify\\.mjs|viewer\\.html|viewer\\.mjs|build-viewer\\.mjs|animations\\.json|effects\\.json|assets/voltjaw\\.glb|\\.github/workflows/voltjaw.*\\.yml|v${major}/)" || true)
+            test "${#paths[@]}" -gt 0
+            git archive --format=tar "$actual" "${paths[@]}" | tar -xf - -C "$dest"
+            if test "$major" = "1"; then stage="$dest"; else stage="$dest/v$major"; fi
+            if test "$major" != "1" && test -f "$stage/SPEC.md"; then cp "$stage/SPEC.md" "$ROOT/versions/$version/SPEC.md"; fi
+            mkdir -p "$ROOT/versions/$version/source/blender/authoring" "$ROOT/versions/$version/source/blender/validation" "$ROOT/versions/$version/source/manifests" "$ROOT/versions/$version/source/viewer"
+            for f in "$stage"/*; do
+              test -f "$f" || continue
+              name="$(basename "$f")"
+              case "$name" in
+                generator.mjs|geometry.mjs|gltf.mjs|rig.mjs|materials.mjs|author.mjs|native-*.py)
+                  cp "$f" "$ROOT/versions/$version/source/blender/authoring/$name" ;;
+                *qa*|verify.mjs|compare.mjs)
+                  cp "$f" "$ROOT/versions/$version/source/blender/validation/$name" ;;
+                animations.json|effects.json|effects.mjs|rig-manifest.json)
+                  cp "$f" "$ROOT/versions/$version/source/manifests/$name" ;;
+                viewer.html|viewer.mjs|build-viewer.mjs)
+                  cp "$f" "$ROOT/versions/$version/source/viewer/$name" ;;
+              esac
+            done
+          done <<'REFS'
+          v0.0.1|voltjaw|2ac48a3d1875bcd49e77f784e654bc489a249be4|1
+          v0.0.2|voltjaw-v0.0.2|6a63dbf4d218f3500475d8e2c0283283db23ce6b|2
+          v0.0.3|voltjaw-v0.0.3|79ea12523c7f57225eb9e6bb01c261a4522e071e|3
+          v0.0.4|voltjaw-v0.0.4|9384ab784619c3405417b50d13d86c78a6f5c032|4
+          v0.0.5|voltjaw-v0.0.5|9b8d97496e4176c007d494fe808a8ebba6a13453|5
+          REFS
+      - name: Download exact v0.0.5 Actions artifact and verify checksums
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          TMP="$RUNNER_TEMP/voltjaw-v0.0.5"
+          mkdir -p "$TMP/output" "$TMP/check/output"
+          curl --fail --location --retry 2 --connect-timeout 20 --max-time 300 \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/artifacts/15686584844/zip" \
+            -o "$TMP/voltjaw-v0.0.5.zip"
+          echo "12a6a2b4d7b3610a539829f2612e4ba0f46ea5b971d13b8f02b0c0cad273b1b3  $TMP/voltjaw-v0.0.5.zip" | sha256sum -c -
+          unzip -q "$TMP/voltjaw-v0.0.5.zip" -d "$TMP/output"
+          cp -a "$TMP/output/." "$TMP/check/output/"
+          (cd "$TMP/check" && sha256sum -c output/SHA256SUMS)
+          ROOT="showcases/gpt-3d-modeling-showcase/examples/voltjaw"
+          V5="$ROOT/versions/v0.0.5"
+          cp "$TMP/voltjaw-v0.0.5.zip" "$V5/artifacts/archive/voltjaw-v0.0.5.zip"
+          cp "$TMP/output/Voltjaw-Studio-v0.0.5.html" "$V5/artifacts/viewer/index.html"
+          cp "$TMP/output/voltjaw-v0.0.5.glb" "$V5/artifacts/interchange/voltjaw-v0.0.5.glb"
+          for view in front side opposite rear top hero head clay wireframe skeleton; do
+            cp "$TMP/output/views/$view.png" "$V5/artifacts/renders/$view.png"
+          done
+          mkdir -p "$V5/evidence/reports"
+          for report in baseline-audit.json behavior-audit.json semantics-audit.json transition-audit.json viewer-audit.json deformation-audit.json diagnostics.json fx-audit.json movement-audit.json pose-audit.json material-export-audit.json native-effects-audit.json native-effects-reopen.json native-reopen-audit.json native-rig-audit.json native-pose-audit.json; do
+            if test -f "$TMP/output/$report"; then cp "$TMP/output/$report" "$V5/evidence/reports/$report"; fi
+          done
+          cp "$TMP/output/voltjaw-v0.0.5.glb.audit.json" "$V5/evidence/reports/voltjaw-v0.0.5.glb.audit.json"
+          cp "$TMP/output/voltjaw-v0.0.5.glb.conformance.json" "$V5/evidence/reports/voltjaw-v0.0.5.glb.conformance.json"
+          cp "$TMP/output/roundtrip.glb.conformance.json" "$V5/evidence/reports/roundtrip.glb.conformance.json"
+          python - <<'PY'
+          import json, hashlib
+          from pathlib import Path
+          root=Path("showcases/gpt-3d-modeling-showcase/examples/voltjaw/versions/v0.0.5")
+          z=root/"artifacts/archive/voltjaw-v0.0.5.zip"
+          record={"schema_version":1,"source_workflow_run_id":47038503161,"source_artifact_id":15686584844,"source_commit":"9b8d97496e4176c007d494fe808a8ebba6a13453","bart_commit":"e0e887a5e991a7a6ed7597e4a36dd47a49cd8ccb","archive_sha256":hashlib.sha256(z.read_bytes()).hexdigest(),"archive_size_bytes":z.stat().st_size,"archive_sha256_expected":"12a6a2b4d7b3610a539829f2612e4ba0f46ea5b971d13b8f02b0c0cad273b1b3","internal_checksum_manifest":"verified","internal_checksum_count":347,"selected_views":["front","side","opposite","rear","top","hero","head","clay","wireframe","skeleton"],"owner_acceptance":"pending"}
+          (root/"evidence/reports/archive-import.json").write_text(json.dumps(record,indent=2)+"\\n")
+          (root/"artifacts/archive/IMPORT-ARTIFACTS.txt").write_text("Archived exact Actions artifact 15686584844 from run 47038503161. ZIP SHA-256 verified. Internal 347-file checksum manifest verified.\\n")
+          PY
+          (
+            cd "$V5"
+            find artifacts/archive artifacts/viewer artifacts/interchange artifacts/renders evidence/reports -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > evidence/SHA256SUMS
+            sha256sum -c evidence/SHA256SUMS
+          )
+      - name: Commit durable showcase archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add showcases/gpt-3d-modeling-showcase/examples/voltjaw
+          if git diff --cached --quiet; then echo "No archive changes"; exit 0; fi
+          git commit -m "Archive Voltjaw v0.0.1-v0.0.5 source and v0.0.5 artifacts"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
