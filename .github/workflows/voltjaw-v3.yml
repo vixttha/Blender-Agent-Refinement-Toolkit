@@ -39,6 +39,7 @@ jobs:
         run: |
           node v3/build-viewer.mjs
           node v3/viewer-qa.mjs
+          node v3/baseline-qa.mjs
       - name: Download checksum-pinned Blender
         run: |
           curl --fail --location --connect-timeout 15 --max-time 180 --retry 2 https://download.blender.org/release/Blender4.5/blender-4.5.17-linux-x64.tar.xz -o blender.tar.xz || curl --fail --location --connect-timeout 15 --max-time 180 --retry 2 https://mirror.blender.org/release/Blender4.5/blender-4.5.17-linux-x64.tar.xz -o blender.tar.xz
@@ -56,8 +57,15 @@ jobs:
       - name: Reviewed native Blender control authoring
         run: |
           "$PWD/blender-dist/blender" --background --factory-startup --disable-autoexec --python-exit-code 1 --python v3/native-rig.py -- output/voltjaw-v0.0.3.blend output/Voltjaw-Rig-v0.0.3.blend
+      - name: Reopen and independently verify native control project
+        run: |
+          "$PWD/blender-dist/blender" --background --factory-startup --disable-autoexec --python-exit-code 1 --python v3/native-reopen-qa.py -- output/Voltjaw-Rig-v0.0.3.blend
+          python -m blender_agent --workspace . --blender "$PWD/blender-dist/blender" convert output/Voltjaw-Rig-v0.0.3.blend output/native-roundtrip.glb | tee output/native-export.json
+          node v3/verify.mjs roundtrip output/native-roundtrip.glb
       - name: Sample exported poses and opposing tooth intersections
-        run: node v3/pose-qa.mjs
+        run: |
+          node v3/pose-qa.mjs
+          node v3/pose-qa.mjs output/native-roundtrip.glb
       - name: Asset evidence digests
         if: always()
         run: |

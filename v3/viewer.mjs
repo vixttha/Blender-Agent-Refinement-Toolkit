@@ -45,3 +45,15 @@ function resetDiagnostic(){for(let [n,o] of rigBones){let r=rest.get(n);o.positi
 window.voltjaw.rig={bones:[...rigBones.keys()],skinned:skinned.length,weightView,diagnosticPose,resetDiagnostic};
 weightView();
 const renderMarker=()=>{if(marker.visible){let bone=rigBones.get($('bone').value);if(bone)bone.getWorldPosition(marker.position)}requestAnimationFrame(renderMarker)};requestAnimationFrame(renderMarker);
+
+async function auditBaseline(encoded){
+ const loader=new GLTFLoader(),a=await loader.parseAsync(Uint8Array.from(atob(encoded),c=>c.charCodeAt(0)).buffer,''),b=await loader.parseAsync(bytes.buffer,'');
+ a.scene.updateMatrixWorld(true);b.scene.updateMatrixWorld(true);
+ const materialsMatch=JSON.stringify(a.parser.json.materials)===JSON.stringify(b.parser.json.materials);
+ let meshes=0,vertices=0,maxRestDrift=0,maxUVDrift=0,missing=[],indexMismatches=[];
+ const vertex=(o,i)=>o.getVertexPosition(i,new THREE.Vector3()).applyMatrix4(o.matrixWorld);
+ a.scene.traverse(x=>{if(!x.isMesh)return;let y=b.scene.getObjectByName(x.name);if(!y?.isMesh){missing.push(x.name);return}meshes++;let p=x.geometry.attributes.position,q=y.geometry.attributes.position,u=x.geometry.attributes.uv,v=y.geometry.attributes.uv;if(p.count!==q.count||u?.count!==v?.count){indexMismatches.push(x.name);return}if(x.geometry.index?.count!==y.geometry.index?.count){indexMismatches.push(x.name);return}for(let i=0;i<p.count;i++){vertices++;maxRestDrift=Math.max(maxRestDrift,vertex(x,i).distanceTo(vertex(y,i)));if(u)maxUVDrift=Math.max(maxUVDrift,Math.abs(u.getX(i)-v.getX(i)),Math.abs(u.getY(i)-v.getY(i)))}if(x.geometry.index)for(let i=0;i<x.geometry.index.count;i++)if(x.geometry.index.getX(i)!==y.geometry.index.getX(i)){indexMismatches.push(x.name);break}});
+ const loop={};for(let c of b.animations.filter(c=>['Idle','Walk','Run'].includes(c.name))){let m=new THREE.AnimationMixer(b.scene),act=m.clipAction(c);act.setLoop(THREE.LoopOnce,1);act.clampWhenFinished=true;act.play();m.setTime(0);b.scene.updateMatrixWorld(true);let list=[];b.scene.traverse(o=>{if(o.isMesh)for(let i=0;i<o.geometry.attributes.position.count;i++)list.push(vertex(o,i))});m.setTime(c.duration);b.scene.updateMatrixWorld(true);let n=0,max=0;b.scene.traverse(o=>{if(o.isMesh)for(let i=0;i<o.geometry.attributes.position.count;i++)max=Math.max(max,list[n++].distanceTo(vertex(o,i)))});loop[c.name]=max;m.stopAllAction()}
+ return {materialsMatch,meshes,vertices,maxRestDrift,maxUVDrift,missing,indexMismatches,loop};
+}
+window.voltjaw.auditBaseline=auditBaseline;
