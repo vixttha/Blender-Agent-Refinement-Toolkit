@@ -25,3 +25,15 @@ workspace/
 .blender-agent-*/
 *.blend1
 *.blend2
+
+# The showcase keeps versioned deliverables under an artifacts/ directory.
+# Re-include only the documented showcase example archive; other build outputs
+# remain ignored by the repository-wide artifacts/ rule.
+!showcases/
+!showcases/gpt-3d-modeling-showcase/
+!showcases/gpt-3d-modeling-showcase/examples/
+!showcases/gpt-3d-modeling-showcase/examples/**/
+!showcases/gpt-3d-modeling-showcase/examples/**/versions/
+!showcases/gpt-3d-modeling-showcase/examples/**/versions/**/
+!showcases/gpt-3d-modeling-showcase/examples/**/versions/**/artifacts/
+!showcases/gpt-3d-modeling-showcase/examples/**/versions/**/artifacts/**
