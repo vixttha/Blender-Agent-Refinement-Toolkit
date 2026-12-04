@@ -94,18 +94,18 @@ def ellipsoid(name, center, radii, mat=clay):
     for p in o.data.polygons:p.use_smooth=True
     return o
 
-# X forward, Y elephant left, Z up. Approximately 3.2 m shoulder height.
+# X forward, Y elephant left, Z up. Adult proportions, approximately 3.8 m shoulder height after final scaling.
 body=[loft("Torso",[
     ((-2.20,0,2.25),.04,.06),((-2.10,0,2.23),.39,.49),
     ((-1.83,0,2.20),.69,.79),((-1.40,0,2.16),.91,.94),
-    ((-.75,0,2.13),.98,1.02),((.05,0,2.18),.99,1.12),
-    ((.66,0,2.27),.94,1.10),((1.13,0,2.39),.77,.90),
+    ((-.75,0,2.20),.98,.98),((.05,0,2.24),.99,1.09),
+    ((.66,0,2.34),.94,1.14),((1.13,0,2.39),.77,.90),
     ((1.55,0,2.53),.46,.52)
 ])]
 body.append(loft("Neck and head",[
     ((.70,0,2.44),.48,.54),((1.14,0,2.66),.70,.76),
-    ((1.53,0,2.86),.72,.79),((1.88,0,2.91),.68,.75),
-    ((2.17,0,2.78),.57,.65),((2.36,0,2.51),.43,.46),
+    ((1.53,0,2.85),.71,.73),((1.88,0,2.88),.65,.68),
+    ((2.17,0,2.77),.55,.60),((2.36,0,2.51),.43,.46),
     ((2.48,0,2.38),.27,.28)
 ]))
 for side in (-1,1):
@@ -117,14 +117,14 @@ for side in (-1,1):
         if front:
             rings=[(3.00,x-.12,.30,.10,.16),(2.72,x-.07,.43,.30,.43),
                 (2.37,x,.57,.42,.52),(1.98,x+.02,.65,.37,.43),
-                (1.56,x+.04,.68,.30,.33),(1.10,x+.01,.69,.28,.30),
-                (.60,x+.01,.69,.29,.30),(.27,x+.06,.70,.34,.36),
+                (1.56,x+.04,.68,.34,.38),(1.10,x+.01,.69,.32,.34),
+                (.60,x+.01,.69,.32,.34),(.27,x+.06,.70,.34,.36),
                 (.10,x+.09,.70,.37,.40),(.025,x+.09,.70,.35,.38)]
         else:
             rings=[(2.85,x+.10,.31,.11,.18),(2.56,x+.10,.45,.31,.44),
                 (2.20,x+.12,.58,.43,.53),(1.79,x+.18,.65,.36,.43),
-                (1.40,x+.13,.69,.31,.34),(1.04,x-.01,.70,.27,.30),
-                (.68,x-.08,.70,.27,.29),(.31,x-.03,.70,.31,.34),
+                (1.40,x+.13,.69,.34,.37),(1.04,x-.01,.70,.30,.33),
+                (.68,x-.08,.70,.30,.32),(.31,x-.03,.70,.31,.34),
                 (.10,x+.03,.70,.35,.38),(.025,x+.03,.70,.33,.36)]
         body.append(loft(("Fore" if front else "Hind")+str(side),
             [((xx,side*yy,z),ru,rv) for z,xx,yy,ru,rv in rings]))
@@ -149,8 +149,8 @@ body.append(loft("Tail",[
 # Broad African-elephant ear silhouette. Closed thickened leaf with root inside head.
 def ear_mesh(side):
     outline=[(1.67,.37,3.07),(1.54,.70,3.48),(1.22,1.12,3.54),
-        (.92,1.56,3.40),(.78,1.89,3.12),(.77,1.96,2.85),
-        (.88,1.77,2.57),(1.00,1.45,2.30),(1.13,1.08,1.94),
+        (.92,1.56,3.40),(.79,1.83,3.13),(.76,1.91,2.85),
+        (.83,1.78,2.55),(.98,1.48,2.24),(1.13,1.08,1.90),
         (1.37,.81,2.08),(1.60,.40,2.36),(1.73,.35,2.70)]
     # radial rings interpolate the uneven outline around a cupped center.
     center=Vector((1.30,side*1.00,2.72))
@@ -167,7 +167,7 @@ def ear_mesh(side):
         for k in (.12,.40,.70,.94,1.0):
             for p in dense:
                 pos=center+(p-center)*k
-                pos.x+=sign*(.025+.075*(1-k*k))+.055*(1-k)
+                pos.x+=sign*(.025+.075*(1-k*k))+.15*(1-k)-.04*math.sin(4*math.pi*k)*(1-k)
                 verts.append(tuple(pos))
     for offset in (0,5*n):
         for k in range(4):
@@ -215,8 +215,41 @@ for side in (-1,1):
         ((2.66,y+side*.14,1.25),.085,.085),((2.84,y+side*.10,1.09),.045,.045),
         ((2.98,y+side*.06,1.07),.006,.006)
     ],ivory)
-    ellipsoid("Eye"+str(side),(2.12,side*.565,2.94),(.082,.075,.064),eye)
+    ellipsoid("Eye"+str(side),(2.10,side*.566,2.91),(.102,.095,.071),eye)
 
+# Sculpt foundation: subtle toe divisions at the front of each foot and a shallow eye surround.
+# No detached nail spheres or animation-driven segments.
+bm=bmesh.new();bm.from_mesh(skin.data)
+for v in bm.verts:
+    x,y,z=v.co
+    if .075<z<.27:
+        side=1 if y>=0 else -1
+        for cx in (.86,-1.46):
+            dy=y-side*.70
+            if abs(dy)<.32 and cx+.18<x<cx+.45:
+                toe_wave=.5+.5*math.cos(2*math.pi*dy/.18)
+                envelope=math.sin(math.pi*(z-.075)/.195)**2
+                v.co.x+=.022*toe_wave*envelope*(1-(dy/.32)**2)
+    if x>1.9 and abs(y)>.38 and 2.70<z<3.12:
+        # shallow orbital indentation rather than an eye stuck on an unbroken sphere
+        d=((x-2.10)/.22)**2+((abs(y)-.57)/.18)**2+((z-2.955)/.16)**2
+        v.co.y-=math.copysign(.039*math.exp(-2*d),y)
+bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces))
+bm.to_mesh(skin.data);bm.free();skin.data.update()
+
+# Use common adult proportions guided by the front, rear and both profile references.
+# Keep all parts in register; ground remains exactly z=0.
+for obj in list(scene.objects):
+    if obj.type!='MESH':continue
+    world=obj.matrix_world.copy()
+    inv=world.inverted()
+    for v in obj.data.vertices:
+        q=world@v.co
+        q.x*=.95
+        q.y*=.85
+        q.z*=1.14
+        v.co=inv@q
+    obj.data.update()
 def audit():
     bm=bmesh.new();bm.from_mesh(skin.data)
     todo=set(bm.verts);sizes=[]
@@ -268,9 +301,9 @@ area("Fill",(-4,5,5),1100,5)
 area("Rim",(-4,-2,6),1100,4)
 cam_data=bpy.data.cameras.new("Inspection");cam_data.type='ORTHO';cam_data.ortho_scale=6.3
 cam=bpy.data.objects.new("Inspection",cam_data);scene.collection.objects.link(cam);scene.camera=cam
-target=(.55,0,1.7)
-views={"hero":(10,-7,3.3),"front":(12,0,1.7),"left":(.55,12,1.7),
-       "rear":(-12,0,1.7),"right":(.55,-12,1.7)}
+target=(.50,0,1.95)
+views={"hero":(10,-7,3.3),"front":(12,0,1.95),"left":(.50,12,1.95),
+       "rear":(-12,0,1.95),"right":(.50,-12,1.95)}
 report["cameras"]={}
 for name,loc in views.items():
     cam.location=loc;aim(cam,target)
