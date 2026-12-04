@@ -1,0 +1,107 @@
+name: Hellephant project validation
+on:
+  push:
+    branches: [Hellephant]
+    paths:
+      - 'showcases/gpt-3d-modeling-showcase/examples/hellephant/**'
+      - '.github/workflows/hellephant-validation.yml'
+  pull_request:
+    branches: [BART-GPT-3D-MODELING-SHOWCASE]
+    paths:
+      - 'showcases/gpt-3d-modeling-showcase/examples/hellephant/**'
+      - '.github/workflows/hellephant-validation.yml'
+permissions:
+  contents: read
+jobs:
+  validate-project-records:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Validate Hellephant project records and reference provenance
+        shell: bash
+        run: |
+          python - <<'PY'
+          import hashlib
+          import json
+          import re
+          from pathlib import Path
+
+          root = Path("showcases/gpt-3d-modeling-showcase/examples/hellephant")
+          required = [
+              "README.md",
+              "ASSET-RIGHTS.md",
+              "example.json",
+              "concept/brief.md",
+              "concept/design-decisions.md",
+              "concept/references/README.md",
+              "concept/references/reference-manifest.json",
+              "process/timeline.md",
+              "process/toolchain.md",
+              "process/decisions/DEC-001-design-freeze.md",
+              "versions/index.json",
+              "versions/v0.0.1/SPEC.md",
+              "versions/v0.0.1/version.json",
+              "versions/v0.0.1/source/README.md",
+              "versions/v0.0.1/artifacts/README.md",
+              "versions/v0.0.1/evidence/acceptance-matrix.md",
+              "versions/v0.0.1/evidence/visual-audit.md",
+              "versions/v0.0.1/evidence/internal-audit.md",
+          ]
+          missing = [name for name in required if not (root / name).is_file()]
+          if missing:
+              raise SystemExit("Missing Hellephant records: " + ", ".join(missing))
+
+          def load(name):
+              return json.loads((root / name).read_text(encoding="utf-8"))
+
+          example = load("example.json")
+          manifest = load("concept/references/reference-manifest.json")
+          index = load("versions/index.json")
+          version = load("versions/v0.0.1/version.json")
+
+          if example.get("id") != "hellephant" or example.get("current_version") != "0.0.1":
+              raise SystemExit("Example identity or current version is inconsistent.")
+          if manifest.get("example_id") != "hellephant":
+              raise SystemExit("Reference manifest points to a different example.")
+          assets = manifest.get("assets", [])
+          if len(assets) != 5 or len({item.get("asset_id") for item in assets}) != 5:
+              raise SystemExit("Expected exactly five uniquely identified references.")
+          roles = {item.get("role") for item in assets}
+          if roles != {"master-three-quarter", "front", "left-profile", "rear", "right-profile"}:
+              raise SystemExit("Reference roles are incomplete or duplicated.")
+
+          for item in assets:
+              if not re.fullmatch(r"[0-9a-f]{64}", item.get("sha256", "")):
+                  raise SystemExit("Invalid SHA-256 for " + str(item.get("asset_id")))
+              if not item.get("width", 0) > 0 or not item.get("height", 0) > 0:
+                  raise SystemExit("Invalid image dimensions for " + str(item.get("asset_id")))
+              target = root / item["repository_path"]
+              if item.get("binary_status") == "committed":
+                  if not target.is_file():
+                      raise SystemExit("Committed reference file is missing: " + str(target))
+                  actual = hashlib.sha256(target.read_bytes()).hexdigest()
+                  if actual != item["sha256"]:
+                      raise SystemExit("Reference SHA-256 mismatch: " + str(target))
+              elif item.get("binary_status") == "pending_repository_upload":
+                  if target.exists():
+                      raise SystemExit("Reference file exists but manifest still says pending: " + str(target))
+              else:
+                  raise SystemExit("Unknown binary status for " + str(item.get("asset_id")))
+
+          if index.get("example_id") != "hellephant" or index.get("current_version") != "0.0.1":
+              raise SystemExit("Version index identity is inconsistent.")
+          entries = index.get("versions", [])
+          if len(entries) != 1 or entries[0].get("version") != "0.0.1":
+              raise SystemExit("Expected one initial Hellephant version record.")
+          if version.get("version") != "0.0.1" or version.get("status") != "planned":
+              raise SystemExit("v0.0.1 must remain planned until a model exists.")
+          if version.get("source_commit") is not None or version.get("evidence"):
+              raise SystemExit("A planning-only version must not claim source or qualification evidence.")
+
+          print("Hellephant project records are valid.")
+          print("Five reference identities and SHA-256 values are recorded.")
+          print("Binary intake and model implementation remain explicitly pending.")
+          PY
