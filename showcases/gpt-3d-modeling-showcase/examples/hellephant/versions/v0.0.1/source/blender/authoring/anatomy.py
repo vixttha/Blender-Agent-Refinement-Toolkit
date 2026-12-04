@@ -14,7 +14,7 @@ scene = bpy.context.scene
 scene.unit_settings.system = 'METRIC'
 scene.render.engine = 'CYCLES'
 scene.cycles.device = 'CPU'
-scene.cycles.samples = 16
+scene.cycles.samples = 24
 scene.cycles.use_denoising = True
 scene.render.resolution_x = 768
 scene.render.resolution_y = 768
@@ -55,6 +55,19 @@ def mesh(name, verts, faces, mat=clay):
 def loft(name, sections, mat=clay, n=48):
     # each section: center, radius along local transverse u, radius along v.
     # all paths are in XZ or nearly parallel to XZ; Y remains a stable transverse axis.
+    # Interpolate the authored sections before meshing, including the two radii.
+    # Clamped Catmull-Rom avoids visible ring-to-ring facets.
+    def cat(a,b,c,d,t):
+        return .5*((2*b)+(-a+c)*t+(2*a-5*b+4*c-d)*t*t+(-a+3*b-3*c+d)*t*t*t)
+    points=[(*c,ru,rv) for c,ru,rv in sections]
+    refined=[]
+    for i in range(len(points)-1):
+        a,b,c,d=(points[max(0,i-1)],points[i],points[i+1],points[min(len(points)-1,i+2)])
+        for j in range(6):
+            q=[cat(a[k],b[k],c[k],d[k],j/6) for k in range(5)]
+            refined.append((tuple(q[:3]),max(.006,q[3]),max(.006,q[4])))
+    refined.append(sections[-1])
+    sections=refined
     centers=[Vector(s[0]) for s in sections]
     verts=[]; faces=[]
     for i,(center,ru,rv) in enumerate(sections):
@@ -83,39 +96,49 @@ def ellipsoid(name, center, radii, mat=clay):
 
 # X forward, Y elephant left, Z up. Approximately 3.2 m shoulder height.
 body=[loft("Torso",[
-    ((-2.08,0,2.10),.19,.23),((-1.93,0,2.15),.62,.65),
-    ((-1.45,0,2.11),.85,.91),((-.75,0,2.10),.99,1.05),
-    ((.05,0,2.15),1.02,1.08),((.66,0,2.24),.90,1.03),
-    ((1.13,0,2.35),.72,.89),((1.55,0,2.53),.63,.71)
+    ((-2.20,0,2.25),.04,.06),((-2.10,0,2.23),.39,.49),
+    ((-1.83,0,2.20),.69,.79),((-1.40,0,2.16),.91,.94),
+    ((-.75,0,2.13),.98,1.02),((.05,0,2.18),.99,1.12),
+    ((.66,0,2.27),.94,1.10),((1.13,0,2.39),.77,.90),
+    ((1.55,0,2.53),.46,.52)
 ])]
 body.append(loft("Neck and head",[
-    ((.70,0,2.44),.69,.76),((1.14,0,2.65),.71,.77),
-    ((1.57,0,2.79),.69,.72),((1.94,0,2.79),.60,.66),
-    ((2.23,0,2.63),.48,.52),((2.40,0,2.44),.37,.36)
+    ((.70,0,2.44),.48,.54),((1.14,0,2.66),.70,.76),
+    ((1.53,0,2.86),.72,.79),((1.88,0,2.91),.68,.75),
+    ((2.17,0,2.78),.57,.65),((2.36,0,2.51),.43,.46),
+    ((2.48,0,2.38),.27,.28)
 ]))
 for side in (-1,1):
     for front in (True,False):
         # continuous cross-section profiles; no joint spheres.
-        x= .79 if front else -1.40
-        y=side*.68
+        x=.77 if front else -1.49
+        # Upper rings terminate within the torso, not on its exterior.
+        # A gradual medial-to-lateral path gives the shoulder/hip real mass.
         if front:
-            rings=[(2.72,x-.12,.46,.62),(2.28,x,.43,.54),(1.84,x+.05,.34,.38),
-                (1.44,x+.01,.28,.30),(1.05,x-.03,.25,.27),(.55,x-.01,.25,.26),
-                (.23,x+.04,.30,.33),(.08,x+.10,.32,.39),(.035,x+.10,.31,.37)]
+            rings=[(3.00,x-.12,.30,.10,.16),(2.72,x-.07,.43,.30,.43),
+                (2.37,x,.57,.42,.52),(1.98,x+.02,.65,.37,.43),
+                (1.56,x+.04,.68,.30,.33),(1.10,x+.01,.69,.28,.30),
+                (.60,x+.01,.69,.29,.30),(.27,x+.06,.70,.34,.36),
+                (.10,x+.09,.70,.37,.40),(.025,x+.09,.70,.35,.38)]
         else:
-            rings=[(2.47,x+.06,.47,.61),(2.05,x+.12,.41,.48),(1.60,x+.24,.32,.38),
-                (1.20,x+.16,.26,.30),(.80,x-.11,.22,.26),(.43,x-.08,.24,.26),
-                (.20,x+.03,.29,.32),(.08,x+.09,.31,.36),(.035,x+.09,.30,.35)]
+            rings=[(2.85,x+.10,.31,.11,.18),(2.56,x+.10,.45,.31,.44),
+                (2.20,x+.12,.58,.43,.53),(1.79,x+.18,.65,.36,.43),
+                (1.40,x+.13,.69,.31,.34),(1.04,x-.01,.70,.27,.30),
+                (.68,x-.08,.70,.27,.29),(.31,x-.03,.70,.31,.34),
+                (.10,x+.03,.70,.35,.38),(.025,x+.03,.70,.33,.36)]
         body.append(loft(("Fore" if front else "Hind")+str(side),
-            [((xx,y if z<1.85 else side*.59,z),ru,rv) for z,xx,ru,rv in rings]))
+            [((xx,side*yy,z),ru,rv) for z,xx,yy,ru,rv in rings]))
+    # Cheek and brow volumes are fused into the head, never visible as separate spheres.
+    body.append(ellipsoid("Cheek"+str(side),(1.96,side*.36,2.55),(.43,.32,.45)))
+    body.append(ellipsoid("Brow"+str(side),(2.02,side*.45,2.96),(.26,.21,.19)))
 # Trunk flows continuously from forehead/muzzle; curled tip remains open from legs.
 body.append(loft("Trunk",[
-    ((2.15,0,2.72),.43,.42),((2.40,0,2.40),.36,.37),
-    ((2.59,0,2.07),.29,.30),((2.65,0,1.72),.24,.25),
-    ((2.69,0,1.35),.20,.21),((2.73,0,.99),.17,.18),
-    ((2.84,0,.75),.14,.15),((3.04,0,.70),.12,.13),
-    ((3.20,0,.82),.105,.11),((3.22,0,1.00),.09,.09),
-    ((3.13,0,1.09),.075,.075)
+    ((2.03,0,2.95),.27,.29),((2.31,0,2.70),.44,.44),
+    ((2.55,0,2.39),.37,.39),((2.66,0,2.03),.31,.33),
+    ((2.72,0,1.65),.26,.28),((2.75,0,1.26),.22,.23),
+    ((2.78,0,.88),.18,.19),((2.86,0,.60),.15,.16),
+    ((3.05,0,.49),.135,.14),((3.23,0,.59),.115,.12),
+    ((3.29,0,.79),.095,.10),((3.22,0,.91),.075,.08)
 ]))
 body.append(loft("Tail",[
     ((-1.87,0,2.43),.13,.14),((-2.14,0,2.12),.105,.11),
@@ -125,10 +148,10 @@ body.append(loft("Tail",[
 
 # Broad African-elephant ear silhouette. Closed thickened leaf with root inside head.
 def ear_mesh(side):
-    outline=[(1.64,.43,3.00),(1.57,.75,3.39),(1.31,1.15,3.43),
-        (1.04,1.56,3.26),(.87,1.78,2.98),(.80,1.83,2.66),
-        (.86,1.68,2.38),(1.01,1.36,2.10),(1.20,1.03,1.97),
-        (1.43,.77,2.08),(1.65,.45,2.33),(1.73,.40,2.66)]
+    outline=[(1.67,.37,3.07),(1.54,.70,3.48),(1.22,1.12,3.54),
+        (.92,1.56,3.40),(.78,1.89,3.12),(.77,1.96,2.85),
+        (.88,1.77,2.57),(1.00,1.45,2.30),(1.13,1.08,1.94),
+        (1.37,.81,2.08),(1.60,.40,2.36),(1.73,.35,2.70)]
     # radial rings interpolate the uneven outline around a cupped center.
     center=Vector((1.30,side*1.00,2.72))
     points=[Vector((x,side*y,z)) for x,y,z in outline]
@@ -164,11 +187,22 @@ for o in body:o.select_set(True)
 bpy.context.view_layer.objects.active=body[0]
 bpy.ops.object.join()
 skin=bpy.context.object; skin.name="Hellephant_ContinuousSkin"
-skin.data.remesh_voxel_size=.032
+skin.data.remesh_voxel_size=.025
 bpy.ops.object.voxel_remesh()
 smooth=skin.modifiers.new("Organic transition smoothing","SMOOTH")
-smooth.factor=.65; smooth.iterations=7
+smooth.factor=.85; smooth.iterations=20
 bpy.ops.object.modifier_apply(modifier=smooth.name)
+# Local contour relaxation: soften union junctions without thinning ears/trunk.
+bm=bmesh.new();bm.from_mesh(skin.data)
+junction=[v for v in bm.verts if 1.35<v.co.z<2.95 and abs(v.co.y)>.31 and v.co.x<1.30]
+for _ in range(25):
+    bmesh.ops.smooth_vert(bm,verts=junction,factor=.55,use_axis_x=True,use_axis_y=True,use_axis_z=True)
+# Ground-plane contact: only flatten the very bottom of each foot.
+for v in bm.verts:
+    if v.co.z<.045:v.co.z=.045
+bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces))
+bm.to_mesh(skin.data);bm.free();skin.data.update()
+skin.location.z=-.045
 for f in skin.data.polygons:f.use_smooth=True
 skin.data.materials.clear();skin.data.materials.append(clay)
 
@@ -176,11 +210,12 @@ skin.data.materials.clear();skin.data.materials.append(clay)
 for side in (-1,1):
     y=side*.38
     loft("Tusk"+str(side),[
-        ((2.15,y,2.32),.17,.17),((2.37,y+side*.04,2.05),.15,.15),
-        ((2.63,y+side*.06,1.79),.12,.12),((2.93,y+side*.07,1.63),.09,.09),
-        ((3.24,y+side*.06,1.62),.055,.055),((3.48,y+side*.04,1.75),.009,.009)
+        ((2.12,y,2.47),.18,.18),((2.34,y+side*.06,2.22),.17,.17),
+        ((2.46,y+side*.11,1.90),.145,.145),((2.53,y+side*.14,1.54),.12,.12),
+        ((2.66,y+side*.14,1.25),.085,.085),((2.84,y+side*.10,1.09),.045,.045),
+        ((2.98,y+side*.06,1.07),.006,.006)
     ],ivory)
-    ellipsoid("Eye"+str(side),(2.02,side*.505,2.82),(.115,.095,.09),eye)
+    ellipsoid("Eye"+str(side),(2.12,side*.565,2.94),(.082,.075,.064),eye)
 
 def audit():
     bm=bmesh.new();bm.from_mesh(skin.data)
@@ -231,15 +266,15 @@ def area(name,loc,power,size):
 area("Key",(5,-5,7),1600,5)
 area("Fill",(-4,5,5),1100,5)
 area("Rim",(-4,-2,6),1100,4)
-cam_data=bpy.data.cameras.new("Inspection");cam_data.type='ORTHO';cam_data.ortho_scale=6.6
+cam_data=bpy.data.cameras.new("Inspection");cam_data.type='ORTHO';cam_data.ortho_scale=6.3
 cam=bpy.data.objects.new("Inspection",cam_data);scene.collection.objects.link(cam);scene.camera=cam
 target=(.55,0,1.7)
-views={"hero":(8,-9,4.4),"front":(12,0,1.7),"left":(.55,12,1.7),
+views={"hero":(10,-7,3.3),"front":(12,0,1.7),"left":(.55,12,1.7),
        "rear":(-12,0,1.7),"right":(.55,-12,1.7)}
 report["cameras"]={}
 for name,loc in views.items():
     cam.location=loc;aim(cam,target)
-    report["cameras"][name]={"location":list(loc),"target":list(target),"ortho_scale":6.6}
+    report["cameras"][name]={"location":list(loc),"target":list(target),"ortho_scale":6.3}
     scene.render.filepath=str(OUT/(name+".png"))
     bpy.ops.render.render(write_still=True)
 cam.location=views["hero"];aim(cam,target)
