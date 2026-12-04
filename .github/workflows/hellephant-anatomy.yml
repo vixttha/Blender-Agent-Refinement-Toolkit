@@ -50,6 +50,20 @@ jobs:
           cd "$out"
           for f in hero front left rear right detail-shoulder detail-head detail-leg; do test -s "$f.png"; done
           sha256sum *.png *.blend *.glb *.json > SHA256SUMS
+      - name: Apply portable volcanic materials and verify actual GLB roundtrip
+        run: |
+          set -euo pipefail
+          src="showcases/gpt-3d-modeling-showcase/examples/hellephant/versions/v0.0.1/source/blender"
+          input="$RUNNER_TEMP/hellephant-sculpt/hellephant-sculpt.blend"
+          out="$RUNNER_TEMP/hellephant-materials"
+          python -m py_compile "$src/authoring/materials.py" "$src/validation/materials-reopen.py"
+          "$RUNNER_TEMP/blender/blender" -b --factory-startup --disable-autoexec "$input" --python-exit-code 1 -t 4 --python "$src/authoring/materials.py" -- "$out"
+          "$RUNNER_TEMP/blender/blender" -b --factory-startup --disable-autoexec "$out/hellephant-materials.blend" --python-exit-code 1 -t 4 --python "$src/validation/materials-reopen.py" -- "$out" "$input"
+          git rev-parse HEAD > "$out/checkout-sha.txt"
+          printf '%s\n' "$GITHUB_EVENT_NAME" > "$out/event.txt"
+          cd "$out"
+          for f in hero front left rear right detail-shoulder detail-head detail-leg roundtrip-hero; do test -s "$f.png"; done
+          sha256sum *.png *.blend *.glb *.json textures/*.png > SHA256SUMS
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -62,5 +76,12 @@ jobs:
         with:
           name: hellephant-volcanic-sculpt
           path: ${{ runner.temp }}/hellephant-sculpt/
+          if-no-files-found: warn
+          retention-days: 7
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: hellephant-volcanic-materials
+          path: ${{ runner.temp }}/hellephant-materials/
           if-no-files-found: warn
           retention-days: 7
