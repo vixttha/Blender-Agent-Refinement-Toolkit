@@ -72,15 +72,19 @@ back=bump(x,-.48,1.45)*smooth(2.62,3.16,z)
 shin=(bump(x,.82,.39)+bump(x,-1.46,.39))*bump(z,.67,.40)*smooth(.36,.55,ay)
 crown=bump(x,1.68,.49)*smooth(3.02,3.33,z)*(1-smooth(.28,.64,ay))
 raw=maxof(shoulder,hip,back,.91*shin,.72*crown)
-patch=smooth(.33,.69,raw+.12*n)*(1-.94*ear)*(1-.98*trunk)*(1-.92*tail)*(1-.97*eye_guard)*ground
+patch=smooth(.24,.60,raw+.18*n)*(1-.94*ear)*(1-.98*trunk)*(1-.92*tail)*(1-.97*eye_guard)*ground
 # Regionally directed skin wrinkles. Rounded ridges with narrow depressions;
 # broad folds at neck, upper limbs, knees, ankles, trunk and ears.
-warp=.36*np.sin(6.1*x+4.3*y)+.23*np.sin(11.0*y-3.2*z)
-body_phase=tau*(z/.105 + .34*x + .18*np.sin(5*x)+.11*np.sin(7*y)) + warp
-leg_phase=tau*(z/.084 + .16*np.sin(7*x)+.10*np.sin(9*y))+warp
+# Vary orientation, spacing and amplitude by anatomy and local patch, not global stripes.
+warp=1.9*np.sin(5.1*x+4.3*y)+1.1*np.sin(9.0*y-3.2*z)+.65*np.sin(12*x+8*z)
+body_phase=tau*(z/.14 + .85*x + .29*np.sin(5*x+2*z)+.23*np.sin(7*y)) + warp
+leg_phase=tau*(z/.105 + .18*np.sin(7*x)+.12*np.sin(9*y))+ .55*warp
+broken=smooth(-.65,.45,noise(2.2*x,2.2*y,2.2*z))
+body_weight=.23+.77*broken
+leg_weight=.35+.65*smooth(-.6,.5,noise(1.7*x,1.7*y,1.7*z))
 leg=(1-smooth(1.50,2.05,z))*smooth(.31,.53,ay)*(1-trunk)*(1-tail)
-wr_body=.010*(.50*np.sin(body_phase)-.72*groove(body_phase+1.5))
-wr_leg=.015*(.45*np.sin(leg_phase)-.78*groove(leg_phase+1.5))
+wr_body=.0045*body_weight*(.26*np.sin(body_phase)-.74*groove(body_phase+1.5,7))
+wr_leg=.008*leg_weight*(.31*np.sin(leg_phase)-.75*groove(leg_phase+1.5,6))
 # Rings follow the trunk's curved centerline, including its tip.
 path=np.array([[2.31,2.70],[2.55,2.39],[2.66,2.03],[2.72,1.65],[2.75,1.26],[2.78,.88],[2.86,.60],[3.05,.49],[3.23,.59],[3.29,.79],[3.22,.91]],dtype=np.float32)
 dist=np.full(N,np.inf,dtype=np.float32);arc=np.zeros(N,dtype=np.float32);cum=0.0
@@ -89,19 +93,19 @@ for a,b in zip(path[:-1],path[1:]):
     t=np.clip(((x-a[0])*d[0]+(z-a[1])*d[1])/(length*length),0,1)
     dd=(x-a[0]-t*d[0])**2+(z-a[1]-t*d[1])**2
     take=dd<dist;arc[take]=cum+t[take]*length;dist[take]=dd[take];cum+=length
-trphase=tau*(arc/.077+.10*np.sin(11*y)+.07*n)
-wr_trunk=.012*(.60*np.sin(trphase)-.80*groove(trphase+1.2))
-earphase=tau*(np.sqrt((ay-.38)**2+(.70*(z-2.80))**2)/.16+.08*n)
-wr_ear=.006*(.60*np.sin(earphase)-.50*groove(earphase+1.4))
+trphase=tau*(arc/.092+.17*np.sin(11*y)+.15*n+.10*np.sin(12*arc))
+wr_trunk=.007*(.40*np.sin(trphase)-.68*groove(trphase+1.2,5))
+earphase=tau*(np.arctan2(z-2.80,np.maximum(ay-.38,.08))/.43+.12*n)
+wr_ear=.003*(.35*np.sin(earphase)-.55*groove(earphase+1.4,6))
 wr=wr_body*(1-leg)+wr_leg*leg
 wr=wr*(1-trunk)+wr_trunk*trunk
 wr=wr*(1-ear)+wr_ear*ear
 # Cross-hatched shallow creases plus anatomically placed larger folds.
-cross=.0045*(np.sin(tau*(x/.088+y/.14+z/.18)+1.5*n)-.48*groove(tau*(x/.12-y/.13)+n))
+cross=.0028*(.4*np.sin(tau*(x/.088+y/.14+z/.18)+2.8*n)-.60*groove(tau*(x/.12-y/.13)+2*n,6))
 fold_weight=maxof(.8*bump(z,.35,.20)*leg,.8*bump(z,1.24,.35)*leg,
                  bump(x,1.14,.40)*bump(z,2.20,.62),.7*ear)
 fold_phase=tau*(z/.23+.22*np.sin(4.3*x)+.12*np.sin(5*y))
-folds=.021*fold_weight*(.55*np.sin(fold_phase)-.60*groove(fold_phase+1.5))
+folds=.012*fold_weight*(.45*np.sin(fold_phase)-.60*groove(fold_phase+1.5))
 # Voronoi-like fractured rock: distance to the nearest cell boundary.
 # Chunked 27-neighbor search in smoothly warped 3D space. Shared boundaries are
 # actual recessed geometry, not painted lines; no disconnected plates.
@@ -140,19 +144,19 @@ for start in range(0,N,60000):
     facet[start:end]=np.clip(.5+.38*vec[:,0]-.22*vec[:,2],.15,.90)
 # Basalt rises gradually at patch margins; broad broken slab faces, angled relief.
 # A continuous chamfered shoulder gives a genuinely recessed fissure.
-slab=smooth(.012,.067,boundary)
-rock=patch*(.012+.048*facet)*slab
-rock+=patch*.010*(np.sin(31*x+19*y+24*z)+.44*np.sin(57*x-37*y+13*z))*slab
+slab=smooth(.018,.078,boundary)
+rock=patch*(.018+.060*facet)*slab
+rock+=patch*.012*(np.sin(31*x+19*y+24*z)+.44*np.sin(57*x-37*y+13*z))*slab
 main_crack=np.exp(-(boundary/.018)**2)
 secondary_crack=np.exp(-(fine/.016)**2)
 # Strongest fissures at plates and limbs; light branches through exposed skin.
 crack_strength=(.22+.78*maxof(patch,.56*leg,.35*trunk))*(1-.73*ear)*(1-.65*face)*(1-.92*eye_guard)*protection
 fissure=np.maximum(main_crack*patch,secondary_crack*(1-.68*patch))
 # Recess below base surface, not just gaps between raised plate tops.
-depth=.023*main_crack*patch+.013*secondary_crack*crack_strength
+depth=.016*main_crack*patch+.008*secondary_crack*crack_strength
 delta=protection*(wr*(1-.83*patch)+cross*(1-.82*patch)+folds*(1-.70*patch)+rock-depth)
 # Thin anatomy needs conservative displacement to avoid folding through itself.
-cap=.071*(1-.76*ear)*(1-.72*tail)*(1-.48*trunk)*(1-.88*eye_guard)
+cap=.070*(1-.87*ear)*(1-.85*tail)*(1-.58*trunk)*(1-.92*eye_guard)
 delta=np.clip(delta,-np.minimum(cap*.65,.035),cap).astype(np.float32)
 new=p+norm*delta[:,None]
 # Preserve contact and the unmodified baseline floor.

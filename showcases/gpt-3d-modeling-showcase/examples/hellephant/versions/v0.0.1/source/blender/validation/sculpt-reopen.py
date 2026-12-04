@@ -18,14 +18,23 @@ lv=np.empty(len(m.loops),np.int32);m.loops.foreach_get("vertex_index",lv)
 lt=np.empty(len(m.polygons),np.int32);m.polygons.foreach_get("loop_total",lt)
 h=hashlib.sha256(lv.tobytes());h.update(lt.tobytes());assert h.hexdigest()==report["topology_sha256"]
 def labels_for(size,e):
+    # Union by root label, with full pointer compression between edge passes.
+    # Unlike neighbor propagation, this joins entire trees in each pass.
     lab=np.arange(size,dtype=np.int32)
-    for _ in range(200):
-        prev=lab.copy()
-        np.minimum.at(lab,e[:,0],prev[e[:,1]])
-        np.minimum.at(lab,e[:,1],prev[e[:,0]])
-        lab=lab[lab]
-        if np.array_equal(lab,prev):return lab
-    raise RuntimeError("component check did not converge")
+    while True:
+        a=lab[e[:,0]];b=lab[e[:,1]]
+        diff=a!=b
+        if not np.any(diff):return lab
+        np.minimum.at(lab,np.maximum(a[diff],b[diff]),np.minimum(a[diff],b[diff]))
+        while True:
+            compressed=lab[lab]
+            if np.array_equal(compressed,lab):break
+            lab=compressed
+# Regression: long path (old 200-round limit), disconnected components and isolated vertex.
+test=np.column_stack((np.arange(4095,dtype=np.int32),np.arange(1,4096,dtype=np.int32)))
+assert len(np.unique(labels_for(4096,test)))==1
+assert len(np.unique(labels_for(4097,test)))==2
+assert len(np.unique(labels_for(6,np.array([[0,1],[1,2],[3,4]],dtype=np.int32))))==3
 lab=labels_for(n,edges);assert len(np.unique(lab))==1
 low=p[:,2]<.23
 ids=np.flatnonzero(low);index=np.full(n,-1,np.int32);index[ids]=np.arange(len(ids),dtype=np.int32)
