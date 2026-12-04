@@ -1,9 +1,9 @@
 # DEC-002 — Image-to-3D feasibility route
 
-**Status:** provisional feasibility decision; production generator not selected  
+**Status:** superseded by DEC-003; no inference benchmark was performed  
 **Applies to:** Hellephant v0.0.1
 
-## Decision
+## Historical decision (inactive)
 
 Test TripoSR's CPU path first on a standard public `ubuntu-24.04` runner. Do not assume that five image paths become one multi-view reconstruction.
 

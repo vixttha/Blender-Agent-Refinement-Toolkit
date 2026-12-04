@@ -18,7 +18,7 @@
   "limitations": [
     "No model has been authored.",
     "Reference image binaries are not yet committed to this branch.",
-    "Image-to-3D generator selection and CPU feasibility remain pending.",
+    "Direct Blender authoring selected by owner; reference intake and model implementation pending.",
     "No Blender, GLB, viewer, render, automated qualification or owner acceptance is claimed."
   ]
 }

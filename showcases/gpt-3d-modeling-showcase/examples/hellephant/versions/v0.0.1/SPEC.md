@@ -11,7 +11,7 @@ Create one highly detailed static African elephant with integrated volcanic-rock
 
 ## In scope
 
-- Reference intake and image-to-3D feasibility assessment.
+- Reference intake and direct Blender mesh authoring using all five reference views.
 - Organic elephant anatomy and continuous transitions across torso, shoulders, hips, legs, head and trunk.
 - Hybrid elephant wrinkles and medium volcanic-rock coverage.
 - Charcoal/dark-gray basalt, orange-red fissures with hot cores, subtly glowing eyes and molten tusk tips.
@@ -20,6 +20,8 @@ Create one highly detailed static African elephant with integrated volcanic-rock
 - Geometry, material, export, provenance and visual validation.
 
 ## Out of scope
+
+- Image-to-3D generators, model-weight downloads and inference benchmarks.
 
 - Armature, bones, skin weights, rigging and animation.
 - Walking or other movement.
@@ -55,8 +57,8 @@ Create one highly detailed static African elephant with integrated volcanic-rock
 ## Dependencies and gates
 
 1. Complete binary reference intake and verify all five SHA-256 values.
-2. Complete the TripoSR CPU feasibility benchmark and compare multi-view alternatives against the $0 runner constraint.
-3. Select the actual authoring route based on evidence, not assumption.
+2. Establish reference-aligned anatomy and camera framing in Blender using the master plus all four directional images.
+3. Author the geometry directly in Blender using reviewed asset-specific scripts and native modeling operations, without any image-to-3D generator.
 4. Implement the smallest coherent static model candidate.
 5. Run real Blender reopen/export checks and independent GLB validation.
 6. Complete visual review and solo Internal Auditor review.

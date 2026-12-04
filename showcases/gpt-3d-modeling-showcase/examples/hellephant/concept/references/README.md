@@ -12,7 +12,7 @@ The exact source filenames, dimensions, byte sizes, generation identifiers and S
 
 ## Binary status
 
-The reference binaries remain in the current conversation's generated-image attachments and are not yet committed to this branch. Do not start image-to-3D inference from placeholder paths. The owner has authorized their use for this public project; the next asset-intake step must copy the exact original bytes into these intended paths and verify the hashes.
+The reference binaries remain in the current conversation's generated-image attachments and are not yet committed to this branch. Use the five originals as direct Blender modeling references only. No image-to-3D inference is authorized. The owner has authorized their use for this public project; the next asset-intake step must copy the exact original bytes into these intended paths and verify the hashes.
 
 ## Use constraints
 

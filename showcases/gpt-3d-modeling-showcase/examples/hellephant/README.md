@@ -27,7 +27,7 @@ Hellephant is a single, static African elephant creature with integrated volcani
 - [Design decisions](concept/design-decisions.md)
 - [Five-image reference manifest](concept/references/reference-manifest.json)
 - [Reference intake notes](concept/references/README.md)
-- [Toolchain feasibility](process/toolchain.md)
+- [Blender authoring toolchain](process/toolchain.md)
 - [Version index](versions/index.json)
 - [v0.0.1 specification](versions/v0.0.1/SPEC.md)
 - [Asset rights](ASSET-RIGHTS.md)
@@ -40,6 +40,6 @@ All Hellephant development and immutable version snapshots live on the `Hellepha
 
 - Five generated reference images have been identified and checksummed in the manifest.
 - The reference image binaries are not yet committed to this branch; see the reference intake notes.
-- Image-to-3D method selection is pending a $0 public-runner feasibility test.
+- Owner selected direct Blender modeling using all five original references. Image-to-3D generators and their feasibility tests are excluded.
 - No Blender model, GLB, viewer, render set or qualification result is claimed.
 - No merge, release, tag or change to BART main is authorized by this project record.
