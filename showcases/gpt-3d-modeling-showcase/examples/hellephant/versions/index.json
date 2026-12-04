@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "example_id": "hellephant",
+  "current_version": "0.0.1",
+  "planned_next_version": null,
+  "versions": [
+    {
+      "version": "0.0.1",
+      "branch": "Hellephant",
+      "source_commit": null,
+      "parent_version": null,
+      "status": "planned",
+      "pull_request": null,
+      "specification": "versions/v0.0.1/SPEC.md"
+    }
+  ]
+}

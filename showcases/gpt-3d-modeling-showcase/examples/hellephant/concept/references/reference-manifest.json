@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "example_id": "hellephant",
+  "set_id": "hellephant-v0.0.1-five-view-reference-set",
+  "authority": "Owner-directed five-image reference set generated in this conversation",
+  "binary_status": "pending_repository_upload",
+  "usage": {
+    "master": "Overall silhouette, visual identity, material and color authority",
+    "orthographic_views": "Front, left, rear and right spatial guidance and visual cross-checks",
+    "photogrammetry": "Not suitable as calibrated photogrammetry captures; views were independently generated"
+  },
+  "assets": [
+    {
+      "asset_id": "HEL-REF-001",
+      "role": "master-three-quarter",
+      "repository_path": "concept/references/01-master-three-quarter.png",
+      "source_filename": "lava_veins_african_elephant_in_volcanic_stone.png",
+      "generation_id": "7279c825-cc8a-449b-909c-17dea6926b7a",
+      "width": 1122,
+      "height": 1402,
+      "size_bytes": 2706679,
+      "sha256": "96031505aefac213899e3c15d5de9caa1e915aafb7eba5238d45a06ea4806ea4",
+      "binary_status": "pending_repository_upload"
+    },
+    {
+      "asset_id": "HEL-REF-002",
+      "role": "front",
+      "repository_path": "concept/references/02-front.png",
+      "source_filename": "molten_stone_elephant.png",
+      "generation_id": "fa82c6c1-e4fe-4609-9bb0-d699c6cfc2a8",
+      "width": 1086,
+      "height": 1448,
+      "size_bytes": 2559396,
+      "sha256": "0e4c92b3cf5e037b2a41db00da80cb84731b4c2f67ff8f13be98445defaccfe4",
+      "binary_status": "pending_repository_upload"
+    },
+    {
+      "asset_id": "HEL-REF-003",
+      "role": "left-profile",
+      "repository_path": "concept/references/03-left-profile.png",
+      "source_filename": "molten_lava_elephant_in_profile.png",
+      "generation_id": "11d95222-be6b-44e2-9735-7b81ed61db24",
+      "width": 1086,
+      "height": 1448,
+      "size_bytes": 2151760,
+      "sha256": "bfd9501d7bb2bcecc381354ee1e48f3253b618b0eac1df3f9e186327f8b172f1",
+      "binary_status": "pending_repository_upload"
+    },
+    {
+      "asset_id": "HEL-REF-004",
+      "role": "rear",
+      "repository_path": "concept/references/04-rear.png",
+      "source_filename": "colossal_lava_elephant_rear_view.png",
+      "generation_id": "d5be48ad-5245-48ab-86e6-02f915ccfa56",
+      "width": 1086,
+      "height": 1448,
+      "size_bytes": 2534462,
+      "sha256": "f6ade6ba72ce7aedb355a0831c6802e05f0498ce67cfac200bdfa538b3f29400",
+      "binary_status": "pending_repository_upload"
+    },
+    {
+      "asset_id": "HEL-REF-005",
+      "role": "right-profile",
+      "repository_path": "concept/references/05-right-profile.png",
+      "source_filename": "lava_elephant_right_profile_model_sheet.png",
+      "generation_id": "88f4cbdc-5a13-4283-8fbd-bd62ef3b6a6c",
+      "width": 1086,
+      "height": 1448,
+      "size_bytes": 2166849,
+      "sha256": "68581096b9dd7c102c5a8117c7be0b6d1d57c25ac09e10817c037a8db1caa82b",
+      "binary_status": "pending_repository_upload"
+    }
+  ],
+  "notes": [
+    "The five selected files are the clean master plus the four generated directional views; the earlier scenic volcanic-ground image is not part of this canonical five-image set.",
+    "The images are AI-generated reference illustrations, not camera-calibrated views of one physical object.",
+    "Rock-plate coverage over the crown and ears is visually heavier in some images than in the written design; the natural-face-and-ears decision remains controlling."
+  ]
+}

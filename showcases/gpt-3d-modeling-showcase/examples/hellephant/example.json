@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "hellephant",
+  "title": "Hellephant — The Lava Elephant",
+  "category": "creature",
+  "summary": "A highly detailed static African elephant with integrated volcanic-rock skin and dominant glowing lava fissures; rigging and animation are deferred.",
+  "current_version": "0.0.1",
+  "rights_status": "pending",
+  "repository": "https://github.com/vixttha/Blender-Agent-Refinement-Toolkit",
+  "versions": ["0.0.1"],
+  "deliverables": [
+    "five-image reference set",
+    "editable native Blender project",
+    "static GLB interchange asset",
+    "PBR and emissive materials",
+    "orthographic and diagnostic renders",
+    "standalone HTML viewer",
+    "source, provenance and qualification evidence"
+  ]
+}
