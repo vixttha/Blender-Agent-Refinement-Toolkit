@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "purpose": "Initial Hellephant project-record and reference-manifest validation only",
+  "workflow": "Hellephant project validation",
+  "workflow_file": ".github/workflows/hellephant-validation.yml",
+  "run_id": 47395406772,
+  "job_id": 145259499719,
+  "run_url": "https://github.com/vixttha/Blender-Agent-Refinement-Toolkit/actions/runs/47395406772",
+  "job_url": "https://github.com/vixttha/Blender-Agent-Refinement-Toolkit/actions/runs/47395406772/job/145259499719",
+  "event": "push",
+  "tested_sha": "6d627fc40732baf7cb704aed8129062263b46927",
+  "branch": "Hellephant",
+  "base_sha": "8e9edb0695d9c7e6b069f3d283ef8a504ed9ab25",
+  "runner_label": "ubuntu-24.04",
+  "runner_type": "standard GitHub-hosted public runner",
+  "started_at": "2026-12-04T18:13:32Z",
+  "completed_at": "2026-12-04T18:13:48Z",
+  "conclusion": "success",
+  "run_attempt": 1,
+  "checks": [
+    "Required Hellephant planning files exist",
+    "Example, reference manifest, version index and version record parse as JSON",
+    "Exactly five unique reference IDs and five required view roles are recorded",
+    "SHA-256 strings and image dimensions are valid",
+    "Reference binary status is consistently marked pending repository upload",
+    "Initial version remains planned with no model source commit or qualification evidence"
+  ],
+  "limitations": [
+    "Reference image binary files are not yet committed or validated by this workflow",
+    "No Blender execution, image-to-3D inference, mesh inspection, GLB validation, render review or model qualification occurred"
+  ]
+}
