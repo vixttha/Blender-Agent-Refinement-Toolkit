@@ -56,21 +56,21 @@ def make_palette(key,base,emission):
 # Warm charcoal leather, broken slate/basalt, and heat at the recessed crack core.
 # Use sRGB swatches; physically based dielectric (not metallic) materials.
 rockmix=smooth(.38,.82,u)
-skinbase=mix([.105,.087,.078],[.28,.255,.231],smooth(0,.76,u))
-skinbase=mix(skinbase,[.26,.285,.295],rockmix*.65)
-warm=smooth(.025,.32,v)
-core=smooth(.24,.91,v)
-skinbase=mix(skinbase,[.40,.075,.014],warm*.82)
-skinbase=mix(skinbase,[1.0,.60,.105],core)
-hot=mix([1.0,.14,.006],[1.0,.70,.13],core)
-energy=smooth(.055,.87,v)
+skinbase=mix([.065,.043,.033],[.235,.151,.104],smooth(0,.76,u))
+skinbase=mix(skinbase,[.205,.198,.184],rockmix*.85)
+warm=smooth(.035,.43,v)
+core=smooth(.55,.98,v)
+skinbase=mix(skinbase,[.44,.061,.005],warm*.91)
+skinbase=mix(skinbase,[1.0,.38,.025],core)
+hot=mix([1.0,.065,.001],[1.0,.43,.022],core)
+energy=smooth(.13,.98,v)
 em=hot*energy[...,None]
 make_palette("skin",skinbase,em)
 # Stone tusks preserve their ivory-gray body; the final 20-25% becomes molten.
-tuskbase=mix([.26,.235,.205],[.67,.60,.49],u)
-tuskbase=mix(tuskbase,[.36,.075,.018],smooth(.04,.40,v)*.82)
-tuskbase=mix(tuskbase,[1,.67,.17],smooth(.42,.94,v))
-tuskem=mix([1,.18,.008],[1,.72,.19],smooth(.30,.96,v))*smooth(.10,.92,v)[...,None]
+tuskbase=mix([.22,.18,.14],[.59,.51,.41],u)
+tuskbase=mix(tuskbase,[.40,.067,.008],smooth(.04,.40,v)*.92)
+tuskbase=mix(tuskbase,[1,.42,.035],smooth(.48,.98,v))
+tuskem=mix([1,.09,.003],[1,.46,.025],smooth(.48,.98,v))*smooth(.18,.98,v)[...,None]
 make_palette("tusk",tuskbase,tuskem)
 # Natural dark eye with a small amber iris and dark central pupil.
 iris=smooth(.13,.23,u)*(1-smooth(.46,.64,u))
@@ -89,8 +89,8 @@ def material(key,name,roughness,strength):
         t.location=(-350,250 if kind=="basecolor" else -100)
         links.new(t.outputs["Color"],p.inputs[socket])
     return m
-mats={"skin":material("skin","Hellephant | charcoal basalt and lava",.76,3.1),
-      "tusk":material("tusk","Hellephant | stone tusks and molten tips",.61,2.35),
+mats={"skin":material("skin","Hellephant | charcoal basalt and lava",.82,1.8),
+      "tusk":material("tusk","Hellephant | stone tusks and molten tips",.68,1.55),
       "eye":material("eye","Hellephant | natural amber iris",.29,.8)}
 def attr(name):
     a=skin.data.attributes[name];assert a.domain=="POINT"
@@ -113,14 +113,31 @@ def uv_assign(o,a,b,key):
 p=coordinates(skin);x,y,z=p.T
 rock=np.clip(attr("bart_rock_mask"),0,1)
 fiss=np.clip(attr("bart_fissure_mask"),0,1)
-grain=.47*np.sin(51*x+43*y-29*z)+.30*np.sin(107*x-83*y+61*z)+.23*np.sin(203*x+119*y+147*z)
-broad=.55*np.sin(7*x+4*y+5*z)+.45*np.sin(13*x-9*y+8*z)
-tone=np.clip(.27+.41*rock+.13*broad+.13*grain,0,1)
-# Preserve cold skin and intensify existing channels; no emissive material on foot soles.
-heat=smooth(.075,.59,fiss)*smooth(.045,.20,z)
-heat*=.88+.12*smooth(-.6,.6,broad)
+# Smooth seeded lattice noise avoids the first candidate's diagonal repetitive tint.
+def value_noise(p,frequency,seed):
+    q=p*frequency; cell=np.floor(q).astype(np.int32)
+    f=q-cell; f=f*f*(3-2*f)
+    a=np.zeros(len(p),np.float32)
+    for i in (0,1):
+      for j in (0,1):
+       for k in (0,1):
+        c=cell+np.array([i,j,k],np.int32)
+        h=(c[:,0].astype(np.int64)*73856093 ^ c[:,1].astype(np.int64)*19349663 ^ c[:,2].astype(np.int64)*83492791 ^ seed)&0xffffffff
+        h=((h^(h>>16))*0x45d9f3b)&0xffffffff
+        h=((h^(h>>16))*0x45d9f3b)&0xffffffff
+        sample=((h^(h>>16))&0xffff).astype(np.float32)/32767.5-1
+        a+=sample*(f[:,0] if i else 1-f[:,0])*(f[:,1] if j else 1-f[:,1])*(f[:,2] if k else 1-f[:,2])
+    return a
+broad=value_noise(p,4.2,817)
+grain=.60*value_noise(p,35,119)+.40*value_noise(p,95,299)
+tone=np.clip(.29+.40*rock+.24*broad+.23*grain,0,1)
+# Narrow the intensely hot core and retain thinner red edges; limit oversized bright junctions.
+heat=smooth(.11,.85,fiss)*smooth(.045,.20,z)
+heat*=.75+.25*smooth(-.65,.65,broad)
+# Add small irregular variations within the existing fissure mask only.
+heat*=.88+.12*smooth(-.5,.5,grain)
 stats={skin.name:uv_assign(skin,tone,heat,"skin")}
-assert .005<stats[skin.name]["heat_over_0_5"]<.22
+assert .005<stats[skin.name]["heat_over_0_5"]<.15
 for o in objects:
     if o==skin:continue
     q=coordinates(o)
@@ -131,7 +148,7 @@ for o in objects:
         x,y,z=p.T
         end=(z.max()-z)/max(float(z.max()-z.min()),1e-6)
         veins=(.5+.5*np.sin(42*x+35*y+34*z+1.6*np.sin(15*x-12*z)))**9
-        heat=np.clip(smooth(.73,.99,end)+.24*veins*smooth(.43,.85,end),0,1)
+        heat=np.clip(smooth(.80,.99,end)+.18*veins*smooth(.48,.88,end),0,1)
         tone=np.clip(.54+.16*np.sin(33*z+9*y)+.12*np.sin(71*x-21*z),0,1)
         stats[o.name]=uv_assign(o,tone,heat,"tusk")
         assert stats[o.name]["heat_max"]>.8 and stats[o.name]["heat_over_0_5"]<.40
