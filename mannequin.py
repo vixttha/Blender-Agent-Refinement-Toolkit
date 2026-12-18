@@ -56,6 +56,7 @@ scene.display.shading.light='STUDIO'
 scene.display.shading.color_type='SINGLE'
 scene.display.shading.single_color=(.9,.9,.9)
 scene.display.shading.background_type='WORLD'
+scene.world=bpy.data.worlds.new('Guide Background')
 scene.world.color=(.065,.065,.065)
 scene.render.resolution_x=256;scene.render.resolution_y=256;scene.render.resolution_percentage=100
 scene.render.fps=8;scene.frame_start=1;scene.frame_end=17
