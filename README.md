@@ -17,3 +17,10 @@ This isolated BART branch tests Blender motion driving AI video, **not** video-t
 
 ## First successful CPU inference, missing video export
 [Run 50291174412](https://github.com/vixttha/Blender-Agent-Refinement-Toolkit/actions/runs/50291174412) completed all 12 denoising steps and decoded 17 distinct frames. The inference process reported 553.396 seconds elapsed (including loading) and 12,572,144 KiB peak RSS. The separate inference runner lacked FFmpeg; the raw PNGs were not included in its artifacts, so the scene and motion could not be inspected. This revision installs and verifies FFmpeg on the inference runner before inference and uploads raw PNGs even if encoding fails. The five-second experiment remains gated on inspection of a real output.
+
+## First verified CPU video: conditional pass
+[Run 50293393091](https://github.com/vixttha/Blender-Agent-Refinement-Toolkit/actions/runs/50293393091), exact source `a061520a44336c9106bb8a1c180faab209d287e4`: guide and inference jobs passed; [Wan evidence bundle](https://github.com/vixttha/Blender-Agent-Refinement-Toolkit/actions/runs/50293393091/artifacts/17225247212) includes every frame and side-by-side video. ZIP digest verified; FFprobe verified 17 frames, 256×256, 8 fps, 2.125 seconds. Inference measured 9m06s wall clock including loading, peak RSS 12,516,544 KiB; text encoding separately took 60s. CPU-only torch 2.8.0 and standard public Ubuntu runner.
+
+Visual review of all 17 frames: blue-jacket character, stable full-body framing, correct arm and broad raise/hold/lower timing. The mid-clip wrist motion is weaker than the input; on frames 15–17 the lowering hand blurs and leaves a distinct floating afterimage. Face and fingers are soft. This proves CPU video generation and coarse pose transfer, not exact pose or clean anatomy. No longer-duration trial yet.
+
+Follow-up: raise denoising steps from 12 to 24; same size, frame count, seed, input pose and CPU constraints. Compare frames 15–17 before claiming improvement. This is one-variable quality adjustment, not a new architecture.

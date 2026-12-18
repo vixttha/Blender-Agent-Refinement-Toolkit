@@ -27,7 +27,7 @@ PROMPT = ("A realistic full-body adult human in a cobalt blue jacket and dark pa
 NEGATIVE = "mannequin, skeleton rendering, extra limbs, missing limbs, cropped frame, camera motion, flicker"
 DEVICE = torch.device("cpu")
 DTYPE = torch.bfloat16
-STEPS = 12
+STEPS = 24
 SEED = 172
 MAX_LENGTH = 96
 torch.set_num_threads(4)
