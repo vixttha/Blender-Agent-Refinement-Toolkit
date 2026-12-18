@@ -71,7 +71,7 @@ jobs:
           test "$(df -PB1 . | awk 'NR==2 {print $4}')" -gt 27000000000
           test "$(awk '/MemTotal/ {print $2}' /proc/meminfo)" -gt 13500000
           python -m pip install --disable-pip-version-check --index-url https://download.pytorch.org/whl/cpu torch==2.8.0
-          python -m pip install --disable-pip-version-check diffusers==0.35.2 transformers==4.55.4 accelerate==1.10.1 safetensors==0.6.2 sentencepiece==0.2.1 ftfy==6.3.1 Pillow==11.3.0 protobuf==6.32.0
+          python -m pip install --disable-pip-version-check diffusers==0.36.0 transformers==4.55.4 accelerate==1.10.1 safetensors==0.6.2 sentencepiece==0.2.1 ftfy==6.3.1 Pillow==11.3.0 protobuf==6.32.0
           python -m pip freeze > output/resolved-python.txt
       - name: Encode prompt on CPU
         run: |
