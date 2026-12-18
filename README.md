@@ -14,3 +14,6 @@ This isolated BART branch tests Blender motion driving AI video, **not** video-t
 
 ## Staged text compatibility
 [Run 50290121706](https://github.com/vixttha/Blender-Agent-Refinement-Toolkit/actions/runs/50290121706) verified the Blender guide, encoded the prompt on CPU (peak RSS 9,920,372 KiB) and loaded the video weights on CPU. Diffusers 0.35.2 rejected the embedding-only invocation before denoising. Diffusers 0.36.0 permits an omitted text prompt when embeddings are supplied. No AI video was produced in that run.
+
+## First successful CPU inference, missing video export
+[Run 50291174412](https://github.com/vixttha/Blender-Agent-Refinement-Toolkit/actions/runs/50291174412) completed all 12 denoising steps and decoded 17 distinct frames. The inference process reported 553.396 seconds elapsed (including loading) and 12,572,144 KiB peak RSS. The separate inference runner lacked FFmpeg; the raw PNGs were not included in its artifacts, so the scene and motion could not be inspected. This revision installs and verifies FFmpeg on the inference runner before inference and uploads raw PNGs even if encoding fails. The five-second experiment remains gated on inspection of a real output.
