@@ -7,28 +7,98 @@ permissions:
   contents: read
 jobs:
   smoke:
+    if: github.ref == 'refs/heads/pose-conditioned-video-lab'
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: Runner resources
         run: |
           free -h
           df -h
           lscpu
       - name: Install Blender and ffmpeg
-        run: sudo apt-get update && sudo apt-get install -y blender ffmpeg libegl1 libegl-mesa0 libgl1-mesa-dri libglx-mesa0 xvfb xauth
-      - name: Render rig guidance
+        run: sudo apt-get update && sudo apt-get install -y blender ffmpeg libegl1 libegl-mesa0 libgl1-mesa-dri libglx-mesa0 xvfb xauth python3-pil
+      - name: Render and verify rig guidance
         run: |
           mkdir -p output
           LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a blender -b -t 4 --python-exit-code 1 --python mannequin.py
+          LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a blender -b output/mannequin.blend -t 4 --python-exit-code 1 --python verify_guide.py
+          python3 pose_frames.py
           ffmpeg -v error -framerate 8 -i output/frame%04d.png -c:v libx264 -pix_fmt yuv420p output/guide.mp4
-          test "$(ffprobe -v error -select_streams v:0 -count_frames -show_entries stream=nb_read_frames -of csv=p=0 output/guide.mp4)" = 17
-      - name: Model feasibility gate
+          ffmpeg -v error -framerate 8 -i output/pose%04d.png -c:v libx264 -pix_fmt yuv420p output/pose.mp4
+          for video in output/guide.mp4 output/pose.mp4; do
+            ffprobe -v error -select_streams v:0 -count_frames -show_entries stream=width,height,r_frame_rate,nb_read_frames -of json "$video" > "$video.json"
+            python3 -c 'import json,sys; s=json.load(open(sys.argv[1]))["streams"][0]; assert s == {"width":256,"height":256,"r_frame_rate":"8/1","nb_read_frames":"17"},s' "$video.json"
+          done
+      - name: Model storage metadata
         run: python3 preflight.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: cpu-feasibility
           path: output/
-          retention-days: 3
+          retention-days: 7
+  inference:
+    needs: smoke
+    if: github.ref == 'refs/heads/pose-conditioned-video-lab'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    env:
+      CUDA_VISIBLE_DEVICES: ''
+      OMP_NUM_THREADS: '4'
+      MKL_NUM_THREADS: '4'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      HF_HUB_DISABLE_XET: '1'
+      HF_HUB_DOWNLOAD_TIMEOUT: '90'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: cpu-feasibility
+          path: output
+      - name: Prepare bounded CPU environment
+        run: |
+          mkdir -p output
+          { uname -a; free -h; lscpu; df -h; cat /sys/fs/cgroup/memory.max; } | tee output/runner.txt
+          test "$(df -PB1 . | awk 'NR==2 {print $4}')" -gt 27000000000
+          test "$(awk '/MemTotal/ {print $2}' /proc/meminfo)" -gt 13500000
+          python -m pip install --disable-pip-version-check --index-url https://download.pytorch.org/whl/cpu torch==2.8.0
+          python -m pip install --disable-pip-version-check diffusers==0.35.2 transformers==4.55.4 accelerate==1.10.1 safetensors==0.6.2 sentencepiece==0.2.1 ftfy==6.3.1 Pillow==11.3.0 protobuf==6.32.0
+          python -m pip freeze > output/resolved-python.txt
+      - name: Encode prompt on CPU
+        run: |
+          set -o pipefail
+          /usr/bin/time -v -o output/text-resource.txt timeout --kill-after=30s 18m python -u inference.py text 2>&1 | tee output/text.log
+      - name: Generate actual 17-frame AI video on CPU
+        run: |
+          set -o pipefail
+          /usr/bin/time -v -o output/video-resource.txt timeout --kill-after=30s 48m python -u inference.py video 2>&1 | tee output/video.log
+      - name: Encode and check output
+        run: |
+          ffmpeg -v error -framerate 8 -i output/generated/frame%04d.png -c:v libx264 -pix_fmt yuv420p output/ai.mp4
+          ffprobe -v error -select_streams v:0 -count_frames -show_entries stream=width,height,r_frame_rate,nb_read_frames -of json output/ai.mp4 > output/ai.mp4.json
+          python -c 'import json; s=json.load(open("output/ai.mp4.json"))["streams"][0]; assert s == {"width":256,"height":256,"r_frame_rate":"8/1","nb_read_frames":"17"},s'
+          ffmpeg -v error -i output/guide.mp4 -i output/ai.mp4 -filter_complex hstack=inputs=2 -c:v libx264 -pix_fmt yuv420p output/comparison.mp4
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wan-cpu-evidence
+          path: |
+            output/*.log
+            output/*resource.txt
+            output/runner.txt
+            output/resolved-python.txt
+            output/inference-events.jsonl
+            output/ai.mp4
+            output/ai.mp4.json
+            output/comparison.mp4
+          if-no-files-found: warn
+          retention-days: 7

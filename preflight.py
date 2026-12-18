@@ -1,6 +1,6 @@
 import json, urllib.request, shutil, pathlib
 model='Wan-AI/Wan2.1-VACE-1.3B-diffusers'
-url='https://huggingface.co/api/models/'+model+'/tree/main?recursive=true&expand=false'
+url='https://huggingface.co/api/models/'+model+'/tree/ec4d2cb062b548996b179d493fdd05340de702a1?recursive=true&expand=false'
 with urllib.request.urlopen(url,timeout=60) as response:
     files=json.load(response)
 weights=[x for x in files if x.get('type')=='file' and x['path'].endswith('.safetensors')]

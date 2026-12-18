@@ -1,2 +1,13 @@
 # Pose-conditioned video lab
-CPU-only 17-frame feasibility test. No paid services. Metadata preflight only; inference not implemented.
+
+This isolated BART branch tests Blender motion driving AI video, **not** video-to-rig/mocap. Zero paid services; standard Ubuntu GitHub-hosted CPU runners only. No merge, production qualification, committed model weights, or second-duration experiment before verification.
+
+## Evidence before this revision
+- [First run](https://github.com/vixttha/Blender-Agent-Refinement-Toolkit/actions/runs/50288701117): Blender failed before rendering due to missing EGL.
+- [EGL retry](https://github.com/vixttha/Blender-Agent-Refinement-Toolkit/actions/runs/50289020406): 17 frames and MP4 encoded; visual inspection found severe cropping and unusable motion framing. Disk check only; **inference did not run**.
+
+## Current experiment
+- 256 × 256, 17 frames, 8 FPS. A bone-parented mannequin raises, waves, and lowers one arm; the other stays still. The saved .blend is reopened and checked. Camera-projected BODY-18 joints produce color-skeleton conditioning frames directly, without extracting pose from RGB.
+- Wan-AI/Wan2.1-VACE-1.3B-diffusers at `ec4d2cb062b548996b179d493fdd05340de702a1`. CPU wheels only; decode uses float32 VAE, text and video weights bfloat16. Prompt encoding and generation are separate processes so their weights are not resident together. Fixed seed 172; 12 steps. Checkpoints are downloaded at runtime, not redistributed.
+- [Official model card and license](https://huggingface.co/Wan-AI/Wan2.1-VACE-1.3B-diffusers) (Apache 2.0) and [Diffusers Wan source](https://github.com/huggingface/diffusers/blob/v0.35.2/src/diffusers/pipelines/wan/pipeline_wan_vace.py). Upstream's demonstrated GPU paths do not establish CPU success. The approximation of pose colors and 256-pixel/12-step setup are experimental.
+- The Actions run preserves the .blend, 17 PNGs, guides, pose frames, model-storage metadata, separate timing/memory data, inference logs and available MP4s. Review actual clips for framing, same anatomical arm and timing, full-body orientation, jacket consistency and severe artifacts. A green job is not proof of quality or motion adherence.
