@@ -17,11 +17,11 @@ jobs:
           df -h
           lscpu
       - name: Install Blender and ffmpeg
-        run: sudo apt-get update && sudo apt-get install -y blender ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y blender ffmpeg libegl1 libegl-mesa0 libgl1-mesa-dri libglx-mesa0 xvfb xauth
       - name: Render rig guidance
         run: |
           mkdir -p output
-          blender -b -t 4 --python-exit-code 1 --python mannequin.py
+          LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a blender -b -t 4 --python-exit-code 1 --python mannequin.py
           ffmpeg -v error -framerate 8 -i output/frame%04d.png -c:v libx264 -pix_fmt yuv420p output/guide.mp4
           test "$(ffprobe -v error -select_streams v:0 -count_frames -show_entries stream=nb_read_frames -of csv=p=0 output/guide.mp4)" = 17
       - name: Model feasibility gate
