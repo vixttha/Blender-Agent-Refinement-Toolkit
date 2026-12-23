@@ -1,7 +1,16 @@
-# Version-Issues-Hub
+# Version-Issues-Hub (VIB) — PERMANENTLY RETIRED
 
-Standalone VIB branch. Do not merge into the product. Start with [AGENTS.md](AGENTS.md) and [WORKFLOW.md](WORKFLOW.md). The installed package pin and target identity are in [vib-install.json](vib-install.json). The [ledger](ledger/issue-versions.json) and [handoff](ledger/handoff.json) belong to the adopter.
+> [!CAUTION]
+> **DO NOT USE VIB.** This installation is retired by the owner as part of the ecosystem-wide retirement effective December 23, 2026.
 
-Run `python -m tools.session --target OWNER/REPO inspect` in an authorized cloud host to recover the current state. Merge enforcement is disabled unless separately configured and proven by the owner.
+VIB is not an available capability. Do not discover it for active work, install, reinstall, enable, execute, upgrade, recommend, claim, advance, validate, synchronize, release, or run VIB workflows, gates, commands, or automation. Do not make other project work depend on it.
 
-Optional owner-enabled gate: [GATE.md](GATE.md). The candidate is not live enforcement until the disposable ruleset pilot passes.
+Follow the [owner's central retirement declaration](https://github.com/vixttha/Version-Issues-Hub/blob/02e6afb1e44758219aa9ecec3f9b748e7dff1689/README.md). It supersedes historical VIB-specific operating instructions, including those elsewhere in this branch. Continue authorized project work independently using its own governing instructions.
+
+## Historical preservation
+
+This branch is retained for history only. Its exact pre-retirement contents, including source, ledgers, handoffs and evidence, are preserved at [dbaa04e](https://github.com/vixttha/Blender-Agent-Refinement-Toolkit/tree/dbaa04e2d9d9fac5f2fb2100e07c60e58fa09d49). Former assignments and unfinished work remain historical, not accepted or integrated by virtue of retirement. Existing license terms remain unchanged.
+
+No history has been deleted or rewritten. This notice records the retirement decision; it is not evidence that every external dependency or automation has been removed. Only authorized decommissioning and historical inspection are permitted.
+
+**RETIRED — DO NOT USE.**
